@@ -17,6 +17,22 @@ function resolveSslConfig(connectionString: string | undefined, ca: string | und
   return ca ? { rejectUnauthorized: true, ca } : { rejectUnauthorized: true };
 }
 
+/**
+ * DATABASE_URL is split into explicit fields: handing pg the raw URL (with
+ * ?sslmode=require) hangs against Neon on Node 24 (Vercel), while explicit
+ * host/user/password plus an `ssl` object connects in milliseconds.
+ */
+function connectionFieldsFromUrl(connectionString: string): pg.PoolConfig {
+  const url = new URL(connectionString);
+  return {
+    host: url.hostname,
+    port: Number(url.port || 5432),
+    user: decodeURIComponent(url.username),
+    password: decodeURIComponent(url.password),
+    database: decodeURIComponent(url.pathname.slice(1)) || undefined,
+  };
+}
+
 function safeHostname(connectionString: string): string | undefined {
   try {
     return new URL(connectionString).hostname;
@@ -48,7 +64,7 @@ export function getDbPool(): pg.Pool {
   };
 
   pool = connectionString
-    ? new pg.Pool({ connectionString, ...poolOptions })
+    ? new pg.Pool({ ...connectionFieldsFromUrl(connectionString), ...poolOptions })
     : new pg.Pool({
         host: process.env.PGHOST,
         port: Number(process.env.PGPORT || 5432),
