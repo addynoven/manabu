@@ -10,16 +10,22 @@ import {
 } from '../models/progress.model';
 import { useAchievementStore } from '../../achievements/store/useAchievementStore';
 import { isItemDue, getStageGroup } from '../../review/services/srsEngine';
+import type { SrsGrade } from '@manabu/core';
 import { useSrsStore } from '../../srs/store/useSrsStore';
 import { gradeForAnswer, scheduleOfCard } from '../../srs/services/cardMapping';
 import { getWeekId } from '../../community/models/social.model';
 
 /** Every answer is scheduled by the shared FSRS engine; the mastery record only mirrors the resulting card. */
-function scheduleWithSharedCore(characterKey: string, category: 'kana' | 'kanji' | 'vocab', isCorrect: boolean) {
+function scheduleWithSharedCore(
+  characterKey: string,
+  category: 'kana' | 'kanji' | 'vocab',
+  isCorrect: boolean,
+  grade?: SrsGrade,
+) {
   const record = useSrsStore.getState().recordReview({
     characterKey,
     category,
-    grade: gradeForAnswer(isCorrect),
+    grade: grade ?? gradeForAnswer(isCorrect),
   });
   return scheduleOfCard(record.card);
 }
@@ -30,10 +36,12 @@ interface ProgressState extends UserStats {
     isCorrect: boolean,
     category: 'kana' | 'kanji' | 'vocab',
   ) => void;
+  /** `grade` (1 Again - 4 Easy) overrides the Good/Again derived from `isCorrect`. */
   recordSrsReview: (
     characterKey: string,
     isCorrect: boolean,
     category: 'kana' | 'kanji' | 'vocab',
+    grade?: SrsGrade,
   ) => void;
   setDisplayName: (name: string) => void;
   setAvatarEmoji: (emoji: string) => void;
@@ -222,7 +230,7 @@ export const useProgressStore = create<ProgressState>()(
         });
       },
 
-      recordSrsReview: (characterKey, isCorrect, category) => {
+      recordSrsReview: (characterKey, isCorrect, category, grade) => {
         const today = new Date().toISOString().slice(0, 10);
         const { lastActiveDate, currentStreak, bestStreak, mastery, todayDate, todayXp } = get();
 
@@ -266,7 +274,7 @@ export const useProgressStore = create<ProgressState>()(
         const newTotal = newCorrect + newIncorrect;
         const newAccuracy = Math.round((newCorrect / newTotal) * 100);
         const newMasteryLevel = calculateMasteryLevel(newCorrect, newTotal);
-        const srsStep = scheduleWithSharedCore(characterKey, category, isCorrect);
+        const srsStep = scheduleWithSharedCore(characterKey, category, isCorrect, grade);
 
         const updatedMastery: Record<string, CharacterMastery> = {
           ...mastery,
