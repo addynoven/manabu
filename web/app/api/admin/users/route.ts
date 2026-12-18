@@ -1,33 +1,11 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { query } from '@/core/db/postgres';
-import { getAdminSecret, verifyAdminJwt } from '../auth/route';
+import { isAdminRequest } from '@/features/admin/repositories/adminSession';
 
 export const dynamic = 'force-dynamic';
 
-async function checkAdminAuth(req: NextRequest): Promise<boolean> {
-  const adminSecret = getAdminSecret();
-  if (!adminSecret) {
-    return false; // Fail closed if ADMIN_SECRET is not configured
-  }
-
-  // 1. Check signed JWT session cookie
-  const cookieToken = req.cookies.get('manabu_admin_session')?.value;
-  if (cookieToken) {
-    const isValidJwt = await verifyAdminJwt(cookieToken, adminSecret);
-    if (isValidJwt) return true;
-  }
-
-  // 2. Check x-admin-secret header against validated ADMIN_SECRET
-  const headerSecret = req.headers.get('x-admin-secret');
-  if (headerSecret && headerSecret.trim() === adminSecret) {
-    return true;
-  }
-
-  return false;
-}
-
 export async function GET(req: NextRequest) {
-  if (!(await checkAdminAuth(req))) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -57,7 +35,7 @@ export async function GET(req: NextRequest) {
 }
 
 export async function PATCH(req: NextRequest) {
-  if (!(await checkAdminAuth(req))) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
@@ -77,7 +55,7 @@ export async function PATCH(req: NextRequest) {
 }
 
 export async function DELETE(req: NextRequest) {
-  if (!(await checkAdminAuth(req))) {
+  if (!(await isAdminRequest(req))) {
     return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
