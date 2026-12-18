@@ -19,6 +19,7 @@ class UnitTheme:
     level: int
     keywords: tuple[re.Pattern[str], ...]
     word_pattern: re.Pattern[str] | None
+    pinned: tuple[str, ...] = ()
 
 
 def parse_themes(raw: dict[str, Any]) -> dict[int, UnitTheme]:
@@ -26,7 +27,7 @@ def parse_themes(raw: dict[str, Any]) -> dict[int, UnitTheme]:
     for key, spec in raw["units"].items():
         pattern = re.compile(spec["wordPattern"]) if spec.get("wordPattern") else None
         keywords = tuple(re.compile(rf"\b{re.escape(word)}", re.IGNORECASE) for word in spec["keywords"])
-        themes[int(key)] = UnitTheme(int(key), spec["level"], keywords, pattern)
+        themes[int(key)] = UnitTheme(int(key), spec["level"], keywords, pattern, tuple(spec.get("pinned", ())))
     return themes
 
 
@@ -70,18 +71,35 @@ def allocate_unit_words(
                 pool,
                 key=lambda w: (-fit_score(w, theme, bool(lexicon.links.get(w["id"]))), int(w["id"])),
             )
-            chosen = first_unique_forms(ranked, quota)
+            pinned = pinned_words(lexicon, theme, used, used_forms)
+            chosen = pinned + first_unique_forms(ranked, quota - len(pinned), {w["word"] for w in pinned})
             used.update(w["id"] for w in chosen)
             used_forms.update(w["word"] for w in chosen)
-            chosen.sort(key=lambda w: (-min(theme_hits(w, theme), 3), len(w["reading"]), int(w["id"])))
+            rank_of_pin = {w["id"]: index for index, w in enumerate(pinned)}
+            chosen.sort(key=lambda w: (rank_of_pin.get(w["id"], len(pinned)), -min(theme_hits(w, theme), 3), len(w["reading"]), int(w["id"])))
             allocation[number] = split_evenly(chosen, lesson_total)
     return allocation
 
 
-def first_unique_forms(ranked: list[dict[str, Any]], quota: int) -> list[dict[str, Any]]:
+def pinned_words(lexicon: Lexicon, theme: UnitTheme, used: set[str], used_forms: set[str]) -> list[dict[str, Any]]:
+    """Curated must-teach words (e.g. greetings) taken from whichever JLPT level lists them."""
+    found: list[dict[str, Any]] = []
+    for form in theme.pinned:
+        matches = [
+            w for level in sorted(lexicon.by_level, reverse=True) for w in lexicon.by_level[level]
+            if w["word"] == form and w["id"] not in used and form not in used_forms
+        ]
+        if matches:
+            found.append(matches[0])
+    return found
+
+
+def first_unique_forms(ranked: list[dict[str, Any]], quota: int, taken: set[str]) -> list[dict[str, Any]]:
     chosen: list[dict[str, Any]] = []
-    forms: set[str] = set()
+    forms: set[str] = set(taken)
     for word in ranked:
+        if len(chosen) >= quota:
+            break
         if word["word"] not in forms:
             forms.add(word["word"])
             chosen.append(word)
