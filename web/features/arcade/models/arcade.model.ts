@@ -20,6 +20,8 @@ export interface WordleWord {
   kanji?: string;
   reading: string;
   meaning: string;
+  /** Set when the word is one of the learner's review cards. */
+  cardId?: string;
 }
 
 export type MemoryDeckMode = 'kana-romaji' | 'hira-kata' | 'kanji-meaning';

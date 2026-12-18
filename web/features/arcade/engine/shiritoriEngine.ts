@@ -1,10 +1,13 @@
 import * as wanakana from 'wanakana';
+import type { GameWord } from './learnerDeck';
 
 export interface ShiritoriWord {
   word: string;
   kana: string;
   romaji: string;
   english: string;
+  /** Set for words that come from the learner's review cards. */
+  cardId?: string;
 }
 
 export interface ShiritoriTurn {
@@ -191,6 +194,21 @@ export const SHIRITORI_DICTIONARY: ShiritoriWord[] = [
   { word: 'ワニ', kana: 'わに', romaji: 'wani', english: 'Crocodile' },
 ];
 
+/** The built-in dictionary plus the learner's vocab cards that are fully readable in hiragana. */
+export function shiritoriDictionaryWith(deck: readonly GameWord[]): ShiritoriWord[] {
+  const known = new Set(SHIRITORI_DICTIONARY.map(entry => entry.kana));
+  const learnerEntries = deck
+    .filter(word => word.fromLearner && word.kind === 'vocab' && wanakana.isHiragana(word.reading) && !known.has(word.reading))
+    .map((word): ShiritoriWord => ({
+      word: word.front,
+      kana: word.reading,
+      romaji: wanakana.toRomaji(word.reading),
+      english: word.meaning.split(';')[0].trim(),
+      cardId: word.cardId,
+    }));
+  return [...SHIRITORI_DICTIONARY, ...learnerEntries];
+}
+
 export function normalizeToHiragana(text: string): string {
   const trimmed = text.trim();
   const hiragana = wanakana.toHiragana(trimmed);
@@ -235,13 +253,14 @@ export function validateShiritoriMove(
   input: string,
   requiredKana: string,
   usedWords: Set<string>,
+  dictionary: readonly ShiritoriWord[] = SHIRITORI_DICTIONARY,
 ): WordValidationResult {
   const cleanInput = input.trim();
   if (!cleanInput) {
     return { isValid: false, kana: '', error: 'empty', message: 'Enter a Japanese word.' };
   }
 
-  const dictEntry = SHIRITORI_DICTIONARY.find(
+  const dictEntry = dictionary.find(
     w =>
       w.word === cleanInput ||
       w.kana === cleanInput ||
@@ -364,13 +383,15 @@ export function getPlayerSuggestions(
   usedWords: Set<string>,
   limit = 3,
   includeNWord = true,
+  dictionary: readonly ShiritoriWord[] = SHIRITORI_DICTIONARY,
 ): ShiritoriWord[] {
-  const safe = SHIRITORI_DICTIONARY.filter(
+  const learnerFirst = [...dictionary.filter(w => w.cardId), ...dictionary.filter(w => !w.cardId)];
+  const safe = learnerFirst.filter(
     w => w.kana.startsWith(requiredKana) && !w.kana.endsWith('ん') && !usedWords.has(w.kana),
   ).slice(0, limit);
 
   if (includeNWord) {
-    const nWord = SHIRITORI_DICTIONARY.find(
+    const nWord = dictionary.find(
       w => w.kana.startsWith(requiredKana) && w.kana.endsWith('ん') && !usedWords.has(w.kana),
     );
     if (nWord && !safe.some(s => s.kana === nWord.kana)) {

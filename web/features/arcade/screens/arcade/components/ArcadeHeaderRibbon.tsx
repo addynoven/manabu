@@ -34,7 +34,7 @@ export function ArcadeHeaderRibbon({
           </div>
           <div className="flex items-center gap-2 text-xs text-text-muted font-mono">
             <span className="material-symbols-outlined text-sm">schedule</span>
-            <span>Reflex Drills Sync: Active</span>
+            <span>Games play your due cards</span>
           </div>
         </div>
 
@@ -43,7 +43,7 @@ export function ArcadeHeaderRibbon({
             <span>The Dojo Arcade &amp; Linguistic Colosseum</span>
           </h1>
           <p className="text-sm text-text-secondary mt-1">
-            Transform high-intensity JLPT drills into deliberate reflex mastery. High scores feed directly into your SRS retention matrix.
+            Arcade rounds draw words from your due and weak cards. A miss sends the card back to review as Again, a clean answer on a due card counts as Good, and each card counts once a day (30 game reviews a day at most).
           </p>
         </div>
 

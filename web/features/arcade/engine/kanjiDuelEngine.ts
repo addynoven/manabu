@@ -1,3 +1,5 @@
+import { sampleDeck, wordsOfKind, type GameWord } from './learnerDeck';
+import { meaningQuestionFor } from './meaningQuestion';
 import kanjiN5 from '@/data/kanji_n5.json';
 import kanjiN4 from '@/data/kanji_n4.json';
 import kanjiN3 from '@/data/kanji_n3.json';
@@ -48,6 +50,8 @@ export interface KanjiDuelQuestion {
   options: string[];
   correctIndex: number;
   explanation: string;
+  /** Set when the question is about one of the learner's review cards. */
+  cardId?: string;
 }
 
 export interface KanjiDuelBot {
@@ -184,15 +188,39 @@ export function generateDynamicDuelQuestion(pool: DuelKanjiItem[] = ALL_DUEL_KAN
   };
 }
 
-export function generateDuelMatch(includeDynamic = false): KanjiDuelQuestion[] {
+const LEARNER_DUEL_QUESTIONS = 8;
+
+/** Kanji-meaning questions about the learner's due and weak kanji cards. */
+export function generateLearnerDuelQuestions(deck: readonly GameWord[]): KanjiDuelQuestion[] {
+  const pool = wordsOfKind(deck, 'kanji');
+  const owned = pool.filter(word => word.fromLearner);
+  return sampleDeck(owned, LEARNER_DUEL_QUESTIONS, Math.random).map(word => {
+    const question = meaningQuestionFor(word, pool, Math.random);
+    return {
+      id: `duel_card_${word.cardId}_${Math.random().toString(36).slice(2, 6)}`,
+      type: 'meaning',
+      kanjiChar: word.front,
+      questionTitle: `Which meaning belongs to ${word.front}?`,
+      questionSubtitle: 'From your review cards',
+      ttsAudio: extractKana(word.reading) || word.front,
+      options: question.options,
+      correctIndex: question.options.indexOf(question.correct),
+      explanation: `${word.front} means ${word.meaning}.`,
+      cardId: word.cardId,
+    };
+  });
+}
+
+export function generateDuelMatch(includeDynamic = false, deck: readonly GameWord[] = []): KanjiDuelQuestion[] {
+  const learnerQuestions = generateLearnerDuelQuestions(deck);
   const shuffled = [...KANJI_DUEL_BANK].sort(() => Math.random() - 0.5);
   if (!includeDynamic) {
-    return shuffled;
+    return [...learnerQuestions, ...shuffled].sort(() => Math.random() - 0.5);
   }
   const dynamicCount = 8;
   const dynamicQuestions: KanjiDuelQuestion[] = [];
   for (let i = 0; i < dynamicCount; i++) {
     dynamicQuestions.push(generateDynamicDuelQuestion());
   }
-  return [...shuffled, ...dynamicQuestions].sort(() => Math.random() - 0.5);
+  return [...learnerQuestions, ...shuffled, ...dynamicQuestions].sort(() => Math.random() - 0.5);
 }

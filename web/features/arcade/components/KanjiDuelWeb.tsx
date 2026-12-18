@@ -7,6 +7,7 @@ import {
   KANJI_DUEL_BOTS,
 } from '../engine/kanjiDuelEngine';
 import { speakJapanese } from '@/data/kana';
+import { useGameLearning } from '../hooks/useGameLearning';
 import { Zap, Heart, Shield, RotateCcw, Swords, Volume2, Trophy, Bot, Flame } from 'lucide-react';
 
 interface KanjiDuelWebProps {
@@ -29,19 +30,32 @@ export function KanjiDuelWeb({ onExit }: KanjiDuelWebProps) {
   const [gameOver, setGameOver] = useState(false);
   const [winner, setWinner] = useState<'player' | 'bot' | null>(null);
 
+  const { deck, loading, reportAnswer, finishRun } = useGameLearning('kanjiDuel');
+  const tallyRef = useRef({ correct: 0, total: 0 });
   const startTimeRef = useRef<number>(Date.now());
   const botAttackTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    if (loading) return;
     startNewGame();
     return () => {
       if (botAttackTimerRef.current) clearTimeout(botAttackTimerRef.current);
     };
-  }, [difficulty]);
+    // The deck is read once per match; later deck refreshes must not restart a match in progress.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [difficulty, loading]);
+
+  useEffect(() => {
+    if (!gameOver) return;
+    void finishRun({ ...tallyRef.current, score: winner === 'player' ? 1000 - botHp + playerHp : 0 });
+    // Fires once per finished match.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameOver]);
 
   const startNewGame = () => {
     if (botAttackTimerRef.current) clearTimeout(botAttackTimerRef.current);
-    const matchQuestions = generateDuelMatch(true);
+    const matchQuestions = generateDuelMatch(true, deck);
+    tallyRef.current = { correct: 0, total: 0 };
     setQuestions(matchQuestions);
     setCurrentIndex(0);
     setPlayerHp(1000);
@@ -106,6 +120,9 @@ export function KanjiDuelWeb({ onExit }: KanjiDuelWebProps) {
 
     const elapsedMs = Date.now() - startTimeRef.current;
     const isCorrect = idx === currentQ.correctIndex;
+    tallyRef.current.total += 1;
+    if (isCorrect) tallyRef.current.correct += 1;
+    void reportAnswer(currentQ.cardId, isCorrect);
 
     if (isCorrect) {
       const speedMultiplier = elapsedMs < 1500 ? 1.5 : elapsedMs < 3000 ? 1.2 : 1.0;

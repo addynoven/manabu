@@ -4,3 +4,7 @@ export * from './hooks/useArcadeGame';
 export * from './repositories/arcadeRepository';
 export * from './store/arcadeStore';
 export * from './screens';
+export { useGameLearning } from './hooks/useGameLearning';
+export type { RunSummary, RunOutcome } from './hooks/useGameLearning';
+export type { GameId } from './engine/gameRewards';
+export { loadHighScores } from './repositories/gameLedgerStore';

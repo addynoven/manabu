@@ -1,14 +1,16 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import {
   CatchTarget,
   CatchFallingItem,
   getRandomCatchTarget,
   spawnFallingWave,
   getCandidatePool,
+  learnerCatchPools,
 } from '../engine/catchEngine';
 import { speakJapanese } from '@/data/kana';
+import { useGameLearning } from '../hooks/useGameLearning';
 import { RotateCcw, Trophy, Heart, ArrowLeft, ArrowRight } from 'lucide-react';
 
 interface KanaCatchWebProps {
@@ -26,6 +28,16 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
   const [fallingItems, setFallingItems] = useState<CatchFallingItem[]>([]);
   const [basketX, setBasketX] = useState(50);
 
+  const { deck, reportAnswer, finishRun } = useGameLearning('catch');
+  const [useMyCards, setUseMyCards] = useState(false);
+  const pools = useMemo(() => learnerCatchPools(deck), [deck]);
+  const tallyRef = useRef({ correct: 0, total: 0 });
+  const scoreRef = useRef(0);
+  scoreRef.current = score;
+
+  const pickTarget = () => (useMyCards ? getRandomCatchTarget('mixed', new Set(), pools.targets) : getRandomCatchTarget('kana'));
+  const fallingPool = () => (useMyCards ? pools.distractors : getCandidatePool('kana'));
+
   const basketXRef = useRef(50);
   basketXRef.current = basketX;
 
@@ -40,7 +52,8 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
   }, []);
 
   const startGame = () => {
-    const target = getRandomCatchTarget('kana');
+    const target = pickTarget();
+    tallyRef.current = { correct: 0, total: 0 };
     setCurrentTarget(target);
     setScore(0);
     setLives(3);
@@ -77,7 +90,7 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
       const now = Date.now();
 
       if (now - lastSpawnTimeRef.current > 2200 && currentTarget) {
-        const pool = getCandidatePool('kana');
+        const pool = fallingPool();
         const newItems = spawnFallingWave(currentTarget, 4, pool, 'normal');
         setFallingItems(prev => [...prev, ...newItems]);
         lastSpawnTimeRef.current = now;
@@ -95,6 +108,9 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
 
             if (distance < 14) {
               if (item.isTarget) {
+                tallyRef.current.correct += 1;
+                tallyRef.current.total += 1;
+                void reportAnswer(currentTarget?.id, true);
                 setScore(s => {
                   const newScore = s + 25;
                   if (newScore > highScore) {
@@ -105,10 +121,14 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
                   }
                   return newScore;
                 });
-                const nextT = getRandomCatchTarget('kana');
+                const nextT = pickTarget();
                 setCurrentTarget(nextT);
                 speakJapanese(nextT.glyph);
               } else {
+                if (!item.isBonus) {
+                  tallyRef.current.total += 1;
+                  void reportAnswer(currentTarget?.id, false);
+                }
                 setLives(l => {
                   const nextL = l - 1;
                   if (nextL <= 0) {
@@ -124,6 +144,8 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
 
           if (updatedY >= 100) {
             if (item.isTarget) {
+              tallyRef.current.total += 1;
+              void reportAnswer(currentTarget?.id, false);
               setLives(l => {
                 const nextL = l - 1;
                 if (nextL <= 0) {
@@ -153,6 +175,13 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
     };
   }, [isPlaying, gameOver, currentTarget, highScore]);
 
+  useEffect(() => {
+    if (!gameOver) return;
+    void finishRun({ ...tallyRef.current, score: scoreRef.current });
+    // Fires once per finished run.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameOver]);
+
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!isPlaying) return;
     const rect = e.currentTarget.getBoundingClientRect();
@@ -180,6 +209,17 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
             <span className="text-[#8fa2aa]">Best:</span>
             <span className="font-bold text-white">{highScore} pts</span>
           </div>
+
+          <select
+            value={useMyCards ? 'mine' : 'kana'}
+            onChange={e => setUseMyCards(e.target.value === 'mine')}
+            disabled={isPlaying}
+            aria-label="Catch word source"
+            className="bg-[#051b22] border border-[#17424f] rounded-xl px-3 py-1.5 text-xs text-[#c1d0d6] font-bold focus:outline-none"
+          >
+            <option value="kana">あ Kana</option>
+            <option value="mine">My due cards</option>
+          </select>
 
           <button
             onClick={onExit}

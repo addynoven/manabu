@@ -2,27 +2,20 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
+import { dayKeyOf } from '@manabu/core';
 import { HIRAGANA_DATA, speakJapanese } from '@/features/content';
-import kanjiN5 from '@/data/kanji_n5.json';
-import vocabN5 from '@/data/vocab_n5.json';
-import { fetchWithAuth } from '@/core/api/httpClient';
-import { useAuth } from '@/features/auth';
+import { buildGauntletQuestions, type GauntletQuestion } from '../engine/gauntletEngine';
+import { useGameLearning } from '../hooks/useGameLearning';
 import { Trophy, Timer, CheckCircle, XCircle, RotateCcw, Sparkles, Flame, ArrowRight } from 'lucide-react';
 
 interface DailyGauntletWebProps {
   onExit: () => void;
 }
 
-interface Question {
-  prompt: string;
-  sub: string;
-  options: string[];
-  correct: string;
-  audio?: string;
-}
+type Question = GauntletQuestion;
 
 export function DailyGauntletWeb({ onExit }: DailyGauntletWebProps) {
-  const { user, profile, refreshProfile } = useAuth();
+  const { deck, loading, reportAnswer, finishRun } = useGameLearning('daily');
 
   const [questions, setQuestions] = useState<Question[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -31,67 +24,18 @@ export function DailyGauntletWeb({ onExit }: DailyGauntletWebProps) {
   const [timeSeconds, setTimeSeconds] = useState(0);
   const [isCompleted, setIsCompleted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [xpEarned, setXpEarned] = useState(0);
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const startedRef = useRef(false);
 
   useEffect(() => {
-    const generated: Question[] = [];
+    if (loading || startedRef.current) return;
+    startedRef.current = true;
 
-    const kanaShuffle = [...HIRAGANA_DATA].sort(() => 0.5 - Math.random()).slice(0, 4);
-    kanaShuffle.forEach(k => {
-      const distractors = HIRAGANA_DATA.filter(x => x.romaji !== k.romaji)
-        .map(x => x.romaji)
-        .sort(() => 0.5 - Math.random())
-        .slice(0, 3);
-      generated.push({
-        prompt: k.kana,
-        sub: 'What is the reading of this kana?',
-        options: [k.romaji, ...distractors].sort(() => 0.5 - Math.random()),
-        correct: k.romaji,
-        audio: k.kana,
-      });
-    });
-
-    const kanjiShuffle = [...(kanjiN5 as any[])].sort(() => 0.5 - Math.random()).slice(0, 3);
-    kanjiShuffle.forEach(kj => {
-      const meaning = kj.meanings[0] || 'meaning';
-      const distractors = (kanjiN5 as any[])
-        .filter(x => x.kanjiChar !== kj.kanjiChar)
-        .map(x => x.meanings[0] || 'other')
-        .sort(() => 0.5 - Math.random())
-        .slice(0, 3);
-      generated.push({
-        prompt: kj.kanjiChar,
-        sub: 'Select the English meaning of this kanji:',
-        options: [meaning, ...distractors].sort(() => 0.5 - Math.random()),
-        correct: meaning,
-        audio: kj.onyomi?.[0] || kj.kunyomi?.[0] || kj.kanjiChar,
-      });
-    });
-
-    const vocabShuffle = [...(vocabN5 as any[])].sort(() => 0.5 - Math.random()).slice(0, 3);
-    vocabShuffle.forEach(v => {
-      const def = v.waller_definition?.split(';')?.[0] || 'word';
-      const distractors = (vocabN5 as any[])
-        .filter(x => x.jmdict_seq !== v.jmdict_seq)
-        .map(x => x.waller_definition?.split(';')?.[0] || 'other')
-        .sort(() => 0.5 - Math.random())
-        .slice(0, 3);
-      generated.push({
-        prompt: v.kanji || v.kana,
-        sub: `Reading: ${v.kana} • What does this mean?`,
-        options: [def, ...distractors].sort(() => 0.5 - Math.random()),
-        correct: def,
-        audio: v.kana,
-      });
-    });
-
-    const finalDeck = generated.sort(() => 0.5 - Math.random());
+    const today = dayKeyOf(new Date(), -new Date().getTimezoneOffset());
+    const finalDeck = buildGauntletQuestions({ dayKey: today, deck, kana: HIRAGANA_DATA });
     setQuestions(finalDeck);
-    setCurrentIndex(0);
-    setCorrectCount(0);
-    setTimeSeconds(0);
-    setIsCompleted(false);
 
     if (finalDeck[0]?.audio) {
       speakJapanese(finalDeck[0].audio);
@@ -100,18 +44,20 @@ export function DailyGauntletWeb({ onExit }: DailyGauntletWebProps) {
     timerRef.current = setInterval(() => {
       setTimeSeconds(s => s + 1);
     }, 1000);
+  }, [loading, deck]);
 
-    return () => {
-      if (timerRef.current) clearInterval(timerRef.current);
-    };
+  useEffect(() => () => {
+    if (timerRef.current) clearInterval(timerRef.current);
   }, []);
 
   const handleSelectOption = (opt: string) => {
     if (selectedOption || isCompleted) return;
     setSelectedOption(opt);
 
-    const isCorrect = opt === questions[currentIndex].correct;
+    const question = questions[currentIndex];
+    const isCorrect = opt === question.correct;
     if (isCorrect) setCorrectCount(c => c + 1);
+    void reportAnswer(question.cardId, isCorrect);
 
     setTimeout(() => {
       if (currentIndex < questions.length - 1) {
@@ -132,36 +78,18 @@ export function DailyGauntletWeb({ onExit }: DailyGauntletWebProps) {
     setIsCompleted(true);
     confetti({ particleCount: 100, spread: 80, origin: { y: 0.6 } });
 
-    const accuracy = Math.round((finalCorrect / questions.length) * 100);
     const speedBonus = Math.max(0, 180 - timeSeconds) * 2;
-    const finalScore = finalCorrect * 50 + speedBonus;
+    const leaderboardScore = finalCorrect * 50 + speedBonus;
 
-    if (profile) {
-      setIsSubmitting(true);
-      const todayDate = new Date().toISOString().split('T')[0];
-      await fetchWithAuth('/api/v1/profile', {
-        method: 'PUT',
-        body: JSON.stringify({
-          displayName: profile.displayName,
-          avatarEmoji: profile.avatarEmoji,
-          beltRank: profile.beltRank,
-          level: profile.level,
-          totalXp: profile.totalXp + finalScore,
-          weeklyXp: profile.weeklyXp + finalScore,
-          weekId: profile.weekId,
-          currentStreak: profile.currentStreak + 1,
-          lastActiveDate: new Date().toISOString(),
-          daily: {
-            date: todayDate,
-            score: finalScore,
-            timeSeconds,
-            accuracy,
-          },
-        }),
-      });
-      setIsSubmitting(false);
-      refreshProfile?.();
-    }
+    setIsSubmitting(true);
+    const outcome = await finishRun({
+      correct: finalCorrect,
+      total: questions.length,
+      score: leaderboardScore,
+      timeSeconds,
+    });
+    setXpEarned(outcome.xpGranted);
+    setIsSubmitting(false);
   };
 
   const currentQ = questions[currentIndex];
@@ -223,7 +151,11 @@ export function DailyGauntletWeb({ onExit }: DailyGauntletWebProps) {
             </div>
 
             <p className="text-xs text-[#8fa2aa]">
-              {isSubmitting ? 'Syncing score to Cloud...' : 'Your score has been synchronized to the cloud!'}
+              {isSubmitting
+                ? 'Saving your result...'
+                : xpEarned > 0
+                  ? `+${xpEarned} XP earned. Misses are back in your review queue.`
+                  : 'No XP this time: today\'s Gauntlet XP is already claimed or you are not signed in.'}
             </p>
 
             <button

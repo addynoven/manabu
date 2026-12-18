@@ -1,5 +1,6 @@
 import type { CatchDifficulty, CatchMode, CatchTarget, CatchFallingItem, CatchItemCandidate } from '../models/arcade.model';
 export type { CatchDifficulty, CatchMode, CatchTarget, CatchFallingItem, CatchItemCandidate } from '../models/arcade.model';
+import type { GameWord } from './learnerDeck';
 import n5Kanji from '@/data/kanji_n5.json';
 import n4Kanji from '@/data/kanji_n4.json';
 import n3Kanji from '@/data/kanji_n3.json';
@@ -67,8 +68,37 @@ export function getCandidatePool(mode: CatchMode): CatchItemCandidate[] {
   }
 }
 
-export function getRandomCatchTarget(mode: CatchMode, excludeIds: Set<string> = new Set()): CatchTarget {
-  const pool = getCandidatePool(mode);
+/** Words longer than this do not fit a falling tile. */
+const MAX_CATCH_GLYPH_LENGTH = 3;
+const CATCH_TARGET_WINDOW = 20;
+
+export interface LearnerCatchPools {
+  /** Words the next target is drawn from: the due and weak cards at the front of the deck. */
+  targets: CatchItemCandidate[];
+  /** Everything that may fall as a distractor. */
+  distractors: CatchItemCandidate[];
+}
+
+/** Catch candidates built from the learner's deck; the candidate id is the SRS card id so catches can be written back. */
+export function learnerCatchPools(deck: readonly GameWord[]): LearnerCatchPools {
+  const distractors = deck
+    .filter(word => Array.from(word.front).length <= MAX_CATCH_GLYPH_LENGTH)
+    .map((word): CatchItemCandidate => ({
+      id: word.cardId,
+      glyph: word.front,
+      romaji: word.reading,
+      meaning: word.meaning.split(';')[0].trim(),
+      category: word.kind,
+    }));
+  return { targets: distractors.slice(0, CATCH_TARGET_WINDOW), distractors };
+}
+
+export function getRandomCatchTarget(
+  mode: CatchMode,
+  excludeIds: Set<string> = new Set(),
+  poolOverride?: CatchItemCandidate[],
+): CatchTarget {
+  const pool = poolOverride ?? getCandidatePool(mode);
   const eligible = pool.filter(item => !excludeIds.has(item.id));
   const candidate = eligible.length > 0
     ? eligible[Math.floor(Math.random() * eligible.length)]
