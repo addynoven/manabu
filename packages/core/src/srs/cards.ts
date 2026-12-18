@@ -120,3 +120,15 @@ export function deleteCard(snapshot: SrsSnapshot, cardId: string, now: Date): Sr
     ),
   };
 }
+
+/** Leech recovery: wipe the lapse count and unsuspend so the card gets another chance. */
+export function resetLeech(snapshot: SrsSnapshot, cardId: string, now: Date): SrsSnapshot {
+  return {
+    ...snapshot,
+    cards: snapshot.cards.map((record) =>
+      record.cardId === cardId
+        ? { ...record, suspended: false, card: { ...record.card, lapses: 0 }, updatedAt: now.toISOString() }
+        : record,
+    ),
+  };
+}

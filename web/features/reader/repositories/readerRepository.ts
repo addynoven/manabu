@@ -1,13 +1,9 @@
-import { fetchWithAuth } from '@/core/api/httpClient';
+import { addVocabWords, listVocabWords } from '@/features/srs';
 import type { AddWordOutcome, DictionaryEntry, Story } from '../models/reader.types';
 import { PUBLIC_DOMAIN_STORIES } from '../models/publicDomainStories';
 
 const KNOWN_IDS_KEY = 'manabu.reader.knownIds';
 const PENDING_ADDS_KEY = 'manabu.reader.pendingAdds';
-
-interface QueueResponse {
-  allCards: Array<{ cardId: string }>;
-}
 
 function readIdList(storageKey: string): string[] {
   if (typeof localStorage === 'undefined') return [];
@@ -35,42 +31,28 @@ export async function loadStories(): Promise<Story[]> {
   return [...(mod.default as Story[]), ...PUBLIC_DOMAIN_STORIES];
 }
 
-/** Card ids the learner owns: server cards when online, last cached copy offline, plus words queued offline. */
-export async function loadKnownWordIds(isSignedIn: boolean): Promise<Set<string>> {
-  const known = new Set<string>(readIdList(KNOWN_IDS_KEY));
-  for (const id of readIdList(PENDING_ADDS_KEY)) known.add(id);
-  if (!isSignedIn) return known;
-
-  const res = await fetchWithAuth<QueueResponse>('/api/v1/srs/queue');
-  if (res.ok && res.data) {
-    const serverIds = res.data.allCards.map((card) => card.cardId);
-    writeIdList(KNOWN_IDS_KEY, serverIds);
-    for (const id of serverIds) known.add(id);
-  }
-  return known;
+/**
+ * Dictionary ids of words the learner already has a card for. Cards live in the local-first SRS store,
+ * so this works for guests and offline.
+ */
+export async function loadKnownWordIds(uid: string | null, entries: readonly DictionaryEntry[]): Promise<Set<string>> {
+  await migrateLegacyAdds(uid, entries);
+  const ownedWords = await listVocabWords(uid);
+  return new Set(entries.filter((entry) => ownedWords.has(entry.word)).map((entry) => entry.id));
 }
 
-async function postCards(cardIds: string[]): Promise<boolean> {
-  const res = await fetchWithAuth('/api/v1/srs/cards', {
-    method: 'POST',
-    body: JSON.stringify({ cards: cardIds.map((cardId) => ({ cardId, cardType: 'vocab' })) }),
-  });
-  return res.ok;
+/** Words queued by the old server-only flow become local cards once, then the legacy keys are dropped. */
+async function migrateLegacyAdds(uid: string | null, entries: readonly DictionaryEntry[]): Promise<void> {
+  const legacyIds = new Set([...readIdList(PENDING_ADDS_KEY), ...readIdList(KNOWN_IDS_KEY)]);
+  if (legacyIds.size === 0) return;
+  const words = entries.filter((entry) => legacyIds.has(entry.id)).map((entry) => entry.word);
+  if (words.length > 0) await addVocabWords(words, uid);
+  localStorage.removeItem(PENDING_ADDS_KEY);
+  localStorage.removeItem(KNOWN_IDS_KEY);
 }
 
-/** Sends words queued while offline or signed out; call after sign-in or reconnect. */
-export async function flushPendingAdds(): Promise<void> {
-  const pending = readIdList(PENDING_ADDS_KEY);
-  if (pending.length === 0) return;
-  if (await postCards(pending)) writeIdList(PENDING_ADDS_KEY, []);
-}
-
-export async function addWordToDeck(wordId: string, knownIds: ReadonlySet<string>): Promise<AddWordOutcome> {
-  if (knownIds.has(wordId)) return 'already-saved';
-  if (await postCards([wordId])) {
-    writeIdList(KNOWN_IDS_KEY, [...readIdList(KNOWN_IDS_KEY), wordId]);
-    return 'added';
-  }
-  writeIdList(PENDING_ADDS_KEY, [...readIdList(PENDING_ADDS_KEY), wordId]);
-  return 'queued-offline';
+export async function addWordToDeck(entry: DictionaryEntry, knownIds: ReadonlySet<string>, uid: string | null): Promise<AddWordOutcome> {
+  if (knownIds.has(entry.id)) return 'already-saved';
+  await addVocabWords([entry.word], uid);
+  return 'added';
 }

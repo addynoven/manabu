@@ -5,7 +5,7 @@ import { StitchHeader } from '@/features/shell';
 import { speakJapanese } from '@/features/content';
 import { Zap, RefreshCw } from 'lucide-react';
 import type { SrsGrade } from '@manabu/core';
-import { FsrsRetentionGraph } from '../../components/FsrsRetentionGraph';
+import { FsrsRetentionGraph, LeechList, SrsSettingsPanel } from '../../components';
 import { useSrsQueue, type SrsItem } from '../../hooks/useSrsQueue';
 import {
   ReviewHeader,
@@ -41,7 +41,8 @@ const STAGE_COLORS = [
 
 export function ReviewScreen() {
   const {
-    dueQueue, allCards, stageSummary, streak, goal, loading: queueLoading, submitReview, refetch, intervalLabels,
+    dueQueue, allCards, stageSummary, streak, goal, leeches, settings, updateSettings, fixLeech,
+    loading: queueLoading, submitReview, refetch, intervalLabels,
   } = useSrsQueue();
 
   const [renderedAtMs] = useState(() => Date.now());
@@ -107,6 +108,9 @@ export function ReviewScreen() {
             {streak.current}-day streak · daily goal {Math.min(goal.done, goal.goal)}/{goal.goal}
             {goal.reached ? ' ✓' : ''}
           </p>
+
+          <SrsSettingsPanel settings={settings} onChange={updateSettings} />
+          <LeechList leeches={leeches} onFix={fixLeech} />
 
           <SrsProgressionPyramid
             apprenticeCount={stageSummary.apprenticeCount}

@@ -1,9 +1,11 @@
-import { cardSeedsForLesson, kanjiCardId, SyncResponseSchema, type CardSeed, type SrsSnapshot } from '@manabu/core';
+import { cardSeedsForLesson, dayKeyOf, kanjiCardId, vocabCardId, SyncResponseSchema, type CardSeed, type SrsSnapshot } from '@manabu/core';
 import { fetchWithAuth } from '@/core/api/httpClient';
+import { recordLessonCompletion } from '../repositories/srsPreferences';
 import { loadCardContent } from '../data/cardFaceIndex';
 import { IndexedDbSrsStore } from '../repositories/srsIndexedDbStore';
 import {
   createCards,
+  loadSnapshot,
   GUEST_NAMESPACE,
   migrateGuestToAccount,
   syncNamespace,
@@ -45,6 +47,8 @@ export interface CompletedLesson {
 
 /** Lesson completion explicitly creates the cards for the words (and the kanji inside them) it taught. */
 export async function completeLessonCards(lesson: CompletedLesson, uid: string | null): Promise<void> {
+  const context = srsContext(uid);
+  recordLessonCompletion(dayKeyOf(context.now(), context.offsetMinutes), lesson.id);
   const keywords = lesson.vocabKeywords ?? [];
   if (keywords.length === 0) return;
   const { kanjiCharacters } = await loadCardContent();
@@ -52,6 +56,20 @@ export async function completeLessonCards(lesson: CompletedLesson, uid: string |
     .filter((character) => kanjiCharacters.has(character))
     .map((character) => ({ cardId: kanjiCardId(character), cardType: 'kanji' }));
   const seeds = [...cardSeedsForLesson({ lessonId: lesson.id, vocabKeywords: keywords }), ...kanjiSeeds];
-  await createCards(srsContext(uid), seeds);
+  await createCards(context, seeds);
+  void syncIfSignedIn(uid);
+}
+
+/** Vocab words the learner already has a card for, for example to colour known words in the Reader. */
+export async function listVocabWords(uid: string | null): Promise<Set<string>> {
+  const snapshot = await loadSnapshot(srsContext(uid));
+  const prefix = 'vocab:';
+  return new Set(
+    snapshot.cards.filter((card) => !card.deleted && card.cardId.startsWith(prefix)).map((card) => card.cardId.slice(prefix.length)),
+  );
+}
+
+export async function addVocabWords(words: readonly string[], uid: string | null): Promise<void> {
+  await createCards(srsContext(uid), words.map((word) => ({ cardId: vocabCardId(word), cardType: 'vocab' as const })));
   void syncIfSignedIn(uid);
 }

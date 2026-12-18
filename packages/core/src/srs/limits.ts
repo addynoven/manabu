@@ -8,6 +8,26 @@ export interface DailyLimits {
 export const DEFAULT_DAILY_LIMITS: DailyLimits = { newCardsPerDay: 20, reviewsPerDay: 200 };
 export const DEFAULT_DAILY_GOAL = 20;
 
+export interface SrsSettings extends DailyLimits {
+  /** Points per day: one per review, `GOAL_POINTS_PER_LESSON` per completed lesson. */
+  dailyGoal: number;
+}
+export const DEFAULT_SRS_SETTINGS: SrsSettings = { ...DEFAULT_DAILY_LIMITS, dailyGoal: DEFAULT_DAILY_GOAL };
+
+const SETTING_BOUNDS = { newCardsPerDay: [0, 200], reviewsPerDay: [0, 2000], dailyGoal: [1, 500] } as const;
+
+/** Accepts untrusted storage content; anything invalid falls back to the default for that field. */
+export function sanitizeSrsSettings(raw: unknown): SrsSettings {
+  const source = typeof raw === 'object' && raw !== null ? (raw as Record<string, unknown>) : {};
+  const result = { ...DEFAULT_SRS_SETTINGS };
+  for (const key of Object.keys(SETTING_BOUNDS) as Array<keyof typeof SETTING_BOUNDS>) {
+    const value = source[key];
+    const [min, max] = SETTING_BOUNDS[key];
+    if (typeof value === 'number' && Number.isFinite(value)) result[key] = Math.min(max, Math.max(min, Math.round(value)));
+  }
+  return result;
+}
+
 /** Local calendar day of an instant; `offsetMinutes` is `-getTimezoneOffset()` of the learner's device. */
 export function dayKeyOf(instant: Date | string, offsetMinutes: number): DayKey {
   const shifted = new Date(new Date(instant).getTime() + offsetMinutes * 60_000);

@@ -7,6 +7,8 @@ import {
   mergeActivityDays,
   migrateGuestSnapshot,
   recordActivityDay,
+  resetLeech,
+  deleteCard,
   type CardSeed,
   type SrsCardRecord,
   type SrsGrade,
@@ -70,6 +72,20 @@ export async function reviewCardNow(
     logId: `${meta.deviceId}:${context.newId()}`,
     dayKey: dayKeyOf(now, context.offsetMinutes),
   });
+  await persistChanges(context, before, after);
+  return after;
+}
+
+export async function resetLeechCard(context: SrsContext, cardId: string): Promise<SrsSnapshot> {
+  const before = await loadSnapshot(context);
+  const after = resetLeech(before, cardId, context.now());
+  await persistChanges(context, before, after);
+  return after;
+}
+
+export async function removeCard(context: SrsContext, cardId: string): Promise<SrsSnapshot> {
+  const before = await loadSnapshot(context);
+  const after = deleteCard(before, cardId, context.now());
   await persistChanges(context, before, after);
   return after;
 }

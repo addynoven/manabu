@@ -7,8 +7,8 @@ import {
   countToday,
   dailyGoalProgress,
   dayKeyOf,
-  DEFAULT_DAILY_GOAL,
-  DEFAULT_DAILY_LIMITS,
+  isLeech,
+  type SrsSettings,
   previewIntervals,
   resolveCardFace,
   stageOfCard,
@@ -20,7 +20,8 @@ import {
 import { useAuth } from '@/features/auth';
 import { loadCardContent } from '../data/cardFaceIndex';
 import { adoptGuestProgress, srsContext, syncIfSignedIn } from '../services/srsRuntime';
-import { loadSnapshot, reviewCardNow } from '../services/srsService';
+import { lessonsCompletedOn, loadSrsSettings, saveSrsSettings } from '../repositories/srsPreferences';
+import { loadSnapshot, removeCard, resetLeechCard, reviewCardNow } from '../services/srsService';
 
 export interface SrsItem {
   id: string;
@@ -84,6 +85,7 @@ export function useSrsQueue() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [clock, setClock] = useState(() => new Date());
+  const [settings, setSettings] = useState<SrsSettings>(() => loadSrsSettings());
 
   const refetch = useCallback(async () => {
     if (authLoading) return;
@@ -114,16 +116,17 @@ export function useSrsQueue() {
   const derived = useMemo(() => {
     const live = snapshot.cards.filter((record) => !record.deleted);
     const counts = countToday(snapshot.logs, today, offsetMinutes);
-    const session = buildSession({ cards: live, now: clock, limits: DEFAULT_DAILY_LIMITS, today: counts });
+    const session = buildSession({ cards: live, now: clock, limits: settings, today: counts });
     const allCards = live.map((record) => toItem(record, faces));
     return {
       dueQueue: session.map((record) => toItem(record, faces)),
       allCards,
       stageSummary: summariseStages(allCards),
       streak: computeStreak(snapshot.activityDays, today),
-      goal: dailyGoalProgress(counts.total, 0, DEFAULT_DAILY_GOAL),
+      leeches: live.filter((record) => isLeech(record.card)).map((record) => toItem(record, faces)),
+      goal: dailyGoalProgress(counts.total, lessonsCompletedOn(today), settings.dailyGoal),
     };
-  }, [snapshot, faces, clock, today, offsetMinutes]);
+  }, [snapshot, faces, clock, today, offsetMinutes, settings]);
 
   /** Applies the grade locally, then syncs in the background. Returns the card's next due time in ms. */
   const submitReview = useCallback(
@@ -143,6 +146,20 @@ export function useSrsQueue() {
     [uid],
   );
 
+  const updateSettings = useCallback((next: SrsSettings) => {
+    saveSrsSettings(next);
+    setSettings(loadSrsSettings());
+  }, []);
+
+  const fixLeech = useCallback(
+    async (cardId: string, action: 'reset' | 'remove') => {
+      const context = srsContext(uid);
+      setSnapshot(await (action === 'reset' ? resetLeechCard(context, cardId) : removeCard(context, cardId)));
+      void syncIfSignedIn(uid);
+    },
+    [uid],
+  );
+
   const intervalLabels = useCallback(
     (cardId: string) => {
       const record = snapshot.cards.find((candidate) => candidate.cardId === cardId);
@@ -158,5 +175,8 @@ export function useSrsQueue() {
     refetch,
     submitReview,
     intervalLabels,
+    settings,
+    updateSettings,
+    fixLeech,
   };
 }
