@@ -7,13 +7,14 @@
 <p align="center">
   <strong>Master Japanese — from first Kana to JLPT N1</strong>
   <br />
-  Standalone Expo React Native Mobile App & Next.js 16 Web Workstation with stroke tracing, FSRS-6 spaced repetition, live cross-platform PvP, and arcade games.
+  An offline-first Expo React Native app and a Next.js 16 web app with a 30-unit curriculum, stroke tracing, FSRS spaced repetition, arcade games and (when a Valkey cache is configured) live PvP duels.
 </p>
 
 <p align="center">
   <a href="https://manabu-admin.vercel.app" target="_blank">
     <img src="https://img.shields.io/badge/Live_Web_App-manabu--admin.vercel.app-7928CA?logo=vercel&logoColor=white" alt="Live Web App" />
   </a>
+  <a href="https://github.com/addynoven/manabu/actions/workflows/ci.yml"><img src="https://github.com/addynoven/manabu/actions/workflows/ci.yml/badge.svg" alt="CI" /></a>
   <img src="https://img.shields.io/badge/Expo_SDK-57-000020?logo=expo" alt="Expo SDK 57" />
   <img src="https://img.shields.io/badge/React_Native-0.86.3-61DAFB?logo=react" alt="React Native 0.86.3" />
   <img src="https://img.shields.io/badge/Next.js-16.3-black?logo=next.js" alt="Next.js 16" />
@@ -23,79 +24,78 @@
 
 ---
 
-## 🏗️ Repository Workspace Structure
+## Screenshots (mobile app)
 
-The repository is organized into two 100% standalone application workspaces:
+<p align="center">
+  <img src=".github/screenshots/dojo.png" width="23%" alt="Dojo curriculum" />
+  <img src=".github/screenshots/review.png" width="23%" alt="FSRS review" />
+  <img src=".github/screenshots/arcade.png" width="23%" alt="Arcade" />
+  <img src=".github/screenshots/profile.png" width="23%" alt="Profile" />
+</p>
+
+## Try it in 60 seconds
+
+1. Open **https://manabu-admin.vercel.app**.
+2. Click **"Try as guest — no account needed"**. No sign-up, no Firebase.
+3. Browse the 30-unit curriculum, then open **Kana**, **Kanji**, **Vocab**, **Academy** and **Conjugator** from the top bar.
+
+Guest mode is client-only: lessons and reference pages work, but progress sync, SRS reviews, friends and duels need an account (Google or email sign-in). If the backend is down the site shows a "Backend offline" banner instead of failing silently. Health: `GET /api/health` (200, or 503 when the database or a configured cache is unreachable).
+
+## What is real and what is not
+
+- **Mobile (Expo)**: offline-first. Local FSRS-6 engine, content sync, MMKV storage, 41 test files / 243 unit tests. Not published to a store; build it yourself (below).
+- **Web (Next.js 16)**: App Router, thin route adapters in `app/`, infrastructure in `core/`, self-contained domain modules in `features/`. Postgres (Neon in production) for profiles, SRS state, friends, challenges and cloud backup. Valkey/Redis is **optional**: without it the app uses an in-process cache, live duels are disabled, and rate limits/admin sessions are per instance (details in [SECURITY.md](SECURITY.md)).
+- **Known gaps**: client-reported arcade scores are only plausibility-checked; ~266 lint warnings and a few files over 500 lines remain as tracked backlog; no E2E tests; accessibility has not been audited.
+
+## Architecture
 
 ```text
-manabu/
-├── mobile/                   # Standalone Expo React Native Mobile App Workspace
-│   ├── src/                  # React Native features, screens, components, stores
-│   ├── android/              # Native Android build project & Gradle settings
-│   ├── assets/               # Mobile fonts, splash screens, icons
-│   ├── app.json              # Expo App configuration
-│   ├── package.json          # Mobile dependencies & Expo runner scripts
-│   └── tsconfig.json         # Mobile TypeScript configuration
-│
-├── web/                      # Standalone Next.js 16 Web Workstation Workspace
-│   ├── app/                  # Route adapters & Next.js App Router endpoints
-│   ├── core/                 # Web infrastructure (Aiven PostgreSQL, Valkey Redis)
-│   ├── features/             # Self-contained Web domain modules & screens
-│   ├── package.json          # Next.js dependencies & web scripts
-│   └── scripts/              # Curriculum exporter script (syncs mobile data to web)
-│
-├── README.md                 # Monorepo architecture & setup guide
-├── SCHEMA.md                 # PostgreSQL & Valkey database schema
-├── firebase.json             # Firebase configuration
-└── LICENSE                   # MIT License
+Expo app (offline-first, local FSRS) --sync--> Next.js API routes (web/app/api)
+Browser (Next.js pages: features/*/screens)  --> Next.js API routes
+API routes --> features/*/repositories --> Postgres (manabu schema)   [required]
+                                      \--> Valkey / in-memory cache    [optional]
+Auth: Firebase ID tokens verified server-side (JWKS). Admin: /admin with signed session cookie.
 ```
 
----
+```text
+mobile/   Expo app (src/app routes, src/features/*)
+web/      app/ (thin routes)  core/ (db, cache, network, ui primitives)  features/ (auth, srs, arcade, duels, friends, content, admin, shell)
+data/     curriculum source of truth (data/units/units.json -> web/data/curriculum.json via `bun run sync:curriculum`)
+SCHEMA.md database schema    docs/ architecture blueprint
+```
 
-## 🚀 Running Each Application
-
-Because `web/` and `mobile/` are completely isolated standalone applications with their own dependencies:
-
-### 📱 1. Mobile Application (React Native / Expo)
+## Run it locally
 
 ```bash
-cd mobile
-
-# Install dependencies
+# Web (needs a Postgres; Valkey optional)
+cd web
+cp .env.example .env.local            # set DATABASE_URL
+docker compose up -d                  # optional local Postgres + Valkey
 bun install
+bun run migrate                       # creates the manabu schema
+bun run dev
 
-# Start Expo development server
-bun run start
-
-# Run on Android emulator / device
-bun run android
+# Mobile
+cd mobile && bun install && bun run start
 ```
 
-### 💻 2. Web Workstation (Next.js 16)
+## Tests
 
 ```bash
 cd web
+bun run test               # 32 unit tests: FSRS wrapper, duels (in-memory cache), admin session, cache. No DB needed.
+bun run test:integration   # DB tests; skipped without DATABASE_URL (use docker compose or any Postgres + `bun run migrate`)
+bunx tsc --noEmit && bunx eslint
 
-# Install dependencies
-bun install
-
-# Start local Next.js development server
-bun run dev
-
-# Build production bundle
-bun run build
-
-# Sync latest 30-Unit curriculum data from mobile/
-bun run sync:curriculum
+cd ../mobile
+bunx tsc --noEmit && bunx vitest run
 ```
 
----
+CI (`.github/workflows/ci.yml`) runs web tsc + eslint + unit tests, web integration tests against a Postgres service, and mobile tsc + vitest.
 
-## 🧪 Testing & Type Checking
+## Deploying
 
-- **Mobile App**: `cd mobile && bunx tsc --noEmit`
-- **Web App**: `cd web && bun run build`
-- **FSRS-6 Integration Tests**: `cd web && bun test`
+The Vercel project is not guaranteed to be Git-connected; after merging run `vercel deploy --prod` from `web/`. Set `DATABASE_URL` (and optionally `VALKEY_URL`, `ADMIN_SECRET`, `ADMIN_JWT_SECRET`) as described in `web/.env.example`.
 
 ---
 
