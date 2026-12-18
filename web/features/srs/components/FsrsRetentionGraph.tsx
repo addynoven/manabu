@@ -12,15 +12,11 @@ export interface SrsCardProp {
 interface FsrsRetentionGraphProps {
   cards?: SrsCardProp[];
   stability?: number;
-  difficulty?: number;
-  efficiencyAdvantage?: number;
 }
 
 export function FsrsRetentionGraph({
   cards = [],
-  stability = 14.8,
-  difficulty = 4.2,
-  efficiencyAdvantage = 14.2,
+  stability,
 }: FsrsRetentionGraphProps) {
   const now = Date.now();
   const [hoveredBucket, setHoveredBucket] = useState<string | null>(null);
@@ -119,10 +115,12 @@ export function FsrsRetentionGraph({
             <span className="text-text-secondary block text-[10px] uppercase font-bold">Active Items</span>
             <span className="text-white font-bold text-sm">{counts.total}</span>
           </div>
-          <div className="bg-background-deep px-3.5 py-2 rounded-xl border border-border-hairline">
-            <span className="text-text-secondary block text-[10px] uppercase font-bold">Memory Half-Life</span>
-            <span className="text-amber-400 font-bold text-sm">{stability.toFixed(1)}d</span>
-          </div>
+          {stability !== undefined && (
+            <div className="bg-background-deep px-3.5 py-2 rounded-xl border border-border-hairline">
+              <span className="text-text-secondary block text-[10px] uppercase font-bold">Avg. Stability</span>
+              <span className="text-amber-400 font-bold text-sm">{stability.toFixed(1)}d</span>
+            </div>
+          )}
         </div>
       </div>
 
@@ -347,9 +345,6 @@ export function FsrsRetentionGraph({
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
           <span>FSRS-6 automatically schedules reviews before retention drops below 90%</span>
-        </div>
-        <div className="font-mono text-text-muted">
-          Efficiency Advantage: <strong className="text-emerald-400">+{efficiencyAdvantage}% vs SM-2</strong>
         </div>
       </div>
     </div>

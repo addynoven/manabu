@@ -6,17 +6,8 @@ import { speakJapanese } from '../../../models/kana';
 import { Mic, Volume2, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
 import { Icon } from '@/core/components/Icon';
 
-interface PitchPattern {
-  type: string;
-  downstep: string;
-  pattern: string;
-  moras: Array<{ mora: string; high: boolean; isDrop?: boolean }>;
-  rule: string;
-}
-
 interface VocabDetailInspectorProps {
   selectedWord: VocabItem;
-  currentPitch: PitchPattern;
   hideFurigana: boolean;
   speechSpeed: number;
   onToggleFurigana: () => void;
@@ -62,7 +53,6 @@ function calculateJapaneseSimilarity(a: string, b: string): number {
 
 export function VocabDetailInspector({
   selectedWord,
-  currentPitch,
   hideFurigana,
   speechSpeed,
   onToggleFurigana,
@@ -282,52 +272,6 @@ export function VocabDetailInspector({
               <span>{errorMessage}</span>
             </div>
           )}
-        </div>
-
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">
-              PITCH ACCENT PROFILE
-            </span>
-            <span className="text-xs font-mono text-accent-gold font-bold">{currentPitch.type}</span>
-          </div>
-          <div className="bg-tatami-canvas border border-tatami-grid rounded-xl p-3.5 relative overflow-hidden">
-            <div className="relative z-10 flex items-center justify-around py-2">
-              {currentPitch.moras.map((m, mIdx) => (
-                <React.Fragment key={mIdx}>
-                  <div className="flex flex-col items-center gap-1.5 relative">
-                    <span className="text-[10px] font-mono text-text-muted">Mora {mIdx + 1}</span>
-                    <div
-                      className={`w-5 h-5 rounded-full flex items-center justify-center border-2 ${
-                        m.high
-                          ? 'bg-primary-container border-white shadow-[0_0_12px_#c74a4a]'
-                          : 'bg-surface-muted border-text-muted'
-                      }`}
-                    >
-                      <span className={`w-1.5 h-1.5 rounded-full ${m.high ? 'bg-white' : 'bg-text-muted'}`} />
-                    </div>
-                    <span className={`text-lg font-bold ${m.high ? 'text-white' : 'text-text-secondary'}`}>
-                      {m.mora}
-                    </span>
-                    <span
-                      className={`text-[10px] font-mono uppercase ${
-                        m.high ? 'text-primary font-bold' : 'text-text-muted'
-                      }`}
-                    >
-                      {m.high ? 'High ▾' : 'Low'}
-                    </span>
-                  </div>
-                  {mIdx < currentPitch.moras.length - 1 && (
-                    <div className="flex-1 h-[2px] bg-gradient-to-r from-text-muted to-primary-container mx-1 -mt-4" />
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-            <div className="mt-2 pt-2 border-t border-border-subtle text-[11px] text-text-secondary flex items-center justify-between">
-              <span>Rule: {currentPitch.rule}</span>
-              <span className="font-mono text-text-muted">Downstep: {currentPitch.downstep}</span>
-            </div>
-          </div>
         </div>
 
         <div className="space-y-2.5 pt-1">

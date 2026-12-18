@@ -7,28 +7,24 @@ interface VocabHeaderFilterProps {
   search: string;
   selectedLevel: string;
   filterType: 'all' | 'verbs' | 'nouns' | 'i_adj' | 'na_adj' | 'adverbs' | 'counters';
-  showPitchCurves: boolean;
   totalWords: number;
   filteredCount: number;
   levelCounts: Record<string, number>;
   onSearchChange: (val: string) => void;
   onSelectLevel: (lvl: string) => void;
   onFilterChange: (type: 'all' | 'verbs' | 'nouns' | 'i_adj' | 'na_adj' | 'adverbs' | 'counters') => void;
-  onTogglePitchCurves: () => void;
 }
 
 export function VocabHeaderFilter({
   search,
   selectedLevel,
   filterType,
-  showPitchCurves,
   totalWords,
   filteredCount,
   levelCounts,
   onSearchChange,
   onSelectLevel,
   onFilterChange,
-  onTogglePitchCurves,
 }: VocabHeaderFilterProps) {
   return (
     <section className="w-full bg-surface-base border-b border-border-hairline px-4 sm:px-6 py-6 shadow-sm">
@@ -37,10 +33,10 @@ export function VocabHeaderFilter({
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-border-subtle">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tracking-tight">
-              JLPT Master Vocabulary &amp; Pitch Accent Explorer
+              JLPT Vocabulary
             </h1>
             <p className="text-xs sm:text-sm text-text-secondary mt-1 max-w-3xl">
-              Browse 3,500+ vocabulary entries across all JLPT levels. Inspect Tokyo standard pitch accent downsteps (平板, 頭高, 中高, 尾高), listen to native pronunciation, and test your speech pronunciation.
+              Browse JLPT vocabulary, listen to native pronunciation and test your own.
             </p>
           </div>
 
@@ -119,19 +115,6 @@ export function VocabHeaderFilter({
           })}
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1 text-xs border-t border-border-subtle">
-          <button
-            onClick={onTogglePitchCurves}
-            className={`px-2.5 py-1 rounded-lg border text-xs flex items-center gap-1.5 transition-colors ${
-              showPitchCurves
-                ? 'bg-surface-muted border-border-hairline text-accent-gold'
-                : 'bg-background-deep border-border-hairline text-text-secondary hover:text-white'
-            }`}
-          >
-            <Icon name={showPitchCurves ? 'check_box' : 'check_box_outline_blank'} className="text-[15px]" />
-            <span>Show Pitch Accent Downstep Profiles</span>
-          </button>
-        </div>
       </div>
     </section>
   );

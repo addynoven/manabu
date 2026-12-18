@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StitchHeader } from '@/core/components/StitchHeader';
 import { AuthGate } from '@/features/auth';
 import { speakJapanese } from '@/features/content';
@@ -84,6 +84,13 @@ export function ReviewScreen() {
     }
   };
 
+  // Only cards that carry a stored FSRS stability count; never invent a value for the rest.
+  const averageStability = useMemo(() => {
+    const measured = allCards.filter((card) => typeof card.stability === 'number' && card.stability > 0);
+    if (measured.length === 0) return undefined;
+    return Number((measured.reduce((sum, card) => sum + (card.stability ?? 0), 0) / measured.length).toFixed(1));
+  }, [allCards]);
+
   return (
     <AuthGate>
       <div className="flex min-h-screen flex-col">
@@ -106,27 +113,7 @@ export function ReviewScreen() {
 
           <FsrsRetentionGraph
             cards={allCards}
-            stability={
-              allCards.length > 0
-                ? Number(
-                    (
-                      allCards.reduce((sum, item) => sum + (item.stability || item.stage * 1.8), 0) /
-                      allCards.length
-                    ).toFixed(1)
-                  )
-                : 14.8
-            }
-            difficulty={
-              allCards.length > 0
-                ? Number(
-                    (
-                      allCards.reduce((sum, item) => sum + (item.difficulty || 4.2), 0) /
-                      allCards.length
-                    ).toFixed(1)
-                  )
-                : 4.2
-            }
-            efficiencyAdvantage={14.2}
+            stability={averageStability}
           />
 
           <section aria-labelledby="queue-heading" className="space-y-3">

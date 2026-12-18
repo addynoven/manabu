@@ -16,39 +16,6 @@ import {
 } from './components';
 import { Icon } from '@/core/components/Icon';
 
-const PITCH_PATTERNS = {
-  default: {
-    type: '中高型 (Nakadaka ②)',
-    downstep: '②',
-    pattern: 'L-H-L',
-    moras: [
-      { mora: 'た', high: false },
-      { mora: 'べ', high: true, isDrop: true },
-      { mora: 'る', high: false },
-    ],
-    rule: 'Starts low, rises on 2nd mora, drops sharply before end.',
-  },
-  heiban: {
-    type: '平板型 (Heiban ⓪)',
-    downstep: '⓪',
-    pattern: 'L-H-H',
-    moras: [
-      { mora: 'の', high: false },
-      { mora: 'む', high: true },
-    ],
-    rule: 'Starts low, rises on 2nd mora, stays high into particles.',
-  },
-  atamadaka: {
-    type: '頭高型 (Atamadaka ①)',
-    downstep: '①',
-    pattern: 'H-L',
-    moras: [
-      { mora: 'み', high: true, isDrop: true },
-      { mora: 'る', high: false },
-    ],
-    rule: 'Starts high on 1st mora, drops immediately after.',
-  },
-};
 
 export function VocabScreen() {
   const [search, setSearch] = useState('');
@@ -56,7 +23,6 @@ export function VocabScreen() {
   const [filterType, setFilterType] = useState<
     'all' | 'verbs' | 'nouns' | 'i_adj' | 'na_adj' | 'adverbs' | 'counters'
   >('all');
-  const [showPitchCurves, setShowPitchCurves] = useState(true);
   const [hideFurigana, setHideFurigana] = useState(false);
   const [speechSpeed, setSpeechSpeed] = useState<number>(1.0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -156,13 +122,6 @@ export function VocabScreen() {
     }
   };
 
-  const currentPitch = useMemo(() => {
-    const seq = Number(selectedWord.jmdict_seq) || 0;
-    if (seq % 3 === 0) return PITCH_PATTERNS.default;
-    if (seq % 3 === 1) return PITCH_PATTERNS.heiban;
-    return PITCH_PATTERNS.atamadaka;
-  }, [selectedWord]);
-
   return (
     <div className="bg-background-canvas min-h-screen text-text-primary selection:bg-primary-container selection:text-white flex flex-col font-sans">
       <StitchHeader />
@@ -178,14 +137,12 @@ export function VocabScreen() {
         search={search}
         selectedLevel={selectedLevel}
         filterType={filterType}
-        showPitchCurves={showPitchCurves}
         totalWords={masterVocabList.length}
         filteredCount={filteredList.length}
         levelCounts={levelCounts}
         onSearchChange={setSearch}
         onSelectLevel={setSelectedLevel}
         onFilterChange={setFilterType}
-        onTogglePitchCurves={() => setShowPitchCurves((prev) => !prev)}
       />
 
       <main className="max-w-[1536px] mx-auto px-4 sm:px-6 py-6 w-full">
@@ -193,13 +150,11 @@ export function VocabScreen() {
           <VocabMasterTable
             filteredList={filteredList}
             selectedWord={selectedWord}
-            showPitchCurves={showPitchCurves}
             onSelectWord={setSelectedWord}
           />
 
           <VocabDetailInspector
             selectedWord={selectedWord}
-            currentPitch={currentPitch}
             hideFurigana={hideFurigana}
             speechSpeed={speechSpeed}
             onToggleFurigana={() => setHideFurigana((prev) => !prev)}
