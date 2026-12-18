@@ -71,6 +71,15 @@ def _take(examples: list[Example], used: set[str], accept: Any) -> Example:
     raise LessonContentError("not enough distinct real sentences for this lesson")
 
 
+def _take_cloze(examples: list[Example], used: set[str], plan: LessonPlan) -> Example:
+    """Prefer a blank on a word this lesson teaches and that is longer than one character."""
+    taught = {w["id"] for w in plan.words}
+    try:
+        return _take(examples, used, lambda e: e.word["id"] in taught and len(e.surface) >= 2)
+    except LessonContentError:
+        return _take(examples, used, lambda e: True)
+
+
 def _chunkable(example: Example) -> bool:
     return MIN_CHUNKS <= len(example.sentence["chunks"]) <= MAX_CHUNKS
 
@@ -194,7 +203,7 @@ def build_lesson_items(lexicon: Lexicon, plan: LessonPlan) -> list[dict[str, Any
         raise LessonContentError(f"{plan.lesson_id}: needs at least {MATCH_PAIR_COUNT} words")
     examples = collect_examples(lexicon, plan)
     used: set[str] = set()
-    cloze = _take(examples, used, lambda e: True)
+    cloze = _take_cloze(examples, used, plan)
     scramble = _take(examples, used, _chunkable)
     dictate = _take(examples, used, _chunkable)
     dialogue = _take(examples, used, lambda e: True)
