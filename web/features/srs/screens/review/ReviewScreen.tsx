@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { StitchHeader } from '@/features/shell';
 import { speakJapanese } from '@/features/content';
 import { Zap, RefreshCw } from 'lucide-react';
@@ -91,6 +91,13 @@ export function ReviewScreen() {
     }
   };
 
+  // Only cards that carry a stored FSRS stability count; never invent a value for the rest.
+  const averageStability = useMemo(() => {
+    const measured = allCards.filter((card) => typeof card.stability === 'number' && card.stability > 0);
+    if (measured.length === 0) return undefined;
+    return Number((measured.reduce((sum, card) => sum + (card.stability ?? 0), 0) / measured.length).toFixed(1));
+  }, [allCards]);
+
   return (
     <>
       <div className="bg-background-canvas text-text-primary min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-white">
@@ -122,27 +129,7 @@ export function ReviewScreen() {
 
           <FsrsRetentionGraph
             cards={allCards}
-            stability={
-              allCards.length > 0
-                ? Number(
-                    (
-                      allCards.reduce((sum, item) => sum + (item.stability || item.stage * 1.8), 0) /
-                      allCards.length
-                    ).toFixed(1)
-                  )
-                : 14.8
-            }
-            difficulty={
-              allCards.length > 0
-                ? Number(
-                    (
-                      allCards.reduce((sum, item) => sum + (item.difficulty || 4.2), 0) /
-                      allCards.length
-                    ).toFixed(1)
-                  )
-                : 4.2
-            }
-            efficiencyAdvantage={14.2}
+            stability={averageStability}
           />
 
           <div className="space-y-4 pt-2">
