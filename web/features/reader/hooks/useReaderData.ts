@@ -6,7 +6,6 @@ import { buildDictionaryIndex, type DictionaryIndex } from '../models/tokenizer'
 import type { AddWordOutcome, DictionaryEntry, Story } from '../models/reader.types';
 import {
   addWordToDeck,
-  flushPendingAdds,
   loadDictionary,
   loadKnownWordIds,
   loadStories,
@@ -36,26 +35,22 @@ export function useReaderData(): ReaderData {
       .catch(() => setLoadError('Could not load the reading data. Connect once to cache it for offline use.'));
   }, []);
 
+  const uid = user?.uid ?? null;
+
   useEffect(() => {
-    if (authLoading) return;
-    const refreshKnownWords = async (): Promise<void> => {
-      if (user) await flushPendingAdds();
-      setKnownIds(await loadKnownWordIds(Boolean(user)));
-    };
-    void refreshKnownWords();
-    window.addEventListener('online', refreshKnownWords);
-    return () => window.removeEventListener('online', refreshKnownWords);
-  }, [user, authLoading]);
+    if (authLoading || !entries) return;
+    void loadKnownWordIds(uid, entries).then(setKnownIds);
+  }, [uid, authLoading, entries]);
 
   const index = useMemo(() => (entries ? buildDictionaryIndex(entries) : null), [entries]);
 
   const addWord = useCallback(
     async (entry: DictionaryEntry): Promise<AddWordOutcome> => {
-      const outcome = await addWordToDeck(entry.id, knownIds);
+      const outcome = await addWordToDeck(entry, knownIds, uid);
       if (outcome !== 'already-saved') setKnownIds((prev) => new Set(prev).add(entry.id));
       return outcome;
     },
-    [knownIds]
+    [knownIds, uid]
   );
 
   return { index, stories, knownIds, loadError, addWord };

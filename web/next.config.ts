@@ -20,6 +20,7 @@ const contentSecurityPolicy = [
 ].join('; ');
 
 const nextConfig: NextConfig = {
+  transpilePackages: ['@manabu/core'],
   async headers() {
     return [
       {

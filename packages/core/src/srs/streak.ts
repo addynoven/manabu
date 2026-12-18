@@ -33,7 +33,10 @@ export interface DailyGoalProgress {
   reached: boolean;
 }
 
+/** A lesson is roughly eight exercises, so it is worth more than one review. */
+export const GOAL_POINTS_PER_LESSON = 10;
+
 export function dailyGoalProgress(reviewsToday: number, lessonsToday: number, goal: number): DailyGoalProgress {
-  const done = reviewsToday + lessonsToday;
+  const done = reviewsToday + lessonsToday * GOAL_POINTS_PER_LESSON;
   return { done, goal, reached: done >= goal };
 }

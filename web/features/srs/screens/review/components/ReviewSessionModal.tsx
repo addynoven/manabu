@@ -3,7 +3,8 @@
 import React from 'react';
 import confetti from 'canvas-confetti';
 import { speakJapanese } from '@/features/content';
-import { Volume2, CheckCircle2, XCircle } from 'lucide-react';
+import { Volume2 } from 'lucide-react';
+import { GRADE_LABELS, type SrsGrade } from '@manabu/core';
 
 export interface SrsItem {
   id: string;
@@ -38,8 +39,17 @@ interface ReviewSessionModalProps {
   sessionResults: { correct: number; incorrect: number };
   onClose: () => void;
   onShowAnswer: () => void;
-  onRate: (promoted: boolean) => void;
+  onRate: (grade: SrsGrade) => void;
+  /** Next-interval label per grade for the card on screen. */
+  intervalLabels?: Record<SrsGrade, string> | null;
 }
+
+const GRADE_STYLES: Record<SrsGrade, string> = {
+  1: 'bg-red-950/40 hover:bg-red-950/70 border-red-500/40 text-red-300',
+  2: 'bg-amber-950/40 hover:bg-amber-950/70 border-amber-500/40 text-amber-300',
+  3: 'bg-emerald-950/40 hover:bg-emerald-950/70 border-emerald-500/40 text-emerald-300',
+  4: 'bg-sky-950/40 hover:bg-sky-950/70 border-sky-500/40 text-sky-300',
+};
 
 export function ReviewSessionModal({
   isReviewing,
@@ -50,16 +60,17 @@ export function ReviewSessionModal({
   onClose,
   onShowAnswer,
   onRate,
+  intervalLabels = null,
 }: ReviewSessionModalProps) {
   if (!isReviewing) return null;
 
   const currentItem = dueItems[currentIndex];
 
-  const handleRatingSubmit = (promoted: boolean) => {
-    if (promoted) {
+  const handleRatingSubmit = (grade: SrsGrade) => {
+    if (grade >= 3) {
       confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
     }
-    onRate(promoted);
+    onRate(grade);
   };
 
   return (
@@ -121,19 +132,17 @@ export function ReviewSessionModal({
                 Show Answer (Spacebar / Tap)
               </button>
             ) : (
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  onClick={() => handleRatingSubmit(false)}
-                  className="py-3.5 rounded-xl bg-red-950/40 hover:bg-red-950/70 border border-red-500/40 text-red-300 font-bold text-xs transition flex items-center justify-center gap-2"
-                >
-                  <XCircle size={16} /> Incorrect (Drop Stage)
-                </button>
-                <button
-                  onClick={() => handleRatingSubmit(true)}
-                  className="py-3.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40"
-                >
-                  <CheckCircle2 size={16} /> Correct (+10 XP)
-                </button>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {([1, 2, 3, 4] as const).map((grade) => (
+                  <button
+                    key={grade}
+                    onClick={() => handleRatingSubmit(grade)}
+                    className={`py-3 rounded-xl border font-bold text-xs transition flex flex-col items-center gap-0.5 ${GRADE_STYLES[grade]}`}
+                  >
+                    <span>{GRADE_LABELS[grade]}</span>
+                    <span className="font-mono text-[10px] opacity-80">{intervalLabels?.[grade] ?? ''}</span>
+                  </button>
+                ))}
               </div>
             )}
           </>
@@ -144,9 +153,9 @@ export function ReviewSessionModal({
             </div>
             <h3 className="text-2xl font-black text-white">SRS Review Complete!</h3>
             <p className="text-xs text-[#c1d0d6] max-w-sm mx-auto">
-              You reviewed all due items with{' '}
-              <span className="font-bold text-emerald-400">{sessionResults.correct} correct</span> and{' '}
-              <span className="font-bold text-[#ffb4ab]">{sessionResults.incorrect} to review again later</span>.
+              You reviewed all due items:{' '}
+              <span className="font-bold text-emerald-400">{sessionResults.correct} recalled</span> and{' '}
+              <span className="font-bold text-[#ffb4ab]">{sessionResults.incorrect} to see again</span>.
             </p>
             <button
               onClick={onClose}

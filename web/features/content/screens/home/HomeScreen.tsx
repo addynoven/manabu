@@ -4,6 +4,8 @@ import React, { useState, useMemo, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { AuthGate } from '@/features/auth';
 import { StitchHeader } from '@/features/shell';
+import { completeLessonCards } from '@/features/srs';
+import { firebaseAuth } from '@/core/api/firebaseClient';
 import { MANABU_CURRICULUM, CurriculumUnit, UnitLesson, LessonExercise } from '../../models/curriculum';
 import { speakJapanese } from '../../models/kana';
 import { syncContentWithBackend, getCachedBundle } from '../../store/contentStore';
@@ -151,57 +153,9 @@ export function HomeScreen() {
   };
 
   const addLessonItemsToSrsDeck = (lesson: UnitLesson) => {
-    try {
-      const existingDeckJson = localStorage.getItem('manabu_web_srs_deck');
-      const existingDeck: Array<{
-        id: string;
-        kanji: string;
-        kana: string;
-        meaning: string;
-        stage: number;
-        dueAt: number;
-        stability?: number;
-        difficulty?: number;
-        reps?: number;
-      }> = existingDeckJson ? JSON.parse(existingDeckJson) : [];
-
-      const existingIds = new Set(existingDeck.map((d) => d.id));
-      const newItems: typeof existingDeck = [];
-
-      for (const ex of lesson.exercises) {
-        if (!existingIds.has(ex.id)) {
-          const kanji =
-            ex.character ||
-            (ex.correctAnswer && /[\u3040-\u30ff\u4e00-\u9faf]/.test(ex.correctAnswer) ? ex.correctAnswer : null) ||
-            (ex.options?.find((opt) => /[\u3040-\u30ff\u4e00-\u9faf]/.test(opt))) ||
-            '';
-
-          if (kanji) {
-            const kana = ex.subPrompt ? ex.subPrompt.split('•')[0].trim() : kanji;
-            const meaning = (ex.prompt || '').replace(/^(pronounce|choose|select|type|write|translate):\s*/i, '').trim();
-
-            newItems.push({
-              id: ex.id,
-              kanji,
-              kana,
-              meaning: meaning || ex.correctAnswer,
-              stage: 1,
-              dueAt: Date.now(),
-              stability: 0.4,
-              difficulty: 5.0,
-              reps: 0,
-            });
-            existingIds.add(ex.id);
-          }
-        }
-      }
-
-      if (newItems.length > 0) {
-        localStorage.setItem('manabu_web_srs_deck', JSON.stringify([...newItems, ...existingDeck]));
-      }
-    } catch (err) {
-      console.error('[HomeScreen] Failed to add lesson items to SRS deck:', err);
-    }
+    completeLessonCards(lesson, firebaseAuth.currentUser?.uid ?? null).catch((err: unknown) => {
+      console.error('[HomeScreen] Failed to create review cards for the lesson:', err);
+    });
   };
 
   const saveCompletedLesson = (lesson: UnitLesson, unitId: string) => {

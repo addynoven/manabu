@@ -69,3 +69,35 @@ describe('card faces', () => {
     expect(resolveCardFace('kanji:日', new Map()).front).toBe('日');
   });
 });
+
+describe('stageOfCard', () => {
+  test('new cards are stage 1 and stability raises the stage up to 9', async () => {
+    const { stageOfCard, newCardState } = await import('../src');
+    const fresh = newCardState(NOW);
+    expect(stageOfCard(fresh)).toBe(1);
+    expect(stageOfCard({ ...fresh, phase: 'review', stability: 1 })).toBe(3);
+    expect(stageOfCard({ ...fresh, phase: 'review', stability: 500 })).toBe(9);
+  });
+});
+
+describe('settings and goal', () => {
+  test('lessons count towards the daily goal', async () => {
+    const { dailyGoalProgress, sanitizeSrsSettings, DEFAULT_SRS_SETTINGS } = await import('../src');
+    expect(dailyGoalProgress(5, 1, 20)).toEqual({ done: 15, goal: 20, reached: false });
+    expect(dailyGoalProgress(10, 1, 20).reached).toBe(true);
+    expect(sanitizeSrsSettings({ newCardsPerDay: 9999, reviewsPerDay: 'x', dailyGoal: -3 })).toEqual({
+      ...DEFAULT_SRS_SETTINGS, newCardsPerDay: 200, dailyGoal: 1,
+    });
+    expect(sanitizeSrsSettings(null)).toEqual(DEFAULT_SRS_SETTINGS);
+  });
+  test('resetLeech clears lapses and suspension, deleteCard tombstones', async () => {
+    const { resetLeech, deleteCard } = await import('../src');
+    const base = addCards(emptySnapshot(), seedsFor(1), NOW);
+    const leech = { ...base, cards: base.cards.map((r) => ({ ...r, suspended: true, card: { ...r.card, lapses: 9 } })) };
+    const later = new Date(NOW.getTime() + 1000);
+    const fixed = resetLeech(leech, 'vocab:w0', later);
+    expect(fixed.cards[0].card.lapses).toBe(0);
+    expect(fixed.cards[0].suspended).toBe(false);
+    expect(deleteCard(fixed, 'vocab:w0', later).cards[0].deleted).toBe(true);
+  });
+});
