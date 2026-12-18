@@ -5,3 +5,5 @@ export * from './LessonDrawerModal';
 export * from './ExerciseRunnerModal';
 export * from './GateCheckpointModal';
 export * from './CelebrationModal';
+export * from './UnitPathList';
+export * from './LessonRow';

@@ -10,7 +10,8 @@ import { syncContentWithBackend, getCachedBundle } from '../../store/contentStor
 import {
   HomeHeroBanner,
   PhaseTabSelector,
-  UnitAccordionCard,
+  UnitPathList,
+  type NextLessonTarget,
   LessonDrawerModal,
   ExerciseRunnerModal,
   GateCheckpointModal,
@@ -25,7 +26,7 @@ export function HomeScreen() {
   const [passedGates, setPassedGates] = useState<string[]>([]);
 
   // Accordion Units state
-  const [expandedUnits, setExpandedUnits] = useState<Record<string, boolean>>({ u1: true });
+  const [expandedUnits, setExpandedUnits] = useState<Record<string, boolean>>({});
 
   // Teuida Pacing Cooldown state
   const [cooldownEndTime, setCooldownEndTime] = useState<number | null>(null);
@@ -146,9 +147,18 @@ export function HomeScreen() {
     return () => clearInterval(interval);
   }, [cooldownEndTime]);
 
-  const toggleUnitExpand = (unitId: string) => {
-    setExpandedUnits((prev) => ({ ...prev, [unitId]: !prev[unitId] }));
+  const toggleUnitExpand = (unitId: string, isCurrentlyExpanded: boolean) => {
+    setExpandedUnits((prev) => ({ ...prev, [unitId]: !isCurrentlyExpanded }));
   };
+
+  // The first lesson not yet completed drives the "Continue" action and the highlighted unit.
+  const nextLesson = useMemo<NextLessonTarget | null>(() => {
+    for (const unit of curriculum) {
+      const lessonIndex = unit.lessons.findIndex((lesson) => !completedLessonIds.includes(lesson.id));
+      if (lessonIndex >= 0) return { unit, lesson: unit.lessons[lessonIndex], lessonPosition: lessonIndex + 1 };
+    }
+    return null;
+  }, [curriculum, completedLessonIds]);
 
   const addLessonItemsToSrsDeck = (lesson: UnitLesson) => {
     try {
@@ -358,30 +368,29 @@ export function HomeScreen() {
 
   return (
     <AuthGate>
-      <div className="bg-background-canvas text-text-primary min-h-screen flex flex-col font-sans antialiased selection:bg-primary-container selection:text-text-primary">
+      <div className="flex min-h-screen flex-col">
         <StitchHeader />
 
-        <div className="flex-1 p-6 md:p-10 max-w-7xl mx-auto w-full space-y-8">
-          <HomeHeroBanner completedCount={completedLessonIds.length} />
-
+        <main className="mx-auto w-full max-w-4xl flex-1 space-y-10 px-5 pb-24 pt-6 md:px-8">
+          <HomeHeroBanner
+            completedCount={completedLessonIds.length}
+            nextLesson={nextLesson}
+            onContinue={({ lesson, unit }) => setDrawerLesson({ lesson, unit })}
+          />
           <PhaseTabSelector selectedPhase={selectedPhase} onSelectPhase={setSelectedPhase} />
-
-          <div className="space-y-6">
-            {filteredUnits.map((unit) => (
-              <UnitAccordionCard
-                key={unit.id}
-                unit={unit}
-                isExpanded={!!expandedUnits[unit.id]}
-                completedLessonIds={completedLessonIds}
-                passedGates={passedGates}
-                onToggleExpand={toggleUnitExpand}
-                onOpenGateModal={setGateUnit}
-                onSelectLessonNode={(lesson, u) => setDrawerLesson({ lesson, unit: u })}
-              />
-            ))}
-          </div>
-        </div>
-
+          <UnitPathList
+            units={filteredUnits}
+            selectedPhase={selectedPhase}
+            nextUnitId={nextLesson?.unit.id ?? null}
+            nextLessonId={nextLesson?.lesson.id ?? null}
+            expandedUnits={expandedUnits}
+            completedLessonIds={completedLessonIds}
+            passedGates={passedGates}
+            onToggleExpand={toggleUnitExpand}
+            onOpenGateModal={setGateUnit}
+            onSelectLessonNode={(lesson, unit) => setDrawerLesson({ lesson, unit })}
+          />
+        </main>
         <LessonDrawerModal
           drawerLesson={drawerLesson}
           completedLessonIds={completedLessonIds}

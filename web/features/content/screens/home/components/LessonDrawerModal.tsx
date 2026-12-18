@@ -112,22 +112,22 @@ export function LessonDrawerModal({
         {/* Primary Main CTA Option: START LESSON / REDO LESSON (Option 1) */}
         <button
           onClick={() => onStartLesson(drawerLesson.lesson, drawerLesson.unit, 'comprehensive')}
-          className="w-full p-4 rounded-xl bg-accent-gold hover:bg-warning text-background-deep text-left transition flex items-center justify-between group shadow-lg font-bold"
+          className="w-full p-4 rounded-xl bg-primary-container hover:bg-primary-hover text-on-primary-container press text-left transition flex items-center justify-between group shadow-soft font-semibold"
         >
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-lg bg-background-deep/20 flex items-center justify-center text-background-deep">
+            <div className="w-10 h-10 rounded-lg bg-black/15 flex items-center justify-center text-on-primary-container">
               <RotateCcw size={22} />
             </div>
             <div>
-              <h3 className="text-base font-black tracking-wide text-background-deep">
+              <h3 className="text-base font-semibold tracking-wide text-on-primary-container">
                 {isCompleted ? 'REDO LESSON' : 'START LESSON'}
               </h3>
-              <p className="text-xs text-background-deep/80 font-medium">
-                Balanced Duolingo-style stream mixing grammar, speaking, listening &amp; spelling
+              <p className="text-xs text-on-primary-container/85 font-medium">
+                A balanced mix of grammar, speaking, listening &amp; spelling
               </p>
             </div>
           </div>
-          <ChevronRight size={22} className="text-background-deep group-hover:translate-x-1 transition" />
+          <ChevronRight size={22} className="text-on-primary-container group-hover:translate-x-1 transition" />
         </button>
 
         {/* Review Sub-Modes Section (4 Options) */}
