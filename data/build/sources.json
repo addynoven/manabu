@@ -1,0 +1,106 @@
+{
+  "$comment": "Pinned upstream inputs. sha256 is verified on fetch; run `python3 data/build/build.py fetch --repin <id>` to accept a new upstream revision.",
+  "sources": [
+    {
+      "id": "waller-jlpt",
+      "name": "JLPT vocabulary lists by Jonathan Waller (tanos.co.uk), as mapped to JMdict ids",
+      "url": "",
+      "local": "data/vocab",
+      "sha256": null,
+      "licence": "CC-BY-4.0",
+      "licenceUrl": "http://www.tanos.co.uk/jlpt/",
+      "attribution": "JLPT level lists compiled by Jonathan Waller (tanos.co.uk), used under CC BY.",
+      "homepage": "http://www.tanos.co.uk/jlpt/"
+    },
+    {
+      "id": "jmdict-examples",
+      "name": "JMdict (with Tatoeba examples), via jmdict-simplified",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261215195728/jmdict-examples-eng-3.6.2%2B20261215195728.json.tgz",
+      "sha256": "da5397da79a7dce5bfd3a2b4b309471c9aff7d5545409e93a4cbb3029ab193ab",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://www.edrdg.org/edrdg/licence.html",
+      "attribution": "This package uses the JMdict dictionary files. These files are the property of the Electronic Dictionary Research and Development Group, and are used in conformance with the Group's licence. JSON conversion by jmdict-simplified (scriptin).",
+      "homepage": "https://www.edrdg.org/jmdict/j_jmdict.html"
+    },
+    {
+      "id": "kanjidic2",
+      "name": "KANJIDIC2, via jmdict-simplified",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261215195728/kanjidic2-en-3.6.2%2B20261215195728.json.tgz",
+      "sha256": "4d5abd1489a277395cff89946e82211a4dedf10f72aaf1e5cd732109d32ff9b8",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://www.edrdg.org/edrdg/licence.html",
+      "attribution": "This package uses the KANJIDIC2 file. This file is the property of the Electronic Dictionary Research and Development Group, and is used in conformance with the Group's licence.",
+      "homepage": "https://www.edrdg.org/wiki/index.php/KANJIDIC_Project"
+    },
+    {
+      "id": "kradfile",
+      "name": "KRADFILE (kanji radical decomposition), via jmdict-simplified",
+      "url": "https://github.com/scriptin/jmdict-simplified/releases/download/3.6.2%2B20261215195728/kradfile-3.6.2%2B20261215195728.json.tgz",
+      "sha256": "b60d2ec1ba83cd3e387da9036b5a921dbbd35266ef8a6b2d0fe25cf84d59113c",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://www.edrdg.org/edrdg/licence.html",
+      "attribution": "This package uses the KRADFILE file. This file is the property of the Electronic Dictionary Research and Development Group, and is used in conformance with the Group's licence.",
+      "homepage": "https://www.edrdg.org/krad/kradinf.html"
+    },
+    {
+      "id": "kanjivg",
+      "name": "KanjiVG stroke-order data",
+      "url": "https://github.com/KanjiVG/kanjivg/releases/download/r20260714/kanjivg-20260714-main.zip",
+      "sha256": "b5df6cd2bc249dd49b8041eb99e38ba9f8dc6b9ea57962a80084b4a315d1a7fc",
+      "licence": "CC-BY-SA-3.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "attribution": "KanjiVG is copyright © 2009-2026 Ulrich Apel and released under the Creative Commons Attribution-ShareAlike 3.0 licence.",
+      "homepage": "https://kanjivg.tagaini.net/"
+    },
+    {
+      "id": "kanjium-accents",
+      "name": "Kanjium pitch accent dictionary",
+      "url": "https://raw.githubusercontent.com/mifunetoshiro/kanjium/master/data/source_files/raw/accents.txt",
+      "sha256": "8bd0dd127dab32ceec94cb03ab1ba6b68858ea73421dfa1731af2f373deb4f20",
+      "licence": "CC-BY-SA-4.0",
+      "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution": "Pitch accent data from Kanjium (mifunetoshiro/kanjium), licensed CC BY-SA 4.0.",
+      "homepage": "https://github.com/mifunetoshiro/kanjium"
+    },
+    {
+      "id": "tatoeba-jpn",
+      "name": "Tatoeba Japanese sentences (with author)",
+      "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn_sentences_detailed.tsv.bz2",
+      "sha256": "542362a495865f389f99310381a47665c563dac86a586f874e75976a2788ff9f",
+      "licence": "CC-BY-2.0-FR",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "attribution": "Sentences from the Tatoeba Project (tatoeba.org), contributed by its users. Each sentence is CC BY 2.0 FR or CC0 and credits its author in the bundle.",
+      "homepage": "https://tatoeba.org"
+    },
+    {
+      "id": "tatoeba-eng",
+      "name": "Tatoeba English sentences",
+      "url": "https://downloads.tatoeba.org/exports/per_language/eng/eng_sentences_detailed.tsv.bz2",
+      "sha256": "e6e5569bfd078aed816ad7670333e4241b59373014a39783a347d232e7b4d7f3",
+      "licence": "CC-BY-2.0-FR",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "attribution": "Sentences from the Tatoeba Project (tatoeba.org), contributed by its users. Each sentence is CC BY 2.0 FR or CC0 and credits its author in the bundle.",
+      "homepage": "https://tatoeba.org"
+    },
+    {
+      "id": "tatoeba-links",
+      "name": "Tatoeba Japanese-English translation links",
+      "url": "https://downloads.tatoeba.org/exports/per_language/jpn/jpn-eng_links.tsv.bz2",
+      "sha256": "0a378ced15449eddfa73c37a38206b195336eb8b7d6f4cc059ca2182053e13a5",
+      "licence": "CC-BY-2.0-FR",
+      "licenceUrl": "https://creativecommons.org/licenses/by/2.0/fr/",
+      "attribution": "Translation links from the Tatoeba Project (tatoeba.org).",
+      "homepage": "https://tatoeba.org"
+    },
+    {
+      "id": "tatoeba-cc0",
+      "name": "Tatoeba CC0-licensed sentence ids",
+      "url": "https://downloads.tatoeba.org/exports/sentences_CC0.tar.bz2",
+      "sha256": "ae6e37fc11f0a3ca98905f83c610a7006fa4d3ba22f012fc72cabc190a411b9f",
+      "licence": "CC0-1.0",
+      "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attribution": "Sentences marked CC0 by their authors on Tatoeba.",
+      "homepage": "https://tatoeba.org"
+    }
+  ]
+}
