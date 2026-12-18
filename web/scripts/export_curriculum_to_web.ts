@@ -56,6 +56,22 @@ for (const unit of ALL_DOJO_UNITS) {
 const japaneseList = Array.from(japanesePool);
 const englishList = Array.from(englishPool);
 
+interface PromptSource {
+  type?: string;
+  english?: string;
+  contextSentence?: string;
+  clozeSentence?: string;
+}
+
+// Cloze shows the sentence with its blank plus the translation; every other type shows its English line.
+function buildPrompt(item: PromptSource): string {
+  if (item.type === 'cloze' && item.clozeSentence) {
+    const blanked = item.clozeSentence.replace('{{BLANK}}', '＿＿＿');
+    return item.english ? `${blanked} — ${item.english}` : blanked;
+  }
+  return item.english || item.contextSentence || 'Choose the correct answer:';
+}
+
 export function mapUnits() {
   return ALL_DOJO_UNITS.map((unit: any) => {
     let textbook = unit.textbook;
@@ -152,7 +168,7 @@ export function mapUnits() {
             return {
               id: item.id,
               type: exType,
-              prompt: item.english || item.contextSentence || 'Choose the correct answer:',
+              prompt: buildPrompt(item),
               subPrompt: item.romaji
                 ? `${item.romaji}${item.furigana ? ` • ${item.furigana}` : ''}`
                 : undefined,

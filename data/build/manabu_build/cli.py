@@ -28,6 +28,19 @@ def _bundles(_: argparse.Namespace) -> int:
     return 0
 
 
+def _curriculum(_: argparse.Namespace) -> int:
+    from .curriculum.generate import UNITS_DIR, generate_units
+    from .jsonio import write_json
+
+    units = generate_units()
+    write_json(UNITS_DIR / "units.json", units)
+    for unit in units:
+        write_json(UNITS_DIR / f"unit{unit['unitNumber']:02d}.json", unit)
+    lessons = sum(len(u["lessons"]) for u in units)
+    print(f"{len(units)} units, {lessons} lessons")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="build.py")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -37,5 +50,7 @@ def main(argv: list[str]) -> int:
     fetch.set_defaults(handler=_fetch)
     bundles = commands.add_parser("bundles", help="build content bundles from fetched sources")
     bundles.set_defaults(handler=_bundles)
+    curriculum = commands.add_parser("curriculum", help="regenerate data/units from bundles")
+    curriculum.set_defaults(handler=_curriculum)
     args = parser.parse_args(argv)
     return args.handler(args)
