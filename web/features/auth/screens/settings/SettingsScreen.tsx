@@ -8,6 +8,7 @@ import { speakJapanese } from '@/features/content';
 import { getWeekId } from '@/core/utils/helpers';
 import { AboutLinks, VisualThemePanel } from './components';
 import { Volume2, Sliders, Palette } from 'lucide-react';
+import { Icon } from '@/core/components/Icon';
 
 export function SettingsScreen() {
   const { profile, refreshProfile } = useAuth();
@@ -107,7 +108,7 @@ export function SettingsScreen() {
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <nav className="flex items-center gap-2 text-xs font-mono text-text-muted uppercase tracking-wider mb-2">
               <span>Manabu Workstation</span>
-              <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+              <Icon name="chevron_right" className="text-[14px]" />
               <span className="text-secondary">System Preferences &amp; Settings</span>
             </nav>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">

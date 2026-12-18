@@ -3,6 +3,7 @@
 import React from 'react';
 import DOMPurify from 'isomorphic-dompurify';
 import { AcademyItem } from '../../../models/academyData';
+import { Icon } from '@/core/components/Icon';
 
 interface AcademyGrammarDetailProps {
   selectedItem: AcademyItem | null;
@@ -20,9 +21,7 @@ export function AcademyGrammarDetail({
   if (!selectedItem) {
     return (
       <section className="col-span-12 lg:col-span-8 xl:col-span-9 bg-surface-base border border-border-hairline rounded-xl p-8 flex flex-col items-center justify-center text-center min-h-[400px]">
-        <span className="material-symbols-outlined text-4xl text-text-muted mb-2">
-          menu_book
-        </span>
+        <Icon name="menu_book" className="text-4xl text-text-muted mb-2" />
         <h3 className="text-base font-bold text-text-primary">
           Select an Item from the Curriculum
         </h3>
@@ -68,9 +67,7 @@ export function AcademyGrammarDetail({
               }`}
               title="Bookmark Guide"
             >
-              <span className="material-symbols-outlined text-[18px]">
-                {isBookmarked ? 'bookmark_added' : 'bookmark'}
-              </span>
+              <Icon name={isBookmarked ? 'bookmark_added' : 'bookmark'} className="text-[18px]" />
             </button>
           </div>
         </div>
@@ -125,9 +122,7 @@ export function AcademyGrammarDetail({
 
               {sec.proTip && (
                 <div className="mt-3 p-3 rounded-lg bg-info-subtle border border-info/30 flex items-start space-x-2.5">
-                  <span className="material-symbols-outlined text-info text-[18px] shrink-0 mt-0.5">
-                    lightbulb
-                  </span>
+                  <Icon name="lightbulb" className="text-info text-[18px] shrink-0 mt-0.5" />
                   <p className="text-xs text-info font-medium leading-relaxed">
                     <span className="font-bold">Pro Tip:</span> {sec.proTip}
                   </p>
@@ -174,9 +169,7 @@ export function AcademyGrammarDetail({
             className="flex items-center space-x-1.5 px-3 py-2 rounded-lg bg-surface-muted hover:bg-surface-elevated border border-border-hairline hover:border-info text-text-primary text-xs transition-all"
             title="Play native pronunciation"
           >
-            <span className="material-symbols-outlined text-[16px] text-info">
-              volume_up
-            </span>
+            <Icon name="volume_up" className="text-[16px] text-info" />
             <span>Native 1.0x</span>
           </button>
           <button
@@ -188,9 +181,7 @@ export function AcademyGrammarDetail({
             }`}
             title="Bookmark Grammar Point"
           >
-            <span className="material-symbols-outlined text-[18px]">
-              {isBookmarked ? 'bookmark_added' : 'bookmark'}
-            </span>
+            <Icon name={isBookmarked ? 'bookmark_added' : 'bookmark'} className="text-[18px]" />
           </button>
         </div>
       </div>
@@ -199,9 +190,7 @@ export function AcademyGrammarDetail({
       <div className="rounded-lg bg-surface-base border border-border-hairline p-5 shadow-inner">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center space-x-2">
-            <span className="material-symbols-outlined text-accent-gold text-[18px]">
-              high_res
-            </span>
+            <Icon name="high_res" className="text-accent-gold text-[18px]" />
             <h3 className="text-sm text-text-primary font-bold">
               Grammar Construction &amp; Syntax Formula
             </h3>
@@ -271,9 +260,7 @@ export function AcademyGrammarDetail({
       <div className="space-y-3">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2">
-            <span className="material-symbols-outlined text-info text-[18px]">
-              record_voice_over
-            </span>
+            <Icon name="record_voice_over" className="text-info text-[18px]" />
             <h3 className="text-sm text-text-primary font-bold">
               High-Yield Contextual Examples
             </h3>
@@ -316,9 +303,7 @@ export function AcademyGrammarDetail({
               className="p-2 rounded-lg bg-surface-muted hover:bg-surface-elevated text-info hover:text-white border border-border-hairline transition-colors"
               title="Play Audio"
             >
-              <span className="material-symbols-outlined text-[18px]">
-                play_circle
-              </span>
+              <Icon name="play_circle" className="text-[18px]" />
             </button>
           </div>
         ))}

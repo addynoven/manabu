@@ -8,14 +8,14 @@ export interface BadgeProps {
 
 export function Badge({ children, variant = 'red', className = '' }: BadgeProps) {
   const variants = {
-    red: 'bg-red-500/10 text-red-400 border-red-500/20',
-    amber: 'bg-amber-500/10 text-amber-400 border-amber-500/20',
-    emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20',
-    zinc: 'bg-zinc-800 text-zinc-300 border-zinc-700',
+    red: 'bg-primary-subtle text-primary border-primary-container/30',
+    amber: 'bg-accent-gold-subtle text-accent-gold border-accent-gold/25',
+    emerald: 'bg-success-subtle text-success border-success/25',
+    zinc: 'bg-surface-muted text-text-soft border-border-hairline',
   };
 
   return (
-    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${variants[variant]} ${className}`}>
+    <span className={`inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-medium border ${variants[variant]} ${className}`}>
       {children}
     </span>
   );

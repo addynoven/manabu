@@ -54,13 +54,13 @@ export function DialogueChatViewWeb({
   };
 
   return (
-    <div className="bg-[#051b22] border border-[#17424f] rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-2xl">
-      <div className="flex items-center justify-between border-b border-[#17424f] pb-3">
+    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-2xl">
+      <div className="flex items-center justify-between border-b border-border-hairline pb-3">
         <div className="flex items-center gap-2">
-          <MessageSquare size={16} className="text-[#38bdf8]" />
+          <MessageSquare size={16} className="text-info" />
           <h3 className="text-sm font-bold text-white uppercase tracking-wider">{scenarioTitle}</h3>
         </div>
-        <span className="text-xs text-[#8fa2aa] font-mono">{partnerName}</span>
+        <span className="text-xs text-text-secondary font-mono">{partnerName}</span>
       </div>
 
       {/* Chat Stream */}
@@ -73,8 +73,8 @@ export function DialogueChatViewWeb({
             <div
               className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-sm font-bold ${
                 msg.sender === 'partner'
-                  ? 'bg-[#0f3947] text-[#38bdf8] border border-[#17424f]'
-                  : 'bg-[#c74a4a] text-white shadow-md'
+                  ? 'bg-surface-muted text-info border border-border-hairline'
+                  : 'bg-primary-container text-white shadow-md'
               }`}
             >
               {msg.sender === 'partner' ? <Bot size={18} /> : <User size={18} />}
@@ -83,8 +83,8 @@ export function DialogueChatViewWeb({
             <div
               className={`p-4 rounded-2xl max-w-[80%] space-y-1 ${
                 msg.sender === 'partner'
-                  ? 'bg-[#0a3240] border border-[#17424f] text-white rounded-tl-none'
-                  : 'bg-[#c74a4a] text-white rounded-tr-none shadow-md'
+                  ? 'bg-surface-base border border-border-hairline text-white rounded-tl-none'
+                  : 'bg-primary-container text-white rounded-tr-none shadow-md'
               }`}
             >
               <p className="text-base font-bold font-serif">{msg.japanese}</p>
@@ -103,8 +103,8 @@ export function DialogueChatViewWeb({
       </div>
 
       {/* Reply Options */}
-      <div className="space-y-2 pt-2 border-t border-[#17424f]">
-        <span className="text-[10px] font-mono text-[#8fa2aa] uppercase tracking-wider block">
+      <div className="space-y-2 pt-2 border-t border-border-hairline">
+        <span className="text-[10px] font-mono text-text-secondary uppercase tracking-wider block">
           Select Conversation Response
         </span>
 
@@ -113,12 +113,12 @@ export function DialogueChatViewWeb({
             const isSelected = selectedOpt === opt;
             const isCorrect = opt === correctAnswer;
 
-            let btnStyle = 'bg-[#00161e] border-[#17424f] text-[#f0f0f0] hover:bg-[#134454]';
+            let btnStyle = 'bg-surface-container-lowest border-border-hairline text-text-primary hover:bg-surface-elevated';
             if (isAnswered) {
               if (isCorrect) {
-                btnStyle = 'bg-[#063b28] border-[#34d399] text-[#34d399] font-bold';
+                btnStyle = 'bg-success-subtle border-success text-success font-bold';
               } else if (isSelected) {
-                btnStyle = 'bg-[#93000a]/50 border-[#ffb4ab] text-[#ffb4ab] font-bold';
+                btnStyle = 'bg-error-container/50 border-primary text-primary font-bold';
               }
             }
 
@@ -130,7 +130,7 @@ export function DialogueChatViewWeb({
                 className={`p-3.5 rounded-xl border text-left text-sm font-bold transition flex items-center justify-between ${btnStyle}`}
               >
                 <span>{opt}</span>
-                {isAnswered && isCorrect && <CheckCircle2 size={16} className="text-[#34d399]" />}
+                {isAnswered && isCorrect && <CheckCircle2 size={16} className="text-success" />}
               </button>
             );
           })}

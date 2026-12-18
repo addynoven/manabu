@@ -17,15 +17,15 @@ interface PhaseTabSelectorProps {
 
 export function PhaseTabSelector({ selectedPhase, onSelectPhase }: PhaseTabSelectorProps) {
   return (
-    <div className="bg-[#051b22] p-1.5 rounded-xl border border-[#17424f] flex items-center gap-1.5 overflow-x-auto scrollbar-none">
+    <div className="bg-background-deep p-1.5 rounded-xl border border-border-hairline flex items-center gap-1.5 overflow-x-auto scrollbar-none">
       {PHASE_TABS.map((tab) => (
         <button
           key={tab.id}
           onClick={() => onSelectPhase(tab.id)}
           className={`px-4 py-2 rounded-lg text-xs font-semibold transition whitespace-nowrap flex items-center gap-2 ${
             selectedPhase === tab.id
-              ? 'bg-[#c74a4a] text-white shadow-sm'
-              : 'text-[#8fa2aa] hover:text-[#f0f0f0] hover:bg-[#0a3240]'
+              ? 'bg-primary-container text-white shadow-sm'
+              : 'text-text-secondary hover:text-text-primary hover:bg-surface-base'
           }`}
         >
           <span>{tab.label}</span>

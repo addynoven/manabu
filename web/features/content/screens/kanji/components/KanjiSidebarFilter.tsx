@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Icon } from '@/core/components/Icon';
 
 const COMMON_RADICALS = ['人', '水', '木', '食', '日', '手', '言', '糸'];
 
@@ -32,7 +33,7 @@ export function KanjiSidebarFilter({
       <div className="flex flex-col gap-1.5">
         <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">INDEX SEARCH</span>
         <div className="relative flex items-center">
-          <span className="material-symbols-outlined absolute left-2.5 text-text-muted text-[17px]">search</span>
+          <Icon name="search" className="absolute left-2.5 text-text-muted text-[17px]" />
           <input
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -101,9 +102,7 @@ export function KanjiSidebarFilter({
             <option>Stroke Count (Most first)</option>
             <option>Alphabetical (English Meaning)</option>
           </select>
-          <span className="material-symbols-outlined absolute right-2 top-2 text-text-muted text-[16px] pointer-events-none">
-            expand_more
-          </span>
+          <Icon name="expand_more" className="absolute right-2 top-2 text-text-muted text-[16px] pointer-events-none" />
         </div>
       </div>
 
@@ -140,7 +139,7 @@ export function KanjiSidebarFilter({
 
       <div className="mt-auto p-3 bg-tatami-canvas border border-border-hairline rounded-lg flex flex-col gap-1.5">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-accent-gold text-[18px]">verified</span>
+          <Icon name="verified" className="text-accent-gold text-[18px]" />
           <span className="text-xs text-text-primary font-bold">JLPT {selectedLevel} Directory</span>
         </div>
         <p className="text-[11px] text-text-muted leading-tight">

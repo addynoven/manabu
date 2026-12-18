@@ -33,14 +33,14 @@ export function ScholarCodeBanner({
   };
 
   return (
-    <div className="bg-[#0a3240] border border-[#17424f] rounded-xl p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
+    <div className="bg-surface-base border border-border-hairline rounded-xl p-4 shadow-sm flex flex-col md:flex-row items-center justify-between gap-4">
       <div className="flex items-center gap-3 w-full md:w-auto">
-        <div className="w-10 h-10 rounded-lg bg-[#051b22] border border-[#17424f] flex items-center justify-center text-amber-400 shrink-0">
+        <div className="w-10 h-10 rounded-lg bg-background-deep border border-border-hairline flex items-center justify-center text-amber-400 shrink-0">
           <Sparkles size={18} />
         </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[10px] uppercase font-bold tracking-wider text-[#8fa2aa]">Your Scholar Code</span>
+            <span className="text-[10px] uppercase font-bold tracking-wider text-text-secondary">Your Scholar Code</span>
             <span className="text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/30 px-1.5 py-0.2 rounded font-mono font-semibold">Active</span>
           </div>
           <div className="flex items-center gap-3">
@@ -49,7 +49,7 @@ export function ScholarCodeBanner({
             </span>
             <button
               onClick={handleCopyCode}
-              className="px-2.5 py-1 rounded bg-[#0f3947] hover:bg-[#17424f] border border-[#17424f] text-[11px] font-semibold text-white transition flex items-center gap-1.5"
+              className="px-2.5 py-1 rounded bg-surface-muted hover:bg-border-hairline border border-border-hairline text-[11px] font-semibold text-white transition flex items-center gap-1.5"
             >
               {copied ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} />}
               <span>{copied ? 'Copied' : 'Copy'}</span>
@@ -65,12 +65,12 @@ export function ScholarCodeBanner({
           onChange={(e) => setInputCode(e.target.value)}
           placeholder="Enter friend code (e.g. K7MQ-2XRD)"
           maxLength={10}
-          className="bg-[#051b22] border border-[#17424f] rounded-lg px-3 py-2 text-xs font-mono text-white placeholder-[#627780] uppercase focus:outline-none focus:border-[#c74a4a] w-full md:w-64"
+          className="bg-background-deep border border-border-hairline rounded-lg px-3 py-2 text-xs font-mono text-white placeholder-text-muted uppercase focus:outline-none focus:border-primary-container w-full md:w-64"
         />
         <button
           type="submit"
           disabled={isSubmitting || !inputCode.trim()}
-          className="px-4 py-2 rounded-lg bg-[#c74a4a] hover:bg-[#d95a5a] disabled:opacity-50 text-xs font-bold text-white transition flex items-center gap-1.5 shrink-0 shadow-sm"
+          className="px-4 py-2 rounded-lg bg-primary-container hover:bg-primary-hover disabled:opacity-50 text-xs font-bold text-white transition flex items-center gap-1.5 shrink-0 shadow-sm"
         >
           <UserPlus size={13} />
           <span>{isSubmitting ? '...' : 'Connect'}</span>

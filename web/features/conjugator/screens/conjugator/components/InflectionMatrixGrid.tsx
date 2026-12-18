@@ -4,6 +4,7 @@ import React from 'react';
 import { ConjugateResult } from '../../../engine/conjugate';
 import { CATEGORY_LABELS } from '../../../engine/conjugationForms';
 import { ConjugationForm } from '../../../models/types';
+import { Icon } from '@/core/components/Icon';
 
 interface InflectionMatrixGridProps {
   inputVerb: string;
@@ -31,7 +32,7 @@ export function InflectionMatrixGrid({
   if (!conjugationData.success) {
     return (
       <section className="lg:col-span-12 bg-surface-base border border-border-hairline rounded-xl p-8 text-center space-y-3 shadow-sm">
-        <span className="material-symbols-outlined text-4xl text-error">error_outline</span>
+        <Icon name="error_outline" className="text-4xl text-error" />
         <h3 className="text-lg font-bold text-text-primary">Invalid Japanese Verb</h3>
         <p className="text-xs text-text-secondary max-w-md mx-auto">
           Please enter a valid Japanese verb in Kanji, Hiragana, or Romaji (e.g., 食べる, 行く, 話す, taberu, iku).
@@ -55,7 +56,7 @@ export function InflectionMatrixGrid({
     <section className="lg:col-span-12 space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 px-1 border-b border-border-subtle pb-3">
         <div className="flex items-center space-x-2">
-          <span className="material-symbols-outlined text-primary-container">table_chart</span>
+          <Icon name="table_chart" className="text-primary-container" />
           <h2 className="text-xl font-bold text-text-primary">
             Inflection Matrix for <span className="text-accent-gold font-serif">{verb.dictionaryForm}</span>
           </h2>
@@ -117,9 +118,7 @@ export function InflectionMatrixGrid({
                             className="p-1 text-text-secondary hover:text-white rounded hover:bg-surface-elevated transition-colors"
                             title="Listen Audio"
                           >
-                            <span className="material-symbols-outlined text-[16px]">
-                              volume_up
-                            </span>
+                            <Icon name="volume_up" className="text-[16px]" />
                           </button>
                         </div>
                       </div>

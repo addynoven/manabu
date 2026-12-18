@@ -5,6 +5,7 @@ import { KanjiEntry } from './KanjiGridList';
 import { speakJapanese } from '../../../models/kana';
 import { KanjiInsightPanel } from '../../../components/KanjiInsightPanel';
 import { getCharacterStrokeData, fetchKanjiVgStrokeData, CharacterStrokeData } from '../../../models/strokeData';
+import { Icon } from '@/core/components/Icon';
 
 interface AnimatedSVGPathProps {
   d: string;
@@ -144,7 +145,7 @@ export function KanjiDetailInspector({ activeKanji }: KanjiDetailInspectorProps)
                 className="w-10 h-10 rounded-full bg-surface-muted border border-border-hairline flex items-center justify-center text-primary-hover hover:bg-surface-elevated hover:text-primary transition-colors shadow-sm"
                 title="Play native pronunciation"
               >
-                <span className="material-symbols-outlined text-[20px]">volume_up</span>
+                <Icon name="volume_up" className="text-[20px]" />
               </button>
             </div>
             <div className="flex flex-col items-end gap-1.5">
@@ -278,7 +279,7 @@ export function KanjiDetailInspector({ activeKanji }: KanjiDetailInspectorProps)
               onClick={handleStartAnimation}
               className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-xs font-semibold transition-colors shadow"
             >
-              <span className="material-symbols-outlined text-[16px]">play_arrow</span>
+              <Icon name="play_arrow" className="text-[16px]" />
               <span>{isAnimating ? 'Replay Order' : 'Animate Stroke Order'}</span>
             </button>
             <button
@@ -288,7 +289,7 @@ export function KanjiDetailInspector({ activeKanji }: KanjiDetailInspectorProps)
               }}
               className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-surface-muted border border-border-hairline text-xs font-semibold text-text-primary hover:bg-surface-elevated transition-colors"
             >
-              <span className="material-symbols-outlined text-[16px]">refresh</span>
+              <Icon name="refresh" className="text-[16px]" />
               <span>Reset View</span>
             </button>
           </div>

@@ -37,18 +37,18 @@ export function SapphireLeagueBoard({
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono text-[#8fa2aa]">Tier V • Sapphire League (Cohort #42)</span>
+                <span className="text-xs font-mono text-text-secondary">Tier V • Sapphire League (Cohort #42)</span>
               </div>
               <h3 className="text-lg font-black text-white mt-1">Study Circle Weekly Standings</h3>
             </div>
           </div>
 
           <div className="flex items-center gap-3 text-xs">
-            <div className="bg-[#0a3240]/80 px-3 py-1.5 rounded-xl border border-[#17424f] text-[#c1d0d6] flex items-center gap-1.5">
+            <div className="bg-surface-base/80 px-3 py-1.5 rounded-xl border border-border-hairline text-text-soft flex items-center gap-1.5">
               <span className="text-emerald-400 font-bold">Top 3:</span>
               <span>Promote to Diamond 👑</span>
             </div>
-            <div className="bg-[#0a3240]/80 px-3 py-1.5 rounded-xl border border-[#17424f] text-[#8fa2aa] flex items-center gap-1.5">
+            <div className="bg-surface-base/80 px-3 py-1.5 rounded-xl border border-border-hairline text-text-secondary flex items-center gap-1.5">
               <span className="text-rose-400 font-bold">Bottom 3:</span>
               <span>Relegate</span>
             </div>
@@ -56,18 +56,18 @@ export function SapphireLeagueBoard({
         </div>
       </div>
 
-      <div className="flex items-center justify-between text-xs text-[#8fa2aa] px-2">
+      <div className="flex items-center justify-between text-xs text-text-secondary px-2">
         <span>Weekly Standings • Resets Sunday 23:59 UTC</span>
-        <span className="font-mono text-[#627780]">{currentWeekId}</span>
+        <span className="font-mono text-text-muted">{currentWeekId}</span>
       </div>
 
       {loading ? (
-        <div className="p-12 text-center text-xs text-[#627780]">Loading cohort standings...</div>
+        <div className="p-12 text-center text-xs text-text-muted">Loading cohort standings...</div>
       ) : weeklyBoard.length === 0 ? (
-        <div className="p-12 text-center bg-[#0a3240]/40 border border-[#17424f] rounded-xl space-y-2">
-          <Users size={28} className="mx-auto text-[#455a64]" />
-          <p className="text-xs text-[#8fa2aa] font-bold">No cohort activity yet this week.</p>
-          <p className="text-xs text-[#627780]">Practice vocabulary or duels to earn XP for your study circle!</p>
+        <div className="p-12 text-center bg-surface-base/40 border border-border-hairline rounded-xl space-y-2">
+          <Users size={28} className="mx-auto text-text-faint" />
+          <p className="text-xs text-text-secondary font-bold">No cohort activity yet this week.</p>
+          <p className="text-xs text-text-muted">Practice vocabulary or duels to earn XP for your study circle!</p>
         </div>
       ) : (
         <div className="space-y-2">
@@ -86,7 +86,7 @@ export function SapphireLeagueBoard({
                     ? 'bg-emerald-950/15 border-emerald-500/30 hover:border-emerald-500/50'
                     : isRelegation
                     ? 'bg-rose-950/10 border-rose-500/20 hover:border-rose-500/40'
-                    : 'bg-[#0a3240]/60 border-[#17424f] hover:border-[#17424f]'
+                    : 'bg-surface-base/60 border-border-hairline hover:border-border-hairline'
                 }`}
               >
                 <div className="flex items-center gap-4">
@@ -95,16 +95,16 @@ export function SapphireLeagueBoard({
                       idx === 0
                         ? 'text-amber-400'
                         : idx === 1
-                        ? 'text-[#c1d0d6]'
+                        ? 'text-text-soft'
                         : idx === 2
                         ? 'text-amber-600'
-                        : 'text-[#627780]'
+                        : 'text-text-muted'
                     }`}
                   >
                     #{idx + 1}
                   </span>
 
-                  <div className="w-10 h-10 rounded-xl bg-[#0f3947] flex items-center justify-center text-xl shadow-inner">
+                  <div className="w-10 h-10 rounded-xl bg-surface-muted flex items-center justify-center text-xl shadow-inner">
                     {item.avatarEmoji || '🥋'}
                   </div>
 
@@ -127,7 +127,7 @@ export function SapphireLeagueBoard({
                         </span>
                       )}
                     </div>
-                    <div className="flex items-center gap-3 text-[11px] text-[#8fa2aa] mt-0.5">
+                    <div className="flex items-center gap-3 text-[11px] text-text-secondary mt-0.5">
                       <span className="capitalize">{item.beltRank} Belt</span>
                       <span>•</span>
                       <span className="flex items-center gap-1 text-orange-400">
@@ -141,7 +141,7 @@ export function SapphireLeagueBoard({
                   <div className="text-base font-black text-amber-400 font-mono">
                     {item.weeklyXp.toLocaleString()} XP
                   </div>
-                  <div className="text-[10px] text-[#627780] uppercase tracking-widest font-semibold">
+                  <div className="text-[10px] text-text-muted uppercase tracking-widest font-semibold">
                     Weekly Effort
                   </div>
                 </div>

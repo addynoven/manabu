@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Icon } from '@/core/components/Icon';
 
 export type AcademyCategory =
   | 'all'
@@ -145,9 +146,7 @@ export function AcademyHeader({
 
           <div className="flex items-center flex-wrap gap-2.5">
             <div className="relative min-w-[280px] xl:min-w-[360px]">
-              <span className="material-symbols-outlined absolute left-3 top-2.5 text-text-muted text-[18px]">
-                search
-              </span>
+              <Icon name="search" className="absolute left-3 top-2.5 text-text-muted text-[18px]" />
               <input
                 type="text"
                 value={searchQuery}

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { speakJapanese } from '../../../models/kana';
+import { Icon } from '@/core/components/Icon';
 
 export interface KanjiEntry {
   id: number;
@@ -66,7 +67,7 @@ export function KanjiGridList({
                 }`}
                 title="Grid View"
               >
-                <span className="material-symbols-outlined text-[16px]">grid_view</span>
+                <Icon name="grid_view" className="text-[16px]" />
               </button>
               <button
                 onClick={() => onSetViewMode('table')}
@@ -75,7 +76,7 @@ export function KanjiGridList({
                 }`}
                 title="List View"
               >
-                <span className="material-symbols-outlined text-[16px]">table_rows</span>
+                <Icon name="table_rows" className="text-[16px]" />
               </button>
             </div>
           </div>
@@ -107,7 +108,7 @@ export function KanjiGridList({
               }`}
             >
               <div className="flex items-start justify-between">
-                <span className="px-1.5 py-0.2 rounded bg-surface-muted text-[9px] font-mono text-[#38bdf8] border border-[#17424f]">
+                <span className="px-1.5 py-0.2 rounded bg-surface-muted text-[9px] font-mono text-info border border-border-hairline">
                   {k.level || 'JLPT'}
                 </span>
                 <span className="text-[10px] font-mono text-accent-gold font-semibold">

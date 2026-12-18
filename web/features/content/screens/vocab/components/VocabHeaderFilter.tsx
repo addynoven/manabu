@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Icon } from '@/core/components/Icon';
 
 interface VocabHeaderFilterProps {
   search: string;
@@ -79,7 +80,7 @@ export function VocabHeaderFilter({
           {/* Search Bar Input */}
           <div className="flex-1 max-w-xl relative flex items-center">
             <span className="absolute left-3.5 text-text-muted pointer-events-none flex items-center">
-              <span className="material-symbols-outlined text-[20px]">manage_search</span>
+              <Icon name="manage_search" className="text-[20px]" />
             </span>
             <input
               value={search}
@@ -127,9 +128,7 @@ export function VocabHeaderFilter({
                 : 'bg-background-deep border-border-hairline text-text-secondary hover:text-white'
             }`}
           >
-            <span className="material-symbols-outlined text-[15px]">
-              {showPitchCurves ? 'check_box' : 'check_box_outline_blank'}
-            </span>
+            <Icon name={showPitchCurves ? 'check_box' : 'check_box_outline_blank'} className="text-[15px]" />
             <span>Show Pitch Accent Downstep Profiles</span>
           </button>
         </div>
