@@ -137,7 +137,7 @@ export function FriendsScreen() {
               className={`p-4 rounded-2xl border text-xs font-bold flex items-center justify-between ${
                 actionMessage.type === 'success'
                   ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-400'
-                  : 'bg-red-500/10 border-red-500/30 text-[#ffb4ab]'
+                  : 'bg-red-500/10 border-red-500/30 text-primary'
               }`}
             >
               <span>{actionMessage.text}</span>
@@ -153,13 +153,13 @@ export function FriendsScreen() {
             onAddFriend={handleAddFriend}
           />
 
-          <div className="flex gap-2 border-b border-[#17424f] pb-3">
+          <div className="flex gap-2 border-b border-border-hairline pb-3">
             <button
               onClick={() => setActiveTab('board')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                 activeTab === 'board'
-                  ? 'bg-[#c74a4a] text-white shadow-md shadow-red-950/40'
-                  : 'text-[#8fa2aa] hover:text-white bg-[#0a3240] border border-[#17424f]'
+                  ? 'bg-primary-container text-white shadow-md shadow-red-950/40'
+                  : 'text-text-secondary hover:text-white bg-surface-base border border-border-hairline'
               }`}
             >
               <Trophy size={14} /> Weekly Board ({weeklyBoard.length})
@@ -168,8 +168,8 @@ export function FriendsScreen() {
               onClick={() => setActiveTab('friends')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                 activeTab === 'friends'
-                  ? 'bg-[#c74a4a] text-white shadow-md shadow-red-950/40'
-                  : 'text-[#8fa2aa] hover:text-white bg-[#0a3240] border border-[#17424f]'
+                  ? 'bg-primary-container text-white shadow-md shadow-red-950/40'
+                  : 'text-text-secondary hover:text-white bg-surface-base border border-border-hairline'
               }`}
             >
               <Users size={14} /> Clan Friends ({friends.length})

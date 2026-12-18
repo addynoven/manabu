@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { speakJapanese } from '../../../models/kana';
+import { Icon } from '@/core/components/Icon';
 
 export interface VocabItem {
   jmdict_seq: string;
@@ -56,7 +57,7 @@ export function VocabMasterTable({
             >
               <div className="col-span-3 flex items-center gap-2">
                 {isSelected ? (
-                  <span className="material-symbols-outlined text-[16px] text-primary-container">arrow_right</span>
+                  <Icon name="arrow_right" className="text-[16px] text-primary-container" />
                 ) : (
                   <span className="w-4" />
                 )}
@@ -124,7 +125,7 @@ export function VocabMasterTable({
                   className="w-8 h-8 rounded-lg bg-surface-muted hover:bg-primary-container text-text-secondary hover:text-white flex items-center justify-center transition-colors shadow-sm"
                   title="Play Native Pronunciation"
                 >
-                  <span className="material-symbols-outlined text-[17px]">volume_up</span>
+                  <Icon name="volume_up" className="text-[17px]" />
                 </button>
               </div>
             </div>

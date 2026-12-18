@@ -358,7 +358,7 @@ export function HomeScreen() {
 
   return (
     <AuthGate>
-      <div className="bg-[#082630] text-[#f0f0f0] min-h-screen flex flex-col font-sans antialiased selection:bg-[#c74a4a] selection:text-[#f0f0f0]">
+      <div className="bg-background-canvas text-text-primary min-h-screen flex flex-col font-sans antialiased selection:bg-primary-container selection:text-text-primary">
         <StitchHeader />
 
         <div className="flex-1 p-6 md:p-10 max-w-7xl mx-auto w-full space-y-8">

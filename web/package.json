@@ -23,6 +23,7 @@
     ]
   },
   "dependencies": {
+    "@fontsource/shippori-mincho": "^5.3.1",
     "canvas-confetti": "^1.9.4",
     "drizzle-orm": "^0.45.4",
     "firebase": "^12.19.0",

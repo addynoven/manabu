@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from 'react';
 import { VocabItem } from './VocabMasterTable';
 import { speakJapanese } from '../../../models/kana';
 import { Mic, Volume2, CheckCircle2, XCircle, AlertCircle } from 'lucide-react';
+import { Icon } from '@/core/components/Icon';
 
 interface PitchPattern {
   type: string;
@@ -159,7 +160,7 @@ export function VocabDetailInspector({
                   onClick={onToggleFurigana}
                   className="text-xs text-info hover:underline flex items-center gap-1"
                 >
-                  <span className="material-symbols-outlined text-[14px]">subtitles</span>
+                  <Icon name="subtitles" className="text-[14px]" />
                   <span>{hideFurigana ? 'Show Furigana' : 'Hide Furigana'}</span>
                 </button>
               </div>
@@ -179,7 +180,7 @@ export function VocabDetailInspector({
 
           <div className="bg-background-deep p-2.5 rounded-lg border border-border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
             <div className="flex items-center gap-2">
-              <span className="material-symbols-outlined text-text-muted text-[17px]">record_voice_over</span>
+              <Icon name="record_voice_over" className="text-text-muted text-[17px]" />
               <span className="text-xs text-text-primary font-medium">Tokyo Native Audio Stream</span>
             </div>
             <div className="flex items-center gap-1">
@@ -205,7 +206,7 @@ export function VocabDetailInspector({
         <div className="space-y-3 p-4 bg-background-deep border border-border-hairline rounded-xl">
           <div className="flex items-center justify-between">
             <span className="text-xs font-bold text-white flex items-center gap-1.5 uppercase tracking-wider font-mono">
-              <Mic size={15} className="text-[#38bdf8]" />
+              <Mic size={15} className="text-info" />
               Voice Pronunciation Verification
             </span>
             <span className="text-[10px] font-mono text-text-muted">ja-JP Web Speech</span>
@@ -217,7 +218,7 @@ export function VocabDetailInspector({
               className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md ${
                 isListening
                   ? 'bg-red-500 text-white animate-pulse'
-                  : 'bg-[#0f3947] hover:bg-[#17424f] text-[#38bdf8] border border-[#17424f]'
+                  : 'bg-surface-muted hover:bg-border-hairline text-info border border-border-hairline'
               }`}
             >
               <Mic size={16} />
@@ -345,7 +346,7 @@ export function VocabDetailInspector({
             onClick={() => onAddToCram(selectedWord.kanji || selectedWord.kana)}
             className="w-full py-3 px-4 rounded-xl bg-primary-container text-white font-bold text-xs flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(199,74,74,0.4)] hover:bg-primary-hover active:bg-primary-active transition-all"
           >
-            <span className="material-symbols-outlined text-[18px]">add_circle</span>
+            <Icon name="add_circle" className="text-[18px]" />
             <span>+ Add to Live PostgreSQL SRS Review Deck →</span>
           </button>
         </div>

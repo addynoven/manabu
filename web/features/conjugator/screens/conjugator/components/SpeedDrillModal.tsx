@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useMemo, useCallback } from 'react';
 import { conjugate } from '../../../engine/conjugate';
 import { CONJUGATION_FORMS } from '../../../engine/conjugationForms';
+import { Icon } from '@/core/components/Icon';
 
 const DRILL_VERBS = [
   { kanji: '食べる', kana: 'たべる', meaning: 'to eat' },
@@ -143,7 +144,7 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
         {/* Modal Top Bar */}
         <div className="flex items-center justify-between border-b border-border-hairline pb-4">
           <div className="flex items-center space-x-2">
-            <span className="material-symbols-outlined text-accent-gold text-2xl">bolt</span>
+            <Icon name="bolt" className="text-accent-gold text-2xl" />
             <div>
               <h2 className="text-lg font-bold text-white">Conjugation Speed Drill</h2>
               <p className="text-xs text-text-muted">Test your inflection speed under time pressure</p>
@@ -153,7 +154,7 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
             onClick={onClose}
             className="p-1.5 rounded-lg bg-surface-muted hover:bg-surface-elevated text-text-muted hover:text-white transition-colors"
           >
-            <span className="material-symbols-outlined text-lg">close</span>
+            <Icon name="close" className="text-lg" />
           </button>
         </div>
 
@@ -162,15 +163,15 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
             {/* Stats Header */}
             <div className="flex items-center justify-between bg-surface-container border border-border-hairline rounded-xl p-3 text-xs font-mono">
               <div className="flex items-center space-x-1 text-accent-gold">
-                <span className="material-symbols-outlined text-[16px]">timer</span>
+                <Icon name="timer" className="text-[16px]" />
                 <span className="font-bold text-sm">{timeLeft}s</span>
               </div>
               <div className="flex items-center space-x-1 text-primary-container">
-                <span className="material-symbols-outlined text-[16px]">score</span>
+                <Icon name="score" className="text-[16px]" />
                 <span className="font-bold text-sm">{score} XP</span>
               </div>
               <div className="flex items-center space-x-1 text-success">
-                <span className="material-symbols-outlined text-[16px]">local_fire_department</span>
+                <Icon name="local_fire_department" className="text-[16px]" />
                 <span className="font-bold text-sm">{streak} Streak</span>
               </div>
             </div>
@@ -220,9 +221,7 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
 
         {isFinished && (
           <div className="p-6 text-center space-y-4">
-            <span className="material-symbols-outlined text-5xl text-accent-gold animate-bounce">
-              emoji_events
-            </span>
+            <Icon name="emoji_events" className="text-5xl text-accent-gold animate-bounce" />
             <h3 className="text-2xl font-extrabold text-white">Drill Complete!</h3>
             <div className="p-4 rounded-xl bg-surface-container border border-border-hairline space-y-2 text-sm font-mono">
               <div className="flex justify-between">

@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Icon } from '@/core/components/Icon';
 
 interface KanaHeaderProps {
   script: 'hiragana' | 'katakana';
@@ -92,7 +93,7 @@ export function KanaHeader({
               className="px-2.5 py-1 rounded text-[11px] text-text-secondary hover:text-white flex items-center gap-1"
               title="Toggle audio"
             >
-              <span className="material-symbols-outlined text-[14px]">volume_up</span>
+              <Icon name="volume_up" className="text-[14px]" />
               <span>Audio: {audioEnabled ? 'ON' : 'OFF'}</span>
             </button>
             <div className="w-[1px] h-3 bg-border-hairline" />
@@ -101,7 +102,7 @@ export function KanaHeader({
               className="px-2.5 py-1 rounded text-[11px] text-text-secondary hover:text-white flex items-center gap-1"
               title="Toggle romaji"
             >
-              <span className="material-symbols-outlined text-[14px]">visibility</span>
+              <Icon name="visibility" className="text-[14px]" />
               <span>Romaji: {romajiVisible ? 'ON' : 'OFF'}</span>
             </button>
           </div>

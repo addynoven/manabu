@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Icon } from '@/core/components/Icon';
 
 interface VisualThemePanelProps {
   theme: 'bunpro' | 'obsidian' | 'alabaster';
@@ -19,7 +20,7 @@ export function VisualThemePanel({
     <div className="bg-surface-base border border-border-hairline rounded-xl p-6 shadow-sm flex flex-col gap-6">
       <div className="flex items-center gap-3 pb-4 border-b border-border-hairline">
         <div className="w-9 h-9 rounded-lg bg-surface-muted flex items-center justify-center text-primary-container border border-border-hairline">
-          <span className="material-symbols-outlined text-[20px]">draw</span>
+          <Icon name="draw" className="text-[20px]" />
         </div>
         <div>
           <h2 className="text-base sm:text-lg font-bold text-text-primary">Visual Atmosphere &amp; Interface Theme</h2>
@@ -42,7 +43,7 @@ export function VisualThemePanel({
               <span className="text-xs font-bold text-text-primary">Bunpro Dark Learning</span>
               {theme === 'bunpro' && (
                 <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-white">
-                  <span className="material-symbols-outlined text-[12px] font-bold">check</span>
+                  <Icon name="check" className="text-[12px] font-bold" />
                 </span>
               )}
             </div>
@@ -68,7 +69,7 @@ export function VisualThemePanel({
               <span className="text-xs font-bold text-text-primary">Nocturnal Obsidian</span>
               {theme === 'obsidian' && (
                 <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-white">
-                  <span className="material-symbols-outlined text-[12px] font-bold">check</span>
+                  <Icon name="check" className="text-[12px] font-bold" />
                 </span>
               )}
             </div>
@@ -94,11 +95,11 @@ export function VisualThemePanel({
               <span className="text-xs font-bold text-text-primary">Alabaster Paper</span>
               {theme === 'alabaster' && (
                 <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-white">
-                  <span className="material-symbols-outlined text-[12px] font-bold">check</span>
+                  <Icon name="check" className="text-[12px] font-bold" />
                 </span>
               )}
             </div>
-            <div className="h-16 rounded bg-[#fcfcfc] border border-border-hairline p-2 flex flex-col justify-between">
+            <div className="h-16 rounded bg-washi-card border border-border-hairline p-2 flex flex-col justify-between">
               <div className="flex items-center gap-1.5">
                 <span className="w-2.5 h-2.5 rounded-full bg-primary-container" />
                 <span className="w-8 h-1.5 rounded bg-zinc-300" />

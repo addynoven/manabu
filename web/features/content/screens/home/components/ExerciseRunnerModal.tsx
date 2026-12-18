@@ -45,11 +45,11 @@ export function ExerciseRunnerModal({
   const currentExercise: LessonExercise | undefined = activeLesson.exercises[exerciseIndex];
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#001017]/85 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-[#0a3240] border border-[#17424f] rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl space-y-6 relative">
+    <div className="fixed inset-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-center p-4">
+      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl space-y-6 relative">
         <button
           onClick={onClose}
-          className="absolute top-5 right-5 p-2 text-[#8fa2aa] hover:text-[#f0f0f0] bg-[#0f3947] border border-[#17424f] rounded-lg transition"
+          className="absolute top-5 right-5 p-2 text-text-secondary hover:text-text-primary bg-surface-muted border border-border-hairline rounded-lg transition"
         >
           <X size={18} />
         </button>
@@ -57,15 +57,15 @@ export function ExerciseRunnerModal({
         {!lessonCompleted ? (
           <>
             <div className="space-y-2">
-              <div className="flex items-center justify-between text-xs font-mono text-[#8fa2aa] pr-12">
+              <div className="flex items-center justify-between text-xs font-mono text-text-secondary pr-12">
                 <span>
                   Question {exerciseIndex + 1} of {activeLesson.exercises.length}
                 </span>
-                <span className="capitalize text-[#ffb3af] font-semibold">{studyMode} Mode</span>
+                <span className="capitalize text-primary font-semibold">{studyMode} Mode</span>
               </div>
-              <div className="w-full bg-[#051b22] border border-[#17424f] h-2 rounded-full overflow-hidden">
+              <div className="w-full bg-background-deep border border-border-hairline h-2 rounded-full overflow-hidden">
                 <div
-                  className="bg-[#c74a4a] h-full transition-all duration-300"
+                  className="bg-primary-container h-full transition-all duration-300"
                   style={{
                     width: `${((exerciseIndex + 1) / activeLesson.exercises.length) * 100}%`,
                   }}
@@ -154,17 +154,17 @@ export function ExerciseRunnerModal({
                   return (
                     <div className="text-center space-y-2">
 
-                      <div className={`text-3xl md:text-5xl font-black text-[#f0f0f0] tracking-wide my-2 ${isJapaneseMainText ? 'font-serif' : ''}`}>
+                      <div className={`text-3xl md:text-5xl font-black text-text-primary tracking-wide my-2 ${isJapaneseMainText ? 'font-serif' : ''}`}>
                         {mainText}
                       </div>
 
                       {romajiSubtitle && (
-                        <p className="text-sm font-mono text-[#38bdf8]">{romajiSubtitle}</p>
+                        <p className="text-sm font-mono text-info">{romajiSubtitle}</p>
                       )}
 
                       <button
                         onClick={() => speakJapanese(currentExercise.character || currentExercise.correctAnswer)}
-                        className="inline-flex items-center gap-1.5 text-xs text-[#ffb3af] hover:text-white font-semibold px-3.5 py-1.5 bg-[#2d1b22] rounded-lg border border-[#c74a4a]/40 mt-2 transition shadow-sm"
+                        className="inline-flex items-center gap-1.5 text-xs text-primary hover:text-white font-semibold px-3.5 py-1.5 bg-primary-subtle rounded-lg border border-primary-container/40 mt-2 transition shadow-sm"
                       >
                         <Volume2 size={14} /> Listen Pronunciation
                       </button>
@@ -175,15 +175,15 @@ export function ExerciseRunnerModal({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {currentExercise.options.map((opt) => {
                     const isSelected = selectedOption === opt;
-                    let btnStyle = 'bg-[#00161e] border-[#17424f] text-[#f0f0f0] hover:bg-[#134454]';
+                    let btnStyle = 'bg-surface-container-lowest border-border-hairline text-text-primary hover:bg-surface-elevated';
                     if (isAnswerChecked) {
                       if (opt === currentExercise.correctAnswer) {
-                        btnStyle = 'bg-[#063b28] border-[#34d399] text-[#34d399] font-bold';
+                        btnStyle = 'bg-success-subtle border-success text-success font-bold';
                       } else if (isSelected) {
-                        btnStyle = 'bg-[#93000a]/50 border-[#ffb4ab] text-[#ffb4ab] font-bold';
+                        btnStyle = 'bg-error-container/50 border-primary text-primary font-bold';
                       }
                     } else if (isSelected) {
-                      btnStyle = 'bg-[#2d1b22] border-[#c74a4a] text-white font-bold shadow-sm';
+                      btnStyle = 'bg-primary-subtle border-primary-container text-white font-bold shadow-sm';
                     }
 
                     return (
@@ -200,11 +200,11 @@ export function ExerciseRunnerModal({
                 </div>
 
                 {!isAnswerChecked && (
-                  <div className="pt-4 border-t border-[#17424f] flex items-center justify-end">
+                  <div className="pt-4 border-t border-border-hairline flex items-center justify-end">
                     <button
                       disabled={!selectedOption}
                       onClick={onCheckAnswer}
-                      className="px-6 py-2.5 bg-[#c74a4a] hover:bg-[#d95a5a] disabled:opacity-40 text-white rounded-xl text-xs font-bold shadow-md transition"
+                      className="px-6 py-2.5 bg-primary-container hover:bg-primary-hover disabled:opacity-40 text-white rounded-xl text-xs font-bold shadow-md transition"
                     >
                       Check Answer
                     </button>
@@ -228,22 +228,22 @@ export function ExerciseRunnerModal({
           <div className="text-center py-8 space-y-6 relative">
             <button
               onClick={onClose}
-              className="absolute -top-3 -right-2 p-2 text-[#8fa2aa] hover:text-[#f0f0f0] bg-[#0f3947] border border-[#17424f] rounded-lg transition"
+              className="absolute -top-3 -right-2 p-2 text-text-secondary hover:text-text-primary bg-surface-muted border border-border-hairline rounded-lg transition"
               title="Exit Session"
             >
               <X size={18} />
             </button>
 
-            <div className="w-20 h-20 rounded-2xl bg-[#063b28] border-2 border-[#34d399] text-[#34d399] mx-auto flex items-center justify-center shadow-xl shadow-emerald-950/50">
+            <div className="w-20 h-20 rounded-2xl bg-success-subtle border-2 border-success text-success mx-auto flex items-center justify-center shadow-xl shadow-emerald-950/50">
               <CheckCircle2 size={44} />
             </div>
 
             <div className="space-y-2">
-              <span className="px-3 py-1 rounded-full bg-[#2a2415] border border-[#fbbf24]/50 text-[#fbbf24] text-xs font-mono font-bold uppercase tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-accent-gold-subtle border border-accent-gold/50 text-accent-gold text-xs font-mono font-bold uppercase tracking-wider">
                 +20 XP CREDITED
               </span>
               <h3 className="text-3xl font-black text-white font-serif">{activeLesson.title} Complete!</h3>
-              <p className="text-xs text-[#8fa2aa] max-w-sm mx-auto">
+              <p className="text-xs text-text-secondary max-w-sm mx-auto">
                 All {activeLesson.exercises.length} drills cleared! Your progress has been synced to your Dojo Belt and SRS Review Queue.
               </p>
             </div>
@@ -251,7 +251,7 @@ export function ExerciseRunnerModal({
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={onClose}
-                className="w-full sm:w-auto px-8 py-3.5 bg-[#c74a4a] hover:bg-[#d95a5a] text-white rounded-xl text-xs font-bold shadow-lg shadow-red-950/50 transition flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 bg-primary-container hover:bg-primary-hover text-white rounded-xl text-xs font-bold shadow-lg shadow-red-950/50 transition flex items-center justify-center gap-2"
               >
                 <X size={16} />
                 <span>Exit &amp; Return to Roadmap</span>

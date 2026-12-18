@@ -63,22 +63,22 @@ export function ReviewSessionModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 bg-[#051b22]/95 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-[#0a3240] border border-[#17424f] rounded-xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-6">
+    <div className="fixed inset-0 z-50 bg-background-deep/95 backdrop-blur-md flex items-center justify-center p-4">
+      <div className="bg-surface-base border border-border-hairline rounded-xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-6">
         {currentIndex < dueItems.length && currentItem ? (
           <>
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-xs text-[#8fa2aa]">
+                <span className="text-xs text-text-secondary">
                   Review {currentIndex + 1} of {dueItems.length}
                 </span>
-                <div className="text-xs font-bold text-[#ffb4ab] mt-0.5">
+                <div className="text-xs font-bold text-primary mt-0.5">
                   Current: {STAGE_NAMES[currentItem.stage]}
                 </div>
               </div>
               <button
                 onClick={onClose}
-                className="p-2 text-[#8fa2aa] hover:text-white rounded-xl hover:bg-[#0f3947]"
+                className="p-2 text-text-secondary hover:text-white rounded-xl hover:bg-surface-muted"
               >
                 ✕
               </button>
@@ -87,11 +87,11 @@ export function ReviewSessionModal({
             {/* 3D Perspective Card Container */}
             <div className="[perspective:1000px] w-full">
               <div
-                className={`bg-[#051b22] border border-[#17424f] rounded-2xl p-8 text-center min-h-[220px] flex flex-col items-center justify-center shadow-inner transition-transform duration-300 [transform-style:preserve-3d] ${
+                className={`bg-background-deep border border-border-hairline rounded-2xl p-8 text-center min-h-[220px] flex flex-col items-center justify-center shadow-inner transition-transform duration-300 [transform-style:preserve-3d] ${
                   showAnswer ? '[transform:rotateX(0deg)]' : ''
                 }`}
               >
-                <span className="text-xs text-[#627780] font-bold uppercase tracking-wider mb-2">
+                <span className="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">
                   Prompt: What is the meaning?
                 </span>
                 <h2 className="text-5xl font-black text-white font-serif mb-4">
@@ -99,14 +99,14 @@ export function ReviewSessionModal({
                 </h2>
                 <button
                   onClick={() => speakJapanese(currentItem.kanji || currentItem.kana)}
-                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#0f3947] hover:bg-[#134454] text-xs text-[#c1d0d6] transition border border-[#17424f]"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-muted hover:bg-surface-elevated text-xs text-text-soft transition border border-border-hairline"
                 >
                   <Volume2 size={14} /> Listen Pronunciation
                 </button>
 
                 {showAnswer && (
-                  <div className="mt-6 pt-6 border-t border-[#17424f] w-full animate-in fade-in zoom-in-95 duration-200">
-                    <p className="text-sm font-mono text-[#ffb4ab] mb-1">Kana: {currentItem.kana}</p>
+                  <div className="mt-6 pt-6 border-t border-border-hairline w-full animate-in fade-in zoom-in-95 duration-200">
+                    <p className="text-sm font-mono text-primary mb-1">Kana: {currentItem.kana}</p>
                     <h3 className="text-xl font-bold text-white">{currentItem.meaning}</h3>
                   </div>
                 )}
@@ -116,7 +116,7 @@ export function ReviewSessionModal({
             {!showAnswer ? (
               <button
                 onClick={onShowAnswer}
-                className="w-full py-3.5 rounded-xl bg-[#c74a4a] hover:bg-[#d95a5a] text-white font-bold text-sm transition shadow-lg shadow-red-950/50"
+                className="w-full py-3.5 rounded-xl bg-primary-container hover:bg-primary-hover text-white font-bold text-sm transition shadow-lg shadow-red-950/50"
               >
                 Show Answer (Spacebar / Tap)
               </button>
@@ -143,14 +143,14 @@ export function ReviewSessionModal({
               🥋
             </div>
             <h3 className="text-2xl font-black text-white">SRS Review Complete!</h3>
-            <p className="text-xs text-[#c1d0d6] max-w-sm mx-auto">
+            <p className="text-xs text-text-soft max-w-sm mx-auto">
               You reviewed all due items with{' '}
               <span className="font-bold text-emerald-400">{sessionResults.correct} correct</span> and{' '}
-              <span className="font-bold text-[#ffb4ab]">{sessionResults.incorrect} to review again later</span>.
+              <span className="font-bold text-primary">{sessionResults.incorrect} to review again later</span>.
             </p>
             <button
               onClick={onClose}
-              className="w-full py-3 rounded-xl bg-[#c74a4a] hover:bg-[#d95a5a] text-white font-bold text-xs transition"
+              className="w-full py-3 rounded-xl bg-primary-container hover:bg-primary-hover text-white font-bold text-xs transition"
             >
               Done
             </button>

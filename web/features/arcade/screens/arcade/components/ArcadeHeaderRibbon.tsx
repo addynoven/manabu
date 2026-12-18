@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Icon } from '@/core/components/Icon';
 
 interface ArcadeHeaderRibbonProps {
   rainHigh: number;
@@ -25,15 +26,13 @@ export function ArcadeHeaderRibbon({
       <div className="relative z-10 flex flex-col gap-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <span className="material-symbols-outlined text-primary-container text-[20px]">
-              sports_esports
-            </span>
+            <Icon name="sports_esports" className="text-primary-container text-[20px]" />
             <span className="font-mono text-[11px] text-text-secondary tracking-widest uppercase font-bold">
               MANABU ARCADE • LINGUISTIC BATTLE STATIONS
             </span>
           </div>
           <div className="flex items-center gap-2 text-xs text-text-muted font-mono">
-            <span className="material-symbols-outlined text-sm">schedule</span>
+            <Icon name="schedule" className="text-sm" />
             <span>Reflex Drills Sync: Active</span>
           </div>
         </div>
@@ -50,7 +49,7 @@ export function ArcadeHeaderRibbon({
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 mt-2 border-t border-border-subtle">
           <div className="bg-background-deep border border-border-subtle rounded-lg px-3.5 py-2.5 flex items-center gap-3">
             <div className="p-2 rounded bg-surface-muted text-info">
-              <span className="material-symbols-outlined text-[20px]">check_circle</span>
+              <Icon name="check_circle" className="text-[20px]" />
             </div>
             <div>
               <div className="text-[11px] text-text-muted uppercase font-semibold">Rain High</div>
@@ -59,7 +58,7 @@ export function ArcadeHeaderRibbon({
           </div>
           <div className="bg-background-deep border border-border-subtle rounded-lg px-3.5 py-2.5 flex items-center gap-3">
             <div className="p-2 rounded bg-accent-gold-subtle text-accent-gold border border-accent-gold/20">
-              <span className="material-symbols-outlined text-[20px]">local_fire_department</span>
+              <Icon name="local_fire_department" className="text-[20px]" />
             </div>
             <div>
               <div className="text-[11px] text-text-muted uppercase font-semibold">Snake High</div>
@@ -68,7 +67,7 @@ export function ArcadeHeaderRibbon({
           </div>
           <div className="bg-background-deep border border-border-subtle rounded-lg px-3.5 py-2.5 flex items-center gap-3">
             <div className="p-2 rounded bg-surface-muted text-primary-fixed-dim">
-              <span className="material-symbols-outlined text-[20px]">bolt</span>
+              <Icon name="bolt" className="text-[20px]" />
             </div>
             <div>
               <div className="text-[11px] text-text-muted uppercase font-semibold">Catch High</div>
@@ -77,7 +76,7 @@ export function ArcadeHeaderRibbon({
           </div>
           <div className="bg-background-deep border border-border-subtle rounded-lg px-3.5 py-2.5 flex items-center gap-3">
             <div className="p-2 rounded bg-surface-muted text-secondary">
-              <span className="material-symbols-outlined text-[20px]">military_tech</span>
+              <Icon name="military_tech" className="text-[20px]" />
             </div>
             <div>
               <div className="text-[11px] text-text-muted uppercase font-semibold">Survival High</div>

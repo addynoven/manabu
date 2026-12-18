@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { StitchHeader } from '@/core/components/StitchHeader';
 import { AuthGate } from '@/features/auth/components/AuthGate';
 import { TelemetrySwitchesCard } from './components';
+import { Icon } from '@/core/components/Icon';
 
 interface UserProfile {
   uid: string;
@@ -89,7 +90,7 @@ export function AdminScreen() {
           <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
             <nav className="flex items-center gap-2 text-xs font-mono text-text-muted uppercase tracking-wider mb-2">
               <span>Manabu Mission Control</span>
-              <span className="material-symbols-outlined text-[14px]">chevron_right</span>
+              <Icon name="chevron_right" className="text-[14px]" />
               <span className="text-primary">Admin Telemetry &amp; Security</span>
             </nav>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">

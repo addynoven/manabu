@@ -14,6 +14,7 @@ import {
   VocabDetailInspector,
   VocabItem,
 } from './components';
+import { Icon } from '@/core/components/Icon';
 
 const PITCH_PATTERNS = {
   default: {
@@ -168,7 +169,7 @@ export function VocabScreen() {
 
       {toastMessage && (
         <div className="fixed bottom-6 right-6 z-50 bg-primary-container text-white px-4 py-2.5 rounded-xl shadow-2xl font-medium text-xs flex items-center gap-2 border border-white/20 animate-bounce">
-          <span className="material-symbols-outlined text-[18px]">task_alt</span>
+          <Icon name="task_alt" className="text-[18px]" />
           <span>{toastMessage}</span>
         </div>
       )}

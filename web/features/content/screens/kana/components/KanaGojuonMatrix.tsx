@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { KanaItem } from '../../../models/kana';
+import { Icon } from '@/core/components/Icon';
 
 const VOWELS = ['a', 'i', 'u', 'e', 'o'];
 
@@ -236,7 +237,7 @@ export function KanaGojuonMatrix({
           }}
           className="px-3.5 py-1.5 rounded-lg bg-surface-highlight border border-border-hairline text-white hover:bg-primary-hover hover:border-primary-container transition-all flex items-center gap-1.5"
         >
-          <span className="material-symbols-outlined text-[16px]">shuffle</span>
+          <Icon name="shuffle" className="text-[16px]" />
           <span>Random Rapid Drill</span>
         </button>
       </div>

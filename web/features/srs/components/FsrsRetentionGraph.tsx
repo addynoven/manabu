@@ -104,9 +104,9 @@ export function FsrsRetentionGraph({
   }, [cards]);
 
   return (
-    <div className="bg-[#0a3240] border border-[#17424f] rounded-2xl p-6 shadow-xl space-y-6 text-[#c1d0d6]">
+    <div className="bg-surface-base border border-border-hairline rounded-2xl p-6 shadow-xl space-y-6 text-text-soft">
       {/* Header Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#17424f]">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border-hairline">
         <div>
           <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
             <BarChart2 size={20} className="text-amber-400" />
@@ -115,12 +115,12 @@ export function FsrsRetentionGraph({
         </div>
 
         <div className="flex items-center gap-3 text-xs font-mono flex-wrap">
-          <div className="bg-[#051b22] px-3.5 py-2 rounded-xl border border-[#17424f]">
-            <span className="text-[#8fa2aa] block text-[10px] uppercase font-bold">Active Items</span>
+          <div className="bg-background-deep px-3.5 py-2 rounded-xl border border-border-hairline">
+            <span className="text-text-secondary block text-[10px] uppercase font-bold">Active Items</span>
             <span className="text-white font-bold text-sm">{counts.total}</span>
           </div>
-          <div className="bg-[#051b22] px-3.5 py-2 rounded-xl border border-[#17424f]">
-            <span className="text-[#8fa2aa] block text-[10px] uppercase font-bold">Memory Half-Life</span>
+          <div className="bg-background-deep px-3.5 py-2 rounded-xl border border-border-hairline">
+            <span className="text-text-secondary block text-[10px] uppercase font-bold">Memory Half-Life</span>
             <span className="text-amber-400 font-bold text-sm">{stability.toFixed(1)}d</span>
           </div>
         </div>
@@ -149,8 +149,8 @@ export function FsrsRetentionGraph({
           </div>
         </div>
 
-        <div className="bg-[#051b22] border border-[#17424f] rounded-2xl p-5 relative overflow-visible">
-          <div className="h-48 flex items-end justify-between gap-3 pt-6 pb-2 px-2 border-b border-[#17424f]/80 relative">
+        <div className="bg-background-deep border border-border-hairline rounded-2xl p-5 relative overflow-visible">
+          <div className="h-48 flex items-end justify-between gap-3 pt-6 pb-2 px-2 border-b border-border-hairline/80 relative">
             {forecast.map((b) => {
               const hApprentice = (b.apprentice / maxForecastCount) * 100;
               const hGuru = (b.guru / maxForecastCount) * 100;
@@ -167,8 +167,8 @@ export function FsrsRetentionGraph({
                 >
                   {/* Interactive Tooltip Card */}
                   {isHovered && b.total > 0 && (
-                    <div className="absolute -top-24 z-30 bg-[#001017] border border-[#38bdf8]/50 rounded-xl p-3 shadow-2xl text-[11px] font-mono space-y-1 whitespace-nowrap animate-in fade-in zoom-in-95 pointer-events-none">
-                      <div className="font-bold text-white border-b border-[#17424f] pb-1 flex justify-between gap-4">
+                    <div className="absolute -top-24 z-30 bg-surface-container-lowest border border-info/50 rounded-xl p-3 shadow-2xl text-[11px] font-mono space-y-1 whitespace-nowrap animate-in fade-in zoom-in-95 pointer-events-none">
+                      <div className="font-bold text-white border-b border-border-hairline pb-1 flex justify-between gap-4">
                         <span>{b.label} Slot</span>
                         <span className="text-amber-400">{b.total} Total Due</span>
                       </div>
@@ -185,9 +185,9 @@ export function FsrsRetentionGraph({
                   </span>
 
                   {/* Stacked Bar Container */}
-                  <div className={`w-full max-w-[42px] bg-[#0a3240] rounded-t-lg overflow-hidden flex flex-col justify-end transition-all h-full ${isHovered ? 'ring-2 ring-[#38bdf8] scale-105' : ''}`}>
+                  <div className={`w-full max-w-[42px] bg-surface-base rounded-t-lg overflow-hidden flex flex-col justify-end transition-all h-full ${isHovered ? 'ring-2 ring-info scale-105' : ''}`}>
                     {b.total === 0 ? (
-                      <div className="h-1 bg-[#17424f]/50 w-full" />
+                      <div className="h-1 bg-border-hairline/50 w-full" />
                     ) : (
                       <>
                         {b.enlightened > 0 && (
@@ -225,7 +225,7 @@ export function FsrsRetentionGraph({
                   {/* X-axis Label */}
                   <span
                     className={`text-[10px] font-mono font-bold ${
-                      b.id === 'now' ? 'text-red-400 font-black' : 'text-[#8fa2aa]'
+                      b.id === 'now' ? 'text-red-400 font-black' : 'text-text-secondary'
                     }`}
                   >
                     {b.label}
@@ -238,7 +238,7 @@ export function FsrsRetentionGraph({
       </div>
 
       {/* 2. 5-Tier SRS Stage Progression Pyramid */}
-      <div className="space-y-3 pt-2 border-t border-[#17424f]">
+      <div className="space-y-3 pt-2 border-t border-border-hairline">
         <span className="font-bold text-white uppercase tracking-wider text-xs font-mono flex items-center gap-1.5">
           <Layers size={14} className="text-amber-400" />
           SRS Level Progression Pyramid
@@ -246,15 +246,15 @@ export function FsrsRetentionGraph({
 
         <div className="grid grid-cols-2 sm:grid-cols-5 gap-3">
           {/* Apprentice */}
-          <div className="bg-[#051b22] border border-pink-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-pink-500 transition">
+          <div className="bg-background-deep border border-pink-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-pink-500 transition">
             <div className="flex items-center justify-between text-xs font-bold text-pink-400 uppercase">
               <span>Apprentice</span>
               <span className="font-mono text-sm text-white">{counts.apprentice}</span>
             </div>
-            <p className="text-[10px] text-[#8fa2aa] leading-snug">
+            <p className="text-[10px] text-text-secondary leading-snug">
               Tiers 1–4 (4h → 8h → 24h → 48h)
             </p>
-            <div className="w-full bg-[#0a3240] h-1.5 rounded-full overflow-hidden">
+            <div className="w-full bg-surface-base h-1.5 rounded-full overflow-hidden">
               <div
                 className="bg-pink-500 h-full transition-all duration-500"
                 style={{
@@ -265,15 +265,15 @@ export function FsrsRetentionGraph({
           </div>
 
           {/* Guru */}
-          <div className="bg-[#051b22] border border-purple-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-purple-500 transition">
+          <div className="bg-background-deep border border-purple-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-purple-500 transition">
             <div className="flex items-center justify-between text-xs font-bold text-purple-400 uppercase">
               <span>Guru</span>
               <span className="font-mono text-sm text-white">{counts.guru}</span>
             </div>
-            <p className="text-[10px] text-[#8fa2aa] leading-snug">
+            <p className="text-[10px] text-text-secondary leading-snug">
               Tiers 5–6 (7d → 14d)
             </p>
-            <div className="w-full bg-[#0a3240] h-1.5 rounded-full overflow-hidden">
+            <div className="w-full bg-surface-base h-1.5 rounded-full overflow-hidden">
               <div
                 className="bg-purple-500 h-full transition-all duration-500"
                 style={{
@@ -284,15 +284,15 @@ export function FsrsRetentionGraph({
           </div>
 
           {/* Master */}
-          <div className="bg-[#051b22] border border-blue-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-blue-500 transition">
+          <div className="bg-background-deep border border-blue-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-blue-500 transition">
             <div className="flex items-center justify-between text-xs font-bold text-blue-400 uppercase">
               <span>Master</span>
               <span className="font-mono text-sm text-white">{counts.master}</span>
             </div>
-            <p className="text-[10px] text-[#8fa2aa] leading-snug">
+            <p className="text-[10px] text-text-secondary leading-snug">
               Tier 7 (30-Day Interval)
             </p>
-            <div className="w-full bg-[#0a3240] h-1.5 rounded-full overflow-hidden">
+            <div className="w-full bg-surface-base h-1.5 rounded-full overflow-hidden">
               <div
                 className="bg-blue-500 h-full transition-all duration-500"
                 style={{
@@ -303,15 +303,15 @@ export function FsrsRetentionGraph({
           </div>
 
           {/* Enlightened */}
-          <div className="bg-[#051b22] border border-cyan-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-cyan-400 transition">
+          <div className="bg-background-deep border border-cyan-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-cyan-400 transition">
             <div className="flex items-center justify-between text-xs font-bold text-cyan-400 uppercase">
               <span>Enlightened</span>
               <span className="font-mono text-sm text-white">{counts.enlightened}</span>
             </div>
-            <p className="text-[10px] text-[#8fa2aa] leading-snug">
+            <p className="text-[10px] text-text-secondary leading-snug">
               Tier 8 (120-Day Interval)
             </p>
-            <div className="w-full bg-[#0a3240] h-1.5 rounded-full overflow-hidden">
+            <div className="w-full bg-surface-base h-1.5 rounded-full overflow-hidden">
               <div
                 className="bg-cyan-400 h-full transition-all duration-500"
                 style={{
@@ -322,15 +322,15 @@ export function FsrsRetentionGraph({
           </div>
 
           {/* Burned */}
-          <div className="bg-[#051b22] border border-amber-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-amber-400 transition">
+          <div className="bg-background-deep border border-amber-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-amber-400 transition">
             <div className="flex items-center justify-between text-xs font-bold text-amber-400 uppercase">
               <span>Burned 🏆</span>
               <span className="font-mono text-sm text-white">{counts.burned}</span>
             </div>
-            <p className="text-[10px] text-[#8fa2aa] leading-snug">
+            <p className="text-[10px] text-text-secondary leading-snug">
               Tier 9 (Permanent Retention)
             </p>
-            <div className="w-full bg-[#0a3240] h-1.5 rounded-full overflow-hidden">
+            <div className="w-full bg-surface-base h-1.5 rounded-full overflow-hidden">
               <div
                 className="bg-amber-400 h-full transition-all duration-500"
                 style={{
@@ -343,12 +343,12 @@ export function FsrsRetentionGraph({
       </div>
 
       {/* Footer Banner */}
-      <div className="pt-3 border-t border-[#17424f] flex items-center justify-between text-xs text-[#8fa2aa]">
+      <div className="pt-3 border-t border-border-hairline flex items-center justify-between text-xs text-text-secondary">
         <div className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4 text-emerald-400" />
           <span>FSRS-6 automatically schedules reviews before retention drops below 90%</span>
         </div>
-        <div className="font-mono text-[#627780]">
+        <div className="font-mono text-text-muted">
           Efficiency Advantage: <strong className="text-emerald-400">+{efficiencyAdvantage}% vs SM-2</strong>
         </div>
       </div>

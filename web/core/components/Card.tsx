@@ -6,11 +6,11 @@ export interface CardProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 export function Card({ children, variant = 'default', className = '', ...props }: CardProps) {
-  const base = 'rounded-2xl p-6 transition-all';
+  const base = 'rounded-lg p-6';
   const variants = {
-    default: 'bg-zinc-900 text-white border border-zinc-800/80',
-    bordered: 'bg-zinc-950 text-white border border-zinc-700',
-    glass: 'bg-zinc-900/60 backdrop-blur-md text-white border border-zinc-800/50',
+    default: 'bg-surface-base text-text-primary border border-border-hairline shadow-soft',
+    bordered: 'bg-background-deep text-text-primary border border-border-strong',
+    glass: 'bg-surface-base/60 backdrop-blur-md text-text-primary border border-border-hairline',
   };
 
   return (

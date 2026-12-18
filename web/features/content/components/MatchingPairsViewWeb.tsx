@@ -72,9 +72,9 @@ export function MatchingPairsViewWeb({
   };
 
   return (
-    <div className="bg-[#051b22] border border-[#17424f] rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-2xl">
+    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-2xl">
       <div className="space-y-1 text-center">
-        <span className="text-[10px] font-mono text-[#38bdf8] uppercase tracking-wider block font-bold">
+        <span className="text-[10px] font-mono text-info uppercase tracking-wider block font-bold">
           Flip &amp; Match Pairs
         </span>
         <h3 className="text-lg font-bold text-white">{prompt}</h3>
@@ -88,10 +88,10 @@ export function MatchingPairsViewWeb({
             onClick={() => handleCardClick(c)}
             className={`h-24 rounded-2xl border-2 text-xl font-serif font-black transition flex items-center justify-center ${
               c.isMatched
-                ? 'bg-[#063b28] border-[#34d399] text-[#34d399] opacity-60'
+                ? 'bg-success-subtle border-success text-success opacity-60'
                 : selectedCards.includes(c.id)
-                ? 'bg-[#0f3947] border-[#c74a4a] text-white scale-105 shadow-md'
-                : 'bg-[#0a3240] border-[#17424f] text-[#c1d0d6] hover:border-[#17424f]'
+                ? 'bg-surface-muted border-primary-container text-white scale-105 shadow-md'
+                : 'bg-surface-base border-border-hairline text-text-soft hover:border-border-hairline'
             }`}
           >
             {c.isMatched || selectedCards.includes(c.id) ? c.text : '🎴'}
@@ -100,7 +100,7 @@ export function MatchingPairsViewWeb({
       </div>
 
       {matchesCount === pairs.length && (
-        <div className="p-4 rounded-xl bg-[#063b28] border border-[#34d399] text-[#34d399] text-sm font-bold text-center flex items-center justify-center gap-2">
+        <div className="p-4 rounded-xl bg-success-subtle border border-success text-success text-sm font-bold text-center flex items-center justify-center gap-2">
           <CheckCircle2 size={18} /> All Pairs Matched!
         </div>
       )}
