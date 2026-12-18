@@ -9,7 +9,9 @@ from typing import Any
 
 from . import sentences as tatoeba
 from .jsonio import read_json, write_json
+from .grammar import EXAMPLES_PER_POINT, build_grammar_entries, load_grammar_inputs, select_grammar_sentence_ids
 from .kanji import build_kanji_entries, is_kanji, kanji_in_words
+from .mnemonics import build_mnemonic_entries
 from .paths import BUNDLE_DIR, CACHE_DIR, REPO_ROOT
 from .pitch import parse_accents
 from .readings import SentenceReader
@@ -90,6 +92,15 @@ def build_sentence_bundle(words: list[dict[str, Any]], jmdict: dict[str, Any]) -
                     continue  # tokeniser rewrote characters; chunks would not rejoin to the sentence
             word_links.setdefault(word["id"], []).append([sid, surface])
 
+    points, _ = load_grammar_inputs()
+    for sid in sorted(select_grammar_sentence_ids(points, pool, EXAMPLES_PER_POINT), key=int):
+        if sid in sentence_items:
+            continue
+        try:
+            sentence_items[sid] = _sentence_item(sid, japanese, translated, cc0, reader)
+        except ValueError:
+            continue  # tokeniser rewrote characters; chunks would not rejoin to the sentence
+
     return {
         "items": sorted(sentence_items.values(), key=lambda item: int(item["id"])),
         "links": word_links,
@@ -131,7 +142,10 @@ def build_all() -> dict[str, Any]:
     kanji = build_kanji_entries(kanjidic, components, kanji_levels)
     strokes = build_stroke_entries(_unpacked("kanjivg", "kanji").parent / "kanji", [k["char"] for k in kanji])
     sentence_bundle = build_sentence_bundle(words, jmdict)
+    points, drafts = load_grammar_inputs()
     return {
+        "grammar": {"items": build_grammar_entries(sentence_bundle["items"], points, drafts)},
+        "mnemonics": {"items": build_mnemonic_entries(kanji)},
         "vocab": {"items": words},
         "kanji": {"items": kanji},
         "strokes": {"items": strokes},

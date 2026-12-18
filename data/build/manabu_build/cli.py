@@ -41,6 +41,19 @@ def _curriculum(_: argparse.Namespace) -> int:
     return 0
 
 
+def _draft(args: argparse.Namespace) -> int:
+    from .drafting.omlx import DraftingUnavailable
+    from .drafting.tasks import draft_grammar, draft_mnemonics
+
+    try:
+        count = draft_grammar(args.limit) if args.what == "grammar" else draft_mnemonics((5,), args.limit)
+    except DraftingUnavailable as error:
+        print(f"error: {error}")
+        return 1
+    print(f"{count} drafts written; review before marking them reviewed")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="build.py")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -52,5 +65,9 @@ def main(argv: list[str]) -> int:
     bundles.set_defaults(handler=_bundles)
     curriculum = commands.add_parser("curriculum", help="regenerate data/units from bundles")
     curriculum.set_defaults(handler=_curriculum)
+    draft = commands.add_parser("draft", help="draft grammar explanations or kanji mnemonics with the local oMLX model")
+    draft.add_argument("what", choices=["grammar", "mnemonics"])
+    draft.add_argument("--limit", type=int, default=None)
+    draft.set_defaults(handler=_draft)
     args = parser.parse_args(argv)
     return args.handler(args)

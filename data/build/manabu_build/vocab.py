@@ -56,6 +56,16 @@ def collect_pos(senses: list[dict[str, Any]], tag_names: dict[str, str]) -> list
     return [f"{tag}|{tag_names.get(tag, tag)}" for tag in ordered]
 
 
+def collect_fields(senses: list[dict[str, Any]]) -> list[str]:
+    """JMdict field-of-application tags (law, comp, med, ...) in first-seen order."""
+    ordered: list[str] = []
+    for sense in senses:
+        for tag in sense.get("field", []):
+            if tag not in ordered:
+                ordered.append(tag)
+    return ordered
+
+
 def build_vocab_entries(
     jmdict: dict[str, Any],
     levels: dict[str, dict[str, str | int]],
@@ -84,6 +94,7 @@ def build_vocab_entries(
                 "pos": [tag.split("|")[0] for tag in pos],
                 "posNames": [tag.split("|")[1] for tag in pos],
                 "meanings": meanings,
+                "fields": collect_fields(entry["sense"]),
                 "pitch": lookup_pitch(accents, written, reading),
             }
         )

@@ -60,6 +60,9 @@
     "meat",
     "fish",
     "vegetable"
+   ],
+   "fields": [
+    "food"
    ]
   },
   "3": {
@@ -101,6 +104,9 @@
     "cold",
     "water",
     "meal"
+   ],
+   "fields": [
+    "food"
    ]
   },
   "5": {
@@ -146,7 +152,9 @@
     "thing",
     "electric",
     "camera",
-    "clothes"
+    "clothes",
+    "colou?r",
+    "size"
    ]
   },
   "7": {
@@ -166,7 +174,13 @@
     "cook",
     "taste",
     "meal",
-    "bottle"
+    "bottle",
+    "dish",
+    "curry",
+    "cuisine"
+   ],
+   "fields": [
+    "food"
    ]
   },
   "8": {
@@ -210,6 +224,10 @@
     "cough",
     "tooth",
     "eye"
+   ],
+   "fields": [
+    "med",
+    "anat"
    ]
   },
   "10": {
@@ -250,6 +268,12 @@
     "book",
     "piano",
     "skill"
+   ],
+   "fields": [
+    "music",
+    "sports",
+    "baseb",
+    "sumo"
    ]
   },
   "12": {
@@ -361,6 +385,10 @@
     "culture",
     "history",
     "event"
+   ],
+   "fields": [
+    "Buddh",
+    "Shinto"
    ]
   },
   "18": {
@@ -418,6 +446,11 @@
     "international",
     "public",
     "law"
+   ],
+   "fields": [
+    "finc",
+    "econ",
+    "stockm"
    ]
   },
   "21": {
@@ -475,6 +508,12 @@
     "population",
     "electric",
     "information"
+   ],
+   "fields": [
+    "comp",
+    "internet",
+    "elec",
+    "physics"
    ]
   },
   "24": {
@@ -564,6 +603,11 @@
     "writer",
     "poetry",
     "classic"
+   ],
+   "fields": [
+    "ling",
+    "gramm",
+    "print"
    ]
   },
   "29": {
@@ -583,7 +627,21 @@
     "research",
     "academic",
     "rule",
-    "court"
+    "court",
+    "regulat",
+    "defen",
+    "legislat",
+    "judg",
+    "trial",
+    "search",
+    "investigat",
+    "principle",
+    "govern",
+    "control",
+    "mediat"
+   ],
+   "fields": [
+    "law"
    ]
   },
   "30": {
@@ -603,6 +661,10 @@
     "technique",
     "mind",
     "body"
+   ],
+   "fields": [
+    "MA",
+    "sumo"
    ]
   }
  }

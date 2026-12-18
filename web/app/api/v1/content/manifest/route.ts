@@ -17,7 +17,7 @@ import { getValkey } from '@/core/db/valkey';
 export const runtime = 'nodejs';
 
 // Content schema version — increment when content is updated to trigger client drops & resync
-export const CURRENT_CONTENT_VERSION = 12;
+export const CURRENT_CONTENT_VERSION = 13;
 export const CONTENT_UPDATED_AT = '2026-12-18T20:00:00.000Z';
 
 export async function GET(req: NextRequest) {

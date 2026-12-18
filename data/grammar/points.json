@@ -1,0 +1,532 @@
+{
+ "points": [
+  {
+   "id": "g5_01",
+   "level": 5,
+   "pattern": "〜たい",
+   "meaning": "want to (do)",
+   "formation": "verb stem + たい",
+   "regex": "[きしちにひみりぎびじべめれえけせてね]たい(?:です|と|ん|が|な|。|？)"
+  },
+  {
+   "id": "g5_02",
+   "level": 5,
+   "pattern": "〜ている",
+   "meaning": "doing / state resulting from",
+   "formation": "verb て-form + いる",
+   "regex": "[てで]い(?:る|ます|ません|た|ない)"
+  },
+  {
+   "id": "g5_03",
+   "level": 5,
+   "pattern": "〜てください",
+   "meaning": "please (do)",
+   "formation": "verb て-form + ください",
+   "regex": "[てで]ください"
+  },
+  {
+   "id": "g5_04",
+   "level": 5,
+   "pattern": "〜ましょう",
+   "meaning": "let's (do)",
+   "formation": "verb stem + ましょう",
+   "regex": "ましょう(?!か)"
+  },
+  {
+   "id": "g5_05",
+   "level": 5,
+   "pattern": "〜ましょうか",
+   "meaning": "shall I / shall we",
+   "formation": "verb stem + ましょうか",
+   "regex": "ましょうか"
+  },
+  {
+   "id": "g5_06",
+   "level": 5,
+   "pattern": "〜ませんか",
+   "meaning": "won't you / why don't we",
+   "formation": "verb stem + ませんか",
+   "regex": "ませんか"
+  },
+  {
+   "id": "g5_07",
+   "level": 5,
+   "pattern": "〜ないでください",
+   "meaning": "please don't",
+   "formation": "verb ない-form + でください",
+   "regex": "ないでください"
+  },
+  {
+   "id": "g5_08",
+   "level": 5,
+   "pattern": "〜でしょう",
+   "meaning": "probably / right?",
+   "formation": "plain form + でしょう",
+   "regex": "でしょう"
+  },
+  {
+   "id": "g5_09",
+   "level": 5,
+   "pattern": "〜に行く",
+   "meaning": "go in order to",
+   "formation": "verb stem + に + 行く/来る/帰る",
+   "regex": "[きしちにひみりぎびじ]に(?:行|来|帰)"
+  },
+  {
+   "id": "g5_10",
+   "level": 5,
+   "pattern": "〜より〜のほうが",
+   "meaning": "B is more ... than A",
+   "formation": "A + より + B + のほうが",
+   "regex": "より.{1,12}(?:ほう|方)が"
+  },
+  {
+   "id": "g5_11",
+   "level": 5,
+   "pattern": "〜たことがある",
+   "meaning": "have done ... before",
+   "formation": "verb た-form + ことがある",
+   "regex": "たことが(?:ある|あります|ない|ありません)"
+  },
+  {
+   "id": "g4_12",
+   "level": 4,
+   "pattern": "〜てもいい",
+   "meaning": "may / it is OK to",
+   "formation": "verb て-form + もいい",
+   "regex": "[てで]もいい|[てで]もよろしい"
+  },
+  {
+   "id": "g4_13",
+   "level": 4,
+   "pattern": "〜てはいけない",
+   "meaning": "must not",
+   "formation": "verb て-form + はいけない",
+   "regex": "[てで]はいけ(?:ない|ません)"
+  },
+  {
+   "id": "g4_14",
+   "level": 4,
+   "pattern": "〜なければならない",
+   "meaning": "must / have to",
+   "formation": "verb ない-stem + なければならない",
+   "regex": "なければならな|なければいけな|なくてはいけな"
+  },
+  {
+   "id": "g4_15",
+   "level": 4,
+   "pattern": "〜ので",
+   "meaning": "because (objective reason)",
+   "formation": "plain form + ので",
+   "regex": "ので"
+  },
+  {
+   "id": "g4_16",
+   "level": 4,
+   "pattern": "〜のに",
+   "meaning": "even though",
+   "formation": "plain form + のに",
+   "regex": "のに"
+  },
+  {
+   "id": "g4_17",
+   "level": 4,
+   "pattern": "〜ながら",
+   "meaning": "while doing",
+   "formation": "verb stem + ながら",
+   "regex": "[きしちにひみりぎびじ]ながら"
+  },
+  {
+   "id": "g4_18",
+   "level": 4,
+   "pattern": "〜たり〜たりする",
+   "meaning": "do things like A and B",
+   "formation": "verb た-form + り ... た-form + り + する",
+   "regex": "たり.+たり"
+  },
+  {
+   "id": "g4_19",
+   "level": 4,
+   "pattern": "〜ことができる",
+   "meaning": "can / be able to",
+   "formation": "dictionary form + ことができる",
+   "regex": "ことができ"
+  },
+  {
+   "id": "g4_20",
+   "level": 4,
+   "pattern": "〜つもり",
+   "meaning": "intend to",
+   "formation": "dictionary/ない form + つもり",
+   "regex": "つもり"
+  },
+  {
+   "id": "g4_21",
+   "level": 4,
+   "pattern": "〜たほうがいい",
+   "meaning": "had better",
+   "formation": "verb た-form + ほうがいい",
+   "regex": "(?:た|ない)ほうがいい|(?:た|ない)ほうがよ"
+  },
+  {
+   "id": "g4_22",
+   "level": 4,
+   "pattern": "〜と思う",
+   "meaning": "I think that",
+   "formation": "plain form + と思う",
+   "regex": "と思(?:う|います|った|いました)"
+  },
+  {
+   "id": "g4_23",
+   "level": 4,
+   "pattern": "〜ようと思う",
+   "meaning": "I am thinking of doing",
+   "formation": "volitional form + と思う",
+   "regex": "[およ]うと思"
+  },
+  {
+   "id": "g4_24",
+   "level": 4,
+   "pattern": "〜そうだ (appearance)",
+   "meaning": "looks like",
+   "formation": "stem of verb/adjective + そうだ",
+   "regex": "[いきしちにひみりぎびじ]そう(?:です|だ|に|な)"
+  },
+  {
+   "id": "g4_25",
+   "level": 4,
+   "pattern": "〜そうだ (hearsay)",
+   "meaning": "I hear that",
+   "formation": "plain form + そうだ",
+   "regex": "[るた]そう(?:です|だ)"
+  },
+  {
+   "id": "g4_26",
+   "level": 4,
+   "pattern": "〜られる (ichidan potential)",
+   "meaning": "can (ichidan verbs; also passive)",
+   "formation": "ichidan stem + られる",
+   "regex": "[べめけせれてねえげでぜ]られ(?:る|た|ない|ます|ません)"
+  },
+  {
+   "id": "g4_27",
+   "level": 4,
+   "pattern": "〜ば",
+   "meaning": "if (conditional)",
+   "formation": "verb ば-form",
+   "regex": "[えけげせてねべめれ]ば[、。]"
+  },
+  {
+   "id": "g4_28",
+   "level": 4,
+   "pattern": "〜たら",
+   "meaning": "if / when",
+   "formation": "verb/adjective た-form + ら",
+   "regex": "たら[、]"
+  },
+  {
+   "id": "g4_29",
+   "level": 4,
+   "pattern": "〜なら",
+   "meaning": "if it is the case that",
+   "formation": "plain form + なら",
+   "regex": "なら[、]"
+  },
+  {
+   "id": "g4_30",
+   "level": 4,
+   "pattern": "〜ようになる",
+   "meaning": "come to be able to / start to",
+   "formation": "dictionary form + ようになる",
+   "regex": "ようにな(?:る|り|っ)"
+  },
+  {
+   "id": "g4_31",
+   "level": 4,
+   "pattern": "〜ようにする",
+   "meaning": "make an effort to",
+   "formation": "dictionary/ない form + ようにする",
+   "regex": "(?:る|ない|ぬ)ようにし(?:て|た|ま)|(?:る|ない)ようにする"
+  },
+  {
+   "id": "g4_32",
+   "level": 4,
+   "pattern": "〜ことにする",
+   "meaning": "decide to",
+   "formation": "dictionary/ない form + ことにする",
+   "regex": "ことにし(?:た|ま|て)|ことにする"
+  },
+  {
+   "id": "g4_33",
+   "level": 4,
+   "pattern": "〜ことになる",
+   "meaning": "it has been decided that",
+   "formation": "dictionary/ない form + ことになる",
+   "regex": "ことにな(?:る|り|っ)"
+  },
+  {
+   "id": "g4_34",
+   "level": 4,
+   "pattern": "〜ために",
+   "meaning": "in order to / because of",
+   "formation": "dictionary form or noun の + ために",
+   "regex": "ために"
+  },
+  {
+   "id": "g4_35",
+   "level": 4,
+   "pattern": "〜てある",
+   "meaning": "has been done (resulting state)",
+   "formation": "verb て-form + ある",
+   "regex": "[しっいきぎちびみりえけげせめれべねえ]てあ(?:る|ります|った)"
+  },
+  {
+   "id": "g4_36",
+   "level": 4,
+   "pattern": "〜ておく",
+   "meaning": "do in advance",
+   "formation": "verb て-form + おく",
+   "regex": "[てで]お(?:く|き|い)"
+  },
+  {
+   "id": "g4_37",
+   "level": 4,
+   "pattern": "〜てしまう",
+   "meaning": "end up doing / completely",
+   "formation": "verb て-form + しまう",
+   "regex": "[てで]しま(?:う|い|っ)"
+  },
+  {
+   "id": "g4_38",
+   "level": 4,
+   "pattern": "〜てみる",
+   "meaning": "try doing",
+   "formation": "verb て-form + みる",
+   "regex": "[てで]み(?:る|ま|よう|た)"
+  },
+  {
+   "id": "g4_39",
+   "level": 4,
+   "pattern": "〜てあげる",
+   "meaning": "do for someone",
+   "formation": "verb て-form + あげる",
+   "regex": "[てで]あげ"
+  },
+  {
+   "id": "g4_40",
+   "level": 4,
+   "pattern": "〜てもらう",
+   "meaning": "have someone do for me",
+   "formation": "verb て-form + もらう",
+   "regex": "[てで]もら(?:う|い|っ)"
+  },
+  {
+   "id": "g4_41",
+   "level": 4,
+   "pattern": "〜てくれる",
+   "meaning": "someone does for me",
+   "formation": "verb て-form + くれる",
+   "regex": "[てで]くれ"
+  },
+  {
+   "id": "g4_42",
+   "level": 4,
+   "pattern": "〜すぎる",
+   "meaning": "too much",
+   "formation": "verb stem / adjective stem + すぎる",
+   "regex": "[ぁ-ん一-龯]すぎ(?:る|た|ま|て|な)"
+  },
+  {
+   "id": "g4_43",
+   "level": 4,
+   "pattern": "〜やすい",
+   "meaning": "easy to",
+   "formation": "verb stem + やすい",
+   "regex": "[みきしちにひりぎびじ]やすい"
+  },
+  {
+   "id": "g4_44",
+   "level": 4,
+   "pattern": "〜にくい",
+   "meaning": "hard to",
+   "formation": "verb stem + にくい",
+   "regex": "[みきしちにひりぎびじ]にくい"
+  },
+  {
+   "id": "g4_45",
+   "level": 4,
+   "pattern": "〜かもしれない",
+   "meaning": "might / perhaps",
+   "formation": "plain form + かもしれない",
+   "regex": "かもしれ"
+  },
+  {
+   "id": "g4_46",
+   "level": 4,
+   "pattern": "〜かどうか",
+   "meaning": "whether or not",
+   "formation": "plain form + かどうか",
+   "regex": "かどうか"
+  },
+  {
+   "id": "g4_47",
+   "level": 4,
+   "pattern": "〜なさい",
+   "meaning": "do it (gentle command)",
+   "formation": "verb stem + なさい",
+   "regex": "なさい"
+  },
+  {
+   "id": "g4_48",
+   "level": 4,
+   "pattern": "〜みたい",
+   "meaning": "seems like",
+   "formation": "plain form / noun + みたい",
+   "regex": "みたい(?:だ|です|な|に)"
+  },
+  {
+   "id": "g3_49",
+   "level": 3,
+   "pattern": "〜はずだ",
+   "meaning": "should be / expected to",
+   "formation": "plain form + はずだ",
+   "regex": "はずだ|はずです|はずが"
+  },
+  {
+   "id": "g3_50",
+   "level": 3,
+   "pattern": "〜わけだ / わけではない",
+   "meaning": "that is why / it does not mean",
+   "formation": "plain form + わけだ",
+   "regex": "わけでは(?:な|あり)|わけじゃな|わけだ|わけです|わけがな"
+  },
+  {
+   "id": "g3_51",
+   "level": 3,
+   "pattern": "〜ばかり",
+   "meaning": "just did / nothing but",
+   "formation": "verb た-form + ばかり",
+   "regex": "たばかり|ばかり"
+  },
+  {
+   "id": "g3_52",
+   "level": 3,
+   "pattern": "〜によると",
+   "meaning": "according to",
+   "formation": "noun + によると",
+   "regex": "によると|によれば"
+  },
+  {
+   "id": "g3_53",
+   "level": 3,
+   "pattern": "〜として",
+   "meaning": "as (a role)",
+   "formation": "noun + として",
+   "regex": "[一-龯ァ-ヶー]として"
+  },
+  {
+   "id": "g3_54",
+   "level": 3,
+   "pattern": "〜について",
+   "meaning": "about / concerning",
+   "formation": "noun + について",
+   "regex": "について"
+  },
+  {
+   "id": "g3_55",
+   "level": 3,
+   "pattern": "〜に対して",
+   "meaning": "toward / in contrast to",
+   "formation": "noun + に対して",
+   "regex": "に対して|に対する"
+  },
+  {
+   "id": "g3_56",
+   "level": 3,
+   "pattern": "〜によって",
+   "meaning": "depending on / by means of",
+   "formation": "noun + によって",
+   "regex": "[一-龯ァ-ヶー]によって|[一-龯]により"
+  },
+  {
+   "id": "g3_57",
+   "level": 3,
+   "pattern": "〜に違いない",
+   "meaning": "must be / no doubt",
+   "formation": "plain form + に違いない",
+   "regex": "に違いな|に違いあり"
+  },
+  {
+   "id": "g3_58",
+   "level": 3,
+   "pattern": "〜わけにはいかない",
+   "meaning": "cannot (for social reasons)",
+   "formation": "dictionary form + わけにはいかない",
+   "regex": "わけにはいか|わけにはいき"
+  },
+  {
+   "id": "g3_59",
+   "level": 3,
+   "pattern": "〜ざるを得ない",
+   "meaning": "cannot help but",
+   "formation": "ない-stem + ざるを得ない",
+   "regex": "ざるを得"
+  },
+  {
+   "id": "g3_60",
+   "level": 3,
+   "pattern": "〜うちに",
+   "meaning": "while / before it changes",
+   "formation": "plain form + うちに",
+   "regex": "うちに"
+  },
+  {
+   "id": "g3_61",
+   "level": 3,
+   "pattern": "〜がち",
+   "meaning": "tends to",
+   "formation": "verb stem / noun + がち",
+   "regex": "[ぁ-ん一-龯]がち(?:だ|で|な|です|に)"
+  },
+  {
+   "id": "g3_62",
+   "level": 3,
+   "pattern": "〜っぽい",
+   "meaning": "-ish / prone to",
+   "formation": "noun / stem + っぽい",
+   "regex": "っぽい|っぽく"
+  },
+  {
+   "id": "g3_63",
+   "level": 3,
+   "pattern": "〜ようだ",
+   "meaning": "it seems that",
+   "formation": "plain form + ようだ",
+   "regex": "(?:る|た|い|ない)ようだ|(?:る|た|い|ない)ようです"
+  },
+  {
+   "id": "g3_64",
+   "level": 3,
+   "pattern": "〜らしい",
+   "meaning": "apparently / typical of",
+   "formation": "plain form + らしい",
+   "regex": "[るいたんだ]らしい"
+  },
+  {
+   "id": "g3_65",
+   "level": 3,
+   "pattern": "〜ということ",
+   "meaning": "the fact that",
+   "formation": "plain form + ということ",
+   "regex": "ということ"
+  },
+  {
+   "id": "g3_66",
+   "level": 3,
+   "pattern": "〜させる (causative)",
+   "meaning": "make/let someone do",
+   "formation": "ichidan stem + させる",
+   "regex": "[べめけせれてねえげでぜ]させ(?:る|た|な|ま|て)|[一-龯]させ(?:る|た|な|ま|て)"
+  }
+ ]
+}

@@ -10,7 +10,7 @@ from ..jsonio import read_json
 from ..kanji import is_kanji
 from ..paths import BUILD_DIR, DATA_DIR
 from .allocation import REVIEW_CATEGORIES, allocate_unit_words, parse_themes
-from .exercises import LessonPlan, build_lesson_items
+from .exercises import LessonPlan, build_lesson_items, closest_support
 from .lexicon import Lexicon, short_meaning
 
 UNITS_DIR = DATA_DIR / "units"
@@ -54,8 +54,7 @@ def _build_unit(
             words = words_by_lesson[new_cursor]
             new_cursor += 1
         same_unit = [w for lesson_words in words_by_lesson for w in lesson_words if w not in words]
-        random.Random(f"{lesson['id']}:support").shuffle(same_unit)
-        support = tuple(same_unit) + earlier_words
+        support = tuple(closest_support(words, same_unit, lexicon)) + earlier_words
         plan = LessonPlan(lesson["id"], words, lesson["lessonNumber"] % 2 == 0, support)
         meta = _lesson_meta(words, level, category)
         if category == "Unit Test":

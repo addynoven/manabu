@@ -8,7 +8,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from manabu_build.paths import BUNDLE_DIR, DATA_DIR, REPO_ROOT
+from manabu_build.curriculum.allocation import parse_themes, theme_hits
+from manabu_build.paths import BUILD_DIR, BUNDLE_DIR, DATA_DIR, REPO_ROOT
 
 BANNED = re.compile(
     r"antonym|different meaning|incorrect pronunciation|similar meaning|distractor|placeholder|"
@@ -29,8 +30,11 @@ class CurriculumTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.units = json.loads((DATA_DIR / "units" / "units.json").read_text(encoding="utf-8"))
         sentences = json.loads((BUNDLE_DIR / "sentences.json").read_text(encoding="utf-8"))["items"]
+        cls.sentences = sentences
+        cls.links = json.loads((BUNDLE_DIR / "sentences.json").read_text(encoding="utf-8"))["links"]
         cls.sentence_texts = {s["jp"] for s in sentences}
-        cls.vocab = {w["word"] for w in json.loads((BUNDLE_DIR / "vocab.json").read_text(encoding="utf-8"))["items"]}
+        cls.vocab_items = json.loads((BUNDLE_DIR / "vocab.json").read_text(encoding="utf-8"))["items"]
+        cls.vocab = {w["word"] for w in cls.vocab_items}
 
     def test_shape_is_thirty_units_of_fifteen_lessons(self) -> None:
         self.assertEqual(len(self.units), 30)
@@ -111,6 +115,39 @@ class CurriculumTests(unittest.TestCase):
             for char in spell["correctAnswer"]:
                 self.assertIn(char, remaining, spell["id"])
                 remaining.remove(char)
+
+    def test_dialogue_partner_line_is_a_real_attributed_question(self) -> None:
+        by_id = {s["id"]: s for s in self.sentences}
+        for _, lesson in lessons_of(self.units):
+            dialogue = lesson["items"][7]
+            partner = dialogue["dialoguePartner"]
+            real = by_id[partner["id"]]
+            self.assertEqual((partner["jp"], partner["en"]), (real["jp"], real["en"]), lesson["id"])
+            self.assertRegex(partner["jp"], r"[？?]$", lesson["id"])
+            self.assertNotEqual(partner["jp"], dialogue["correctAnswer"], lesson["id"])
+            self.assertIn(f"Tatoeba #{partner['id']}", dialogue["explanation"], lesson["id"])
+
+    def test_lessons_rarely_borrow_sentences_from_other_words(self) -> None:
+        word_ids = {w["word"]: w["id"] for w in self.vocab_items}
+        by_id = {s["id"]: s["jp"] for s in self.sentences}
+        borrowed = 0
+        for _, lesson in lessons_of(self.units):
+            own = {by_id[sid] for w in lesson["vocabKeywords"] for sid, _ in self.links.get(word_ids[w], [])}
+            used = [i["correctAnswer"] for i in lesson["items"] if i["type"] in ("scramble", "dictate", "dialogue")]
+            used.append(lesson["items"][2]["prompt"])
+            borrowed += sum(1 for text in used if text not in own)
+        self.assertLessEqual(borrowed, 27, "of 1800 sentence slots")
+
+    def test_new_words_fit_their_unit_theme(self) -> None:
+        themes = parse_themes(json.loads((BUILD_DIR / "themes.json").read_text(encoding="utf-8")))
+        words = {w["word"]: w for w in self.vocab_items}
+        fit = {}
+        for unit in self.units:
+            taught = {w for lesson in unit["lessons"] if lesson["category"] not in REVIEW for w in lesson["vocabKeywords"]}
+            fit[unit["unitNumber"]] = sum(1 for w in taught if theme_hits(words[w], themes[unit["unitNumber"]]) > 0) / len(taught)
+        self.assertGreater(sum(fit.values()) / len(fit), 0.35)
+        self.assertGreater(fit[6], 0.15)
+        self.assertGreater(fit[29], 0.3)
 
     def test_web_curriculum_is_in_sync_with_units(self) -> None:
         web = json.loads((REPO_ROOT / "web" / "data" / "curriculum.json").read_text(encoding="utf-8"))

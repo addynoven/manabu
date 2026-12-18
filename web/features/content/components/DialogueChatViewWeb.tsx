@@ -23,7 +23,7 @@ interface DialogueChatViewWebProps {
 
 export function DialogueChatViewWeb({
   scenarioTitle,
-  partnerName = 'Kenji (店員)',
+  partnerName = 'Tatoeba',
   messages,
   options,
   correctAnswer,

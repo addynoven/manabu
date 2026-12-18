@@ -6,8 +6,8 @@ import random
 from dataclasses import dataclass
 from typing import Any
 
-from .explanations import sentence_explanation, word_explanation
-from .lexicon import Lexicon, short_meaning
+from .explanations import attribution_line, sentence_explanation, word_explanation
+from .lexicon import Lexicon, has_kanji, pos_family, short_meaning
 
 HIRAGANA = "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをん"
 KATAKANA = "アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン"
@@ -49,6 +49,18 @@ def _word_fields(word: dict[str, Any]) -> dict[str, Any]:
 
 def _sentence_fields(sentence: dict[str, Any]) -> dict[str, Any]:
     return {"furigana": sentence["reading"], "romaji": sentence["romaji"], "audioText": sentence["jp"]}
+
+
+def closest_support(words: list[dict[str, Any]], candidates: list[dict[str, Any]], lexicon: Lexicon) -> list[dict[str, Any]]:
+    """Order sentence donors by closeness to the lesson: shared kanji, same part of speech, then id (deterministic)."""
+    taught_kanji = {c for w in words for c in w["word"] if has_kanji(c)}
+    families = {pos_family(w) for w in words}
+
+    def closeness(candidate: dict[str, Any]) -> tuple[int, int, int]:
+        shared = len(taught_kanji.intersection(candidate["word"]))
+        return (-shared, 0 if pos_family(candidate) in families else 1, int(candidate["id"]))
+
+    return sorted((c for c in candidates if lexicon.links.get(c["id"])), key=closeness)
 
 
 def collect_examples(lexicon: Lexicon, plan: LessonPlan) -> list[Example]:
@@ -182,6 +194,17 @@ def match_item(lexicon: Lexicon, plan: LessonPlan) -> dict[str, Any]:
     )
 
 
+def partner_line(lexicon: Lexicon, plan: LessonPlan, answer: dict[str, Any]) -> dict[str, Any]:
+    """A real question sentence for the conversation partner: one using this lesson's words if any, else same level."""
+    own_ids = {s["id"] for w in plan.words for s, _ in lexicon.examples(w)}
+    questions = [q for q in lexicon.questions_for_level(plan.words[0]["jlpt"]) if q["id"] != answer["id"]]
+    pool = [q for q in questions if q["id"] in own_ids] or questions
+    if not pool:
+        raise LessonContentError(f"{plan.lesson_id}: no real question sentence for the dialogue partner")
+    line = random.Random(f"{plan.lesson_id}:partner").choice(pool)
+    return {"id": line["id"], "jp": line["jp"], "reading": line["reading"], "romaji": line["romaji"], "en": line["en"]}
+
+
 def dialogue_item(lexicon: Lexicon, plan: LessonPlan, example: Example) -> dict[str, Any]:
     sentence = example.sentence
     rng = random.Random(f"{plan.lesson_id}:dialogue")
@@ -189,11 +212,13 @@ def dialogue_item(lexicon: Lexicon, plan: LessonPlan, example: Example) -> dict[
     close = sorted(rng.sample(same_level, 60), key=lambda s: abs(len(s["jp"]) - len(sentence["jp"])))[:3]
     options = [sentence["jp"], *(s["jp"] for s in close)]
     rng.shuffle(options)
+    partner = partner_line(lexicon, plan, sentence)
+    partner_credit = attribution_line(lexicon.sentences[partner["id"]])
     return _item(
         plan.lesson_id, 8, "dialogue", prompt=sentence["en"], dialogueSpeaker="Tatoeba",
-        dialoguePrompt=sentence["en"], english=f"Which sentence means “{sentence['en']}”",
+        dialoguePrompt=sentence["en"], dialoguePartner=partner, english=f"Which sentence means “{sentence['en']}”",
         dialogueOptions=options, options=options, correctAnswer=sentence["jp"],
-        explanation=sentence_explanation(lexicon, sentence, example.word, example.surface),
+        explanation=sentence_explanation(lexicon, sentence, example.word, example.surface) + f"\nPartner line: {partner_credit}",
         **_sentence_fields(sentence),
     )
 
