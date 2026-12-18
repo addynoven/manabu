@@ -1,5 +1,14 @@
 import curriculumData from '@/data/curriculum.json';
 
+/** A real Tatoeba question sentence spoken by the conversation partner in a dialogue exercise. */
+export interface DialoguePartnerLine {
+  id: string;
+  jp: string;
+  reading: string;
+  romaji: string;
+  en: string;
+}
+
 export interface LessonExercise {
   id: string;
   type: 'select' | 'translate' | 'audio' | 'order' | 'scramble' | 'dialogue' | 'dictation' | 'speak' | 'match';
@@ -11,6 +20,7 @@ export interface LessonExercise {
   explanation?: string;
   matchPairs?: Array<{ id: string; left: string; right: string }>;
   wordTiles?: string[];
+  dialoguePartner?: DialoguePartnerLine;
 }
 
 export interface UnitLesson {

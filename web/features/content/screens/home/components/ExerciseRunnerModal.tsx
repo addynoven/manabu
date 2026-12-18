@@ -3,6 +3,7 @@
 import React from 'react';
 import { UnitLesson, LessonExercise } from '../../../models/curriculum';
 import { speakJapanese } from '../../../models/kana';
+import { buildPartnerMessages } from '../../../models/dialogue';
 import {
   SpeechDrillViewWeb,
   DialogueChatViewWeb,
@@ -112,9 +113,7 @@ export function ExerciseRunnerModal({
             ) : currentExercise?.type === 'dialogue' ? (
               <DialogueChatViewWeb
                 scenarioTitle={currentExercise.prompt}
-                messages={[
-                  { id: '1', sender: 'partner', japanese: 'いらっしゃいませ！何にしますか？', english: 'Welcome! What will you have?' }
-                ]}
+                messages={buildPartnerMessages(currentExercise)}
                 options={currentExercise.options}
                 correctAnswer={currentExercise.correctAnswer}
                 onSuccess={onNextExercise}

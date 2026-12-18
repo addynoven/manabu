@@ -35,6 +35,13 @@ def short_meaning(word: dict[str, Any]) -> str:
     return word["meanings"][0].split("; ")[0]
 
 
+MAX_QUESTION_LENGTH = 24
+
+
+def _is_short_question(text: str) -> bool:
+    return text.endswith(("？", "?")) and len(text) <= MAX_QUESTION_LENGTH
+
+
 @dataclass
 class Lexicon:
     words: dict[str, dict[str, Any]]
@@ -42,6 +49,7 @@ class Lexicon:
     links: dict[str, list[list[str]]]
     kanji: dict[str, dict[str, Any]]
     by_level: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
+    _questions: dict[int, list[dict[str, Any]]] = field(default_factory=dict)
 
     @classmethod
     def load(cls) -> Lexicon:
@@ -62,6 +70,14 @@ class Lexicon:
     def examples(self, word: dict[str, Any]) -> list[tuple[dict[str, Any], str]]:
         """(sentence, surface form used) pairs for a word, shortest first."""
         return [(self.sentences[sid], surface) for sid, surface in self.links.get(word["id"], [])]
+
+    def questions_for_level(self, level: int) -> list[dict[str, Any]]:
+        """Short real question sentences linked to words of one JLPT level, ordered by id."""
+        if level not in self._questions:
+            ids = {sid for w in self.by_level.get(level, []) for sid, _ in self.links.get(w["id"], [])}
+            found = [self.sentences[sid] for sid in ids if _is_short_question(self.sentences[sid]["jp"])]
+            self._questions[level] = sorted(found, key=lambda s: int(s["id"]))
+        return self._questions[level]
 
     def meaning_distractors(self, word: dict[str, Any], count: int, seed: str) -> list[str]:
         """English meanings of other words at the same level and part of speech."""

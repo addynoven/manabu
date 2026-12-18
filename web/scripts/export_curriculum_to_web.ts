@@ -177,6 +177,7 @@ export function mapUnits() {
               options,
               matchPairs,
               wordTiles,
+              dialoguePartner: item.dialoguePartner,
               explanation:
                 item.explanation ||
                 `${item.prompt || targetAnswer}${item.romaji ? ` (${item.romaji})` : ''}: ${item.english || targetAnswer}`,
