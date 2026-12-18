@@ -68,7 +68,7 @@ export function AcademyTreeOutline({
                   onClick={() => onSelectItem(guide.id)}
                   className={`w-full p-2 rounded-lg flex items-center justify-between text-left transition-all ${
                     isSelected
-                      ? 'bg-surface-muted border-l-4 border-l-accent-gold text-white font-bold shadow'
+                      ? 'bg-surface-muted border-l-4 border-l-accent-gold text-text-primary font-bold shadow'
                       : 'hover:bg-surface-muted/60 text-text-secondary border border-transparent'
                   }`}
                 >
@@ -126,7 +126,7 @@ export function AcademyTreeOutline({
                     onClick={() => onSelectItem(grammar.id)}
                     className={`w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-left transition-all ${
                       isSelected
-                        ? 'bg-surface-muted border-l-4 border-l-primary-container border-y border-r border-border-hairline shadow-md'
+                        ? 'bg-surface-muted border-l-4 border-l-primary-container border-y border-r border-border-hairline shadow-soft'
                         : 'hover:bg-surface-muted/60 border border-transparent'
                     }`}
                   >
@@ -146,7 +146,7 @@ export function AcademyTreeOutline({
                         <span
                           className={`text-xs block truncate ${
                             isSelected
-                              ? 'font-bold text-white'
+                              ? 'font-bold text-text-primary'
                               : 'text-text-primary'
                           }`}
                         >

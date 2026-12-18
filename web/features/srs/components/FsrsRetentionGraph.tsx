@@ -104,11 +104,11 @@ export function FsrsRetentionGraph({
   }, [cards]);
 
   return (
-    <div className="bg-surface-base border border-border-hairline rounded-2xl p-6 shadow-xl space-y-6 text-text-soft">
+    <div className="bg-surface-base border border-border-hairline rounded-2xl p-6 shadow-lift space-y-6 text-text-soft">
       {/* Header Bar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-border-hairline">
         <div>
-          <h2 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+          <h2 className="text-xl font-bold text-text-primary tracking-tight flex items-center gap-2">
             <BarChart2 size={20} className="text-amber-400" />
             <span>Dojo Review Workload &amp; Progression Dashboard</span>
           </h2>
@@ -129,7 +129,7 @@ export function FsrsRetentionGraph({
       {/* 1. Interactive Stacked Review Forecast Bar Chart */}
       <div className="space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-          <span className="font-bold text-white uppercase tracking-wider font-mono flex items-center gap-1.5">
+          <span className="font-bold text-text-primary uppercase tracking-wider font-mono flex items-center gap-1.5">
             <Clock size={14} className="text-pink-400" />
             Upcoming Review Workload Forecast (Next 24h &amp; 7 Days)
           </span>
@@ -167,8 +167,8 @@ export function FsrsRetentionGraph({
                 >
                   {/* Interactive Tooltip Card */}
                   {isHovered && b.total > 0 && (
-                    <div className="absolute -top-24 z-30 bg-surface-container-lowest border border-info/50 rounded-xl p-3 shadow-2xl text-[11px] font-mono space-y-1 whitespace-nowrap animate-in fade-in zoom-in-95 pointer-events-none">
-                      <div className="font-bold text-white border-b border-border-hairline pb-1 flex justify-between gap-4">
+                    <div className="absolute -top-24 z-30 bg-surface-container-lowest border border-info/50 rounded-xl p-3 shadow-lift text-[11px] font-mono space-y-1 whitespace-nowrap animate-in fade-in zoom-in-95 pointer-events-none">
+                      <div className="font-bold text-text-primary border-b border-border-hairline pb-1 flex justify-between gap-4">
                         <span>{b.label} Slot</span>
                         <span className="text-amber-400">{b.total} Total Due</span>
                       </div>
@@ -225,7 +225,7 @@ export function FsrsRetentionGraph({
                   {/* X-axis Label */}
                   <span
                     className={`text-[10px] font-mono font-bold ${
-                      b.id === 'now' ? 'text-red-400 font-black' : 'text-text-secondary'
+                      b.id === 'now' ? 'text-red-400 font-semibold' : 'text-text-secondary'
                     }`}
                   >
                     {b.label}
@@ -239,7 +239,7 @@ export function FsrsRetentionGraph({
 
       {/* 2. 5-Tier SRS Stage Progression Pyramid */}
       <div className="space-y-3 pt-2 border-t border-border-hairline">
-        <span className="font-bold text-white uppercase tracking-wider text-xs font-mono flex items-center gap-1.5">
+        <span className="font-bold text-text-primary uppercase tracking-wider text-xs font-mono flex items-center gap-1.5">
           <Layers size={14} className="text-amber-400" />
           SRS Level Progression Pyramid
         </span>
@@ -249,7 +249,7 @@ export function FsrsRetentionGraph({
           <div className="bg-background-deep border border-pink-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-pink-500 transition">
             <div className="flex items-center justify-between text-xs font-bold text-pink-400 uppercase">
               <span>Apprentice</span>
-              <span className="font-mono text-sm text-white">{counts.apprentice}</span>
+              <span className="font-mono text-sm text-text-primary">{counts.apprentice}</span>
             </div>
             <p className="text-[10px] text-text-secondary leading-snug">
               Tiers 1–4 (4h → 8h → 24h → 48h)
@@ -268,7 +268,7 @@ export function FsrsRetentionGraph({
           <div className="bg-background-deep border border-purple-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-purple-500 transition">
             <div className="flex items-center justify-between text-xs font-bold text-purple-400 uppercase">
               <span>Guru</span>
-              <span className="font-mono text-sm text-white">{counts.guru}</span>
+              <span className="font-mono text-sm text-text-primary">{counts.guru}</span>
             </div>
             <p className="text-[10px] text-text-secondary leading-snug">
               Tiers 5–6 (7d → 14d)
@@ -287,7 +287,7 @@ export function FsrsRetentionGraph({
           <div className="bg-background-deep border border-blue-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-blue-500 transition">
             <div className="flex items-center justify-between text-xs font-bold text-blue-400 uppercase">
               <span>Master</span>
-              <span className="font-mono text-sm text-white">{counts.master}</span>
+              <span className="font-mono text-sm text-text-primary">{counts.master}</span>
             </div>
             <p className="text-[10px] text-text-secondary leading-snug">
               Tier 7 (30-Day Interval)
@@ -306,7 +306,7 @@ export function FsrsRetentionGraph({
           <div className="bg-background-deep border border-cyan-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-cyan-400 transition">
             <div className="flex items-center justify-between text-xs font-bold text-cyan-400 uppercase">
               <span>Enlightened</span>
-              <span className="font-mono text-sm text-white">{counts.enlightened}</span>
+              <span className="font-mono text-sm text-text-primary">{counts.enlightened}</span>
             </div>
             <p className="text-[10px] text-text-secondary leading-snug">
               Tier 8 (120-Day Interval)
@@ -324,8 +324,8 @@ export function FsrsRetentionGraph({
           {/* Burned */}
           <div className="bg-background-deep border border-amber-500/30 rounded-xl p-3.5 space-y-1.5 hover:border-amber-400 transition">
             <div className="flex items-center justify-between text-xs font-bold text-amber-400 uppercase">
-              <span>Burned 🏆</span>
-              <span className="font-mono text-sm text-white">{counts.burned}</span>
+              <span>Burned </span>
+              <span className="font-mono text-sm text-text-primary">{counts.burned}</span>
             </div>
             <p className="text-[10px] text-text-secondary leading-snug">
               Tier 9 (Permanent Retention)

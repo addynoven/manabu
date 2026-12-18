@@ -46,7 +46,7 @@ export function LessonDrawerModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-5 relative overflow-hidden">
+      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-lg w-full p-6 shadow-lift space-y-5 relative overflow-hidden">
         {/* Top Header Row */}
         <div className="flex items-start justify-between border-b border-border-hairline pb-3">
           <div>
@@ -97,7 +97,7 @@ export function LessonDrawerModal({
                 onClick={() => onLaunchEarlyUnlock(drawerLesson.lesson, drawerLesson.unit)}
                 className="px-3 py-1.5 rounded-lg bg-accent-gold text-background-deep font-bold text-xs flex items-center gap-1 shadow-sm"
               >
-                <Zap size={13} /> ⚡ UNLOCK EARLY (RE-TEST)
+                <Zap size={13} /> UNLOCK EARLY (RE-TEST)
               </button>
               <button
                 onClick={onInstantBypassCooldown}
@@ -142,13 +142,13 @@ export function LessonDrawerModal({
             className="w-full p-3 rounded-xl bg-surface-muted border border-primary-container hover:bg-surface-elevated text-left transition flex items-center justify-between group shadow-sm"
           >
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-white shadow-md">
+              <div className="w-9 h-9 rounded-lg bg-primary-container flex items-center justify-center text-text-primary shadow-soft">
                 <Rocket size={18} />
               </div>
               <div>
                 <div className="flex items-center gap-2">
                   <h3 className="text-xs font-bold text-text-primary">Practice - Comprehensive</h3>
-                  <span className="bg-primary-container text-white text-[8px] font-bold px-1.5 py-0.2 rounded-full uppercase">
+                  <span className="bg-primary-container text-text-primary text-[8px] font-bold px-1.5 py-0.2 rounded-full uppercase">
                     Recommended
                   </span>
                 </div>

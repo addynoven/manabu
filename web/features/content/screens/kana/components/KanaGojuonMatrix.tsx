@@ -96,7 +96,7 @@ export function KanaGojuonMatrix({
   });
 
   return (
-    <div className="bg-surface-base border border-border-hairline rounded-xl p-4 sm:p-5 shadow-xl">
+    <div className="bg-surface-base border border-border-hairline rounded-xl p-4 sm:p-5 shadow-lift">
       {subGroup === 'yoon' ? (
         <>
           <div className="grid grid-cols-4 gap-2 mb-3 pb-2 border-b border-border-hairline text-center text-[11px] font-bold uppercase tracking-wider text-text-muted">
@@ -235,7 +235,7 @@ export function KanaGojuonMatrix({
             const rnd = filteredDataset[Math.floor(Math.random() * filteredDataset.length)];
             if (rnd) onSelectKana(rnd);
           }}
-          className="px-3.5 py-1.5 rounded-lg bg-surface-highlight border border-border-hairline text-white hover:bg-primary-hover hover:border-primary-container transition-all flex items-center gap-1.5"
+          className="px-3.5 py-1.5 rounded-lg bg-surface-highlight border border-border-hairline text-text-primary hover:bg-primary-hover hover:border-primary-container transition-all flex items-center gap-1.5"
         >
           <Icon name="shuffle" className="text-[16px]" />
           <span>Random Rapid Drill</span>

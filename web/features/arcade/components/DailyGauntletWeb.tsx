@@ -175,7 +175,7 @@ export function DailyGauntletWeb({ onExit }: DailyGauntletWebProps) {
             🏆
           </div>
           <div>
-            <h1 className="text-sm font-bold text-white">今日の挑戦 • Daily Challenge Gauntlet</h1>
+            <h1 className="font-display text-sm font-semibold text-white">今日の挑戦 • Daily Challenge Gauntlet</h1>
             <p className="text-[11px] text-text-secondary">10 Daily Curated Questions across Kana, Kanji & Vocab.</p>
           </div>
         </div>

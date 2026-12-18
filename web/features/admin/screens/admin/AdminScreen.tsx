@@ -95,7 +95,7 @@ export function AdminScreen() {
             </nav>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+                <h1 className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tracking-tight">
                   Mission Control (Restricted)
                 </h1>
                 <p className="text-xs sm:text-sm text-text-secondary mt-1">
@@ -110,7 +110,7 @@ export function AdminScreen() {
           {!isAdminAuthenticated ? (
             <div className="max-w-md mx-auto bg-surface-base border border-border-hairline rounded-xl p-8 shadow-sm">
               <div className="flex items-center gap-3 mb-6">
-                <span className="text-3xl">🥋</span>
+                <span className="font-display text-3xl text-primary">学</span>
                 <div>
                   <h2 className="text-lg font-bold text-text-primary">Manabu Mission Control</h2>
                   <p className="text-xs text-text-secondary">Enter your admin access secret to unlock system telemetry &amp; student records.</p>
@@ -140,7 +140,7 @@ export function AdminScreen() {
 
                 <button
                   type="submit"
-                  className="w-full bg-primary-container hover:bg-primary-hover text-white font-bold py-2.5 rounded-lg text-xs transition shadow-sm"
+                  className="w-full bg-primary-container hover:bg-primary-hover text-text-primary font-bold py-2.5 rounded-lg text-xs transition shadow-sm"
                 >
                   Unlock Mission Control
                 </button>

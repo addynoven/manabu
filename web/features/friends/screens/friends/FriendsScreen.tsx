@@ -114,7 +114,7 @@ export function FriendsScreen() {
                 <div className="flex items-center gap-2 text-xs text-text-muted">
                   <span>{friends.length} Clan Scholars Active</span>
                 </div>
-                <h1 className="text-xl sm:text-2xl font-bold text-text-primary tracking-tight">
+                <h1 className="font-display text-xl sm:text-2xl font-semibold text-text-primary tracking-tight">
                   Exchange mnemonics, challenge rivals, and compete in weekly cohorts.
                 </h1>
               </div>
@@ -158,7 +158,7 @@ export function FriendsScreen() {
               onClick={() => setActiveTab('board')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                 activeTab === 'board'
-                  ? 'bg-primary-container text-white shadow-md shadow-red-950/40'
+                  ? 'bg-text-primary text-washi-text shadow-red-950/40'
                   : 'text-text-secondary hover:text-white bg-surface-base border border-border-hairline'
               }`}
             >
@@ -168,7 +168,7 @@ export function FriendsScreen() {
               onClick={() => setActiveTab('friends')}
               className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center gap-2 ${
                 activeTab === 'friends'
-                  ? 'bg-primary-container text-white shadow-md shadow-red-950/40'
+                  ? 'bg-text-primary text-washi-text shadow-red-950/40'
                   : 'text-text-secondary hover:text-white bg-surface-base border border-border-hairline'
               }`}
             >

@@ -23,20 +23,20 @@ const STAGE_NAMES = [
   'Guru II',
   'Master',
   'Enlightened',
-  'Burned 🏆',
+  'Burned',
 ];
 
 const STAGE_COLORS = [
-  'text-text-muted bg-surface-base border-border-hairline',
-  'text-pink-400 bg-pink-500/10 border-pink-500/30',
-  'text-pink-400 bg-pink-500/10 border-pink-500/30',
-  'text-pink-400 bg-pink-500/10 border-pink-500/30',
-  'text-pink-400 bg-pink-500/10 border-pink-500/30',
-  'text-purple-400 bg-purple-500/10 border-purple-500/30',
-  'text-purple-400 bg-purple-500/10 border-purple-500/30',
-  'text-blue-400 bg-blue-500/10 border-blue-500/30',
-  'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
-  'text-amber-400 bg-amber-500/10 border-amber-500/30',
+  'text-text-muted border-border-hairline',
+  'text-primary border-primary-container/30',
+  'text-primary border-primary-container/30',
+  'text-primary border-primary-container/30',
+  'text-primary border-primary-container/30',
+  'text-accent-gold border-accent-gold/30',
+  'text-accent-gold border-accent-gold/30',
+  'text-info border-info/30',
+  'text-success border-success/30',
+  'text-text-secondary border-border-strong',
 ];
 
 export function ReviewScreen() {
@@ -86,14 +86,13 @@ export function ReviewScreen() {
 
   return (
     <AuthGate>
-      <div className="bg-background-canvas text-text-primary min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-white">
+      <div className="flex min-h-screen flex-col">
         <StitchHeader />
 
-        <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+        <main className="flex-1 max-w-5xl w-full mx-auto px-5 md:px-8 pb-24 pt-4 space-y-10">
           <ReviewHeader
             dueCount={dueQueue.length}
             loading={queueLoading}
-            onAddMoreVocab={() => {}}
             onStartSession={startSession}
           />
 
@@ -130,71 +129,44 @@ export function ReviewScreen() {
             efficiencyAdvantage={14.2}
           />
 
-          <div className="space-y-4 pt-2">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-base border border-border-hairline p-4 rounded-xl">
-              <div>
-                <h3 className="text-base font-bold text-white tracking-wide">
-                  Active Items in SRS Dojo ({queueLoading ? '...' : allCards.length})
-                </h3>
-                <p className="text-xs text-text-secondary">
-                  {dueQueue.length > 0
-                    ? `You have ${dueQueue.length} items due for review right now.`
-                    : 'All caught up for today!'}
-                </p>
-              </div>
-
-              <button
-                onClick={startSession}
-                disabled={queueLoading || dueQueue.length === 0}
-                className="px-5 py-2.5 rounded-xl bg-primary-container hover:bg-primary-hover disabled:opacity-40 text-white font-bold text-xs transition shadow-md shadow-red-950/50 flex items-center justify-center gap-2 shrink-0"
-              >
-                <Zap size={14} fill="white" />
-                <span>{queueLoading ? 'Syncing...' : `Launch Review Session (${dueQueue.length} Due)`}</span>
-              </button>
+          <section aria-labelledby="queue-heading" className="space-y-3">
+            <div className="flex items-baseline justify-between border-b border-border-hairline pb-3">
+              <h2 id="queue-heading" className="font-display text-2xl font-semibold text-text-primary">Your cards</h2>
+              <span className="font-mono text-xs text-text-muted">{queueLoading ? '…' : allCards.length} active</span>
             </div>
 
             {queueLoading ? (
-              <div className="p-8 text-center text-xs text-text-muted bg-surface-base/40 border border-border-hairline rounded-2xl flex items-center justify-center gap-2 font-mono">
-                <RefreshCw size={14} className="animate-spin text-emerald-400" />
-                <span>Loading SRS Dojo items...</span>
+              <div className="flex items-center justify-center gap-2 py-12 text-sm text-text-muted">
+                <RefreshCw size={14} aria-hidden="true" className="animate-spin" />
+                <span>Loading your cards…</span>
               </div>
+            ) : allCards.length === 0 ? (
+              <p className="py-12 text-center text-sm text-text-muted">
+                No cards yet. Finish a lesson in the Dojo and its words will appear here.
+              </p>
             ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+              <ul className="divide-y divide-border-hairline">
                 {allCards.slice(0, 30).map((item) => {
                   const isDue = item.dueAt <= Date.now() && item.stage < 9;
                   return (
-                    <div
-                      key={item.id}
-                      className="bg-surface-base/60 border border-border-hairline p-4 rounded-2xl flex items-center justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xs font-mono text-text-secondary">{item.kana}</span>
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${STAGE_COLORS[item.stage]}`}>
-                            {STAGE_NAMES[item.stage]}
-                          </span>
-                        </div>
-                        <h4 className="text-lg font-bold text-white font-serif">{item.kanji || item.kana}</h4>
-                        <p className="text-xs text-text-secondary truncate max-w-[180px]">{item.meaning}</p>
-                      </div>
-
-                      <div className="text-right">
-                        {isDue ? (
-                          <span className="text-[10px] font-bold text-primary bg-red-500/10 border border-red-500/30 px-2 py-1 rounded-lg">
-                            Ready
-                          </span>
-                        ) : (
-                          <span className="text-[10px] text-text-muted">
-                            {item.stage === 9 ? 'Mastered' : 'Scheduled'}
-                          </span>
-                        )}
-                      </div>
-                    </div>
+                    <li key={item.id} className="flex items-center gap-4 py-3">
+                      <span className="font-display w-14 shrink-0 text-2xl font-semibold text-text-primary">{item.kanji || item.kana}</span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-sm text-text-primary">{item.meaning}</span>
+                        <span className="block truncate text-xs text-text-muted">{item.kana}</span>
+                      </span>
+                      <span className={`hidden rounded-md border px-2 py-0.5 text-xs sm:block ${STAGE_COLORS[item.stage]}`}>
+                        {STAGE_NAMES[item.stage]}
+                      </span>
+                      <span className={`w-20 shrink-0 text-right text-xs ${isDue ? 'font-medium text-primary' : 'text-text-muted'}`}>
+                        {isDue ? 'Ready' : item.stage === 9 ? 'Mastered' : 'Scheduled'}
+                      </span>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             )}
-          </div>
+          </section>
 
           <ReviewSessionModal
             isReviewing={isReviewing}

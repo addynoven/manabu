@@ -169,7 +169,7 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
             🧺
           </div>
           <div>
-            <h1 className="text-sm font-bold text-white">収穫籠 • Kana Catch</h1>
+            <h1 className="font-display text-sm font-semibold text-white">収穫籠 • Kana Catch</h1>
             <p className="text-[11px] text-text-secondary">Slide the basket to catch the requested Japanese character.</p>
           </div>
         </div>

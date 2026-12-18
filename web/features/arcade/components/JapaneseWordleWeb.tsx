@@ -98,7 +98,7 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
             語
           </div>
           <div>
-            <h1 className="text-sm font-bold text-white">言葉のパズル • Japanese Wordle</h1>
+            <h1 className="font-display text-sm font-semibold text-white">言葉のパズル • Japanese Wordle</h1>
             <p className="text-[11px] text-text-secondary">Guess the secret {wordLength}-kana Japanese word in 6 tries.</p>
           </div>
         </div>

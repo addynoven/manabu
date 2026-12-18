@@ -29,7 +29,7 @@ export function KanaHeader({
       <div className="max-w-[1536px] mx-auto flex flex-col xl:flex-row items-start xl:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-bold tracking-tight text-white">五十音 Kana Matrix &amp; Stroke Sandbox</h1>
+            <h1 className="font-display text-2xl font-semibold tracking-tight text-text-primary">五十音 Kana Matrix &amp; Stroke Sandbox</h1>
           </div>
           <p className="text-xs text-text-secondary mt-0.5">Deliberate phonetic acquisition and stroke muscle memory</p>
         </div>
@@ -40,7 +40,7 @@ export function KanaHeader({
               onClick={() => onSetScript('hiragana')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
                 script === 'hiragana'
-                  ? 'bg-primary-container text-white shadow-md'
+                  ? 'bg-text-primary text-washi-text'
                   : 'text-text-secondary hover:text-white'
               }`}
             >
@@ -51,7 +51,7 @@ export function KanaHeader({
               onClick={() => onSetScript('katakana')}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition flex items-center gap-1.5 ${
                 script === 'katakana'
-                  ? 'bg-primary-container text-white shadow-md'
+                  ? 'bg-text-primary text-washi-text'
                   : 'text-text-secondary hover:text-white'
               }`}
             >
@@ -64,7 +64,7 @@ export function KanaHeader({
             <button
               onClick={() => onSetSubGroup('main')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                subGroup === 'main' ? 'bg-surface-elevated text-white' : 'text-text-secondary hover:text-white'
+                subGroup === 'main' ? 'bg-surface-elevated text-text-primary' : 'text-text-secondary hover:text-white'
               }`}
             >
               Main Gojuon (46)
@@ -72,7 +72,7 @@ export function KanaHeader({
             <button
               onClick={() => onSetSubGroup('dakuten')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                subGroup === 'dakuten' ? 'bg-surface-elevated text-white' : 'text-text-secondary hover:text-white'
+                subGroup === 'dakuten' ? 'bg-surface-elevated text-text-primary' : 'text-text-secondary hover:text-white'
               }`}
             >
               Dakuten (が・ぱ 25)
@@ -80,7 +80,7 @@ export function KanaHeader({
             <button
               onClick={() => onSetSubGroup('yoon')}
               className={`px-3 py-1.5 rounded-lg text-xs font-medium transition ${
-                subGroup === 'yoon' ? 'bg-surface-elevated text-white' : 'text-text-secondary hover:text-white'
+                subGroup === 'yoon' ? 'bg-surface-elevated text-text-primary' : 'text-text-secondary hover:text-white'
               }`}
             >
               Yōon Combos (きゃ 36)

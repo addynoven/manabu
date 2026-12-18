@@ -160,7 +160,7 @@ function ArcadeContent() {
 
 export function ArcadeScreen() {
   return (
-    <Suspense fallback={<div className="p-8 text-center text-white">Loading Arcade...</div>}>
+    <Suspense fallback={<div className="p-8 text-center text-text-primary">Loading Arcade...</div>}>
       <ArcadeContent />
     </Suspense>
   );

@@ -302,7 +302,7 @@ export function HomeScreen() {
     const retestLesson: UnitLesson = {
       id: `retest_${targetLesson.id}`,
       lessonNumber: targetLesson.lessonNumber || 1,
-      title: `⚡ Re-Test: Unlock ${targetLesson.title}`,
+      title: `Re-Test: Unlock ${targetLesson.title}`,
       subtitle: `Bypass cooldown by scoring 100% on this 3-question revision re-test`,
       xpReward: 15,
       exercises: syntheticExercises,

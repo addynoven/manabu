@@ -27,7 +27,7 @@ const STAGE_NAMES = [
   'Guru II',
   'Master',
   'Enlightened',
-  'Burned 🏆',
+  'Burned',
 ];
 
 interface ReviewSessionModalProps {
@@ -64,7 +64,7 @@ export function ReviewSessionModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-background-deep/95 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-surface-base border border-border-hairline rounded-xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-6">
+      <div className="bg-surface-base border border-border-hairline rounded-xl p-6 md:p-8 max-w-lg w-full shadow-lift space-y-6">
         {currentIndex < dueItems.length && currentItem ? (
           <>
             <div className="flex items-center justify-between">
@@ -94,7 +94,7 @@ export function ReviewSessionModal({
                 <span className="text-xs text-text-muted font-bold uppercase tracking-wider mb-2">
                   Prompt: What is the meaning?
                 </span>
-                <h2 className="text-5xl font-black text-white font-serif mb-4">
+                <h2 className="text-5xl font-semibold text-text-primary font-serif mb-4">
                   {currentItem.kanji || currentItem.kana}
                 </h2>
                 <button
@@ -107,7 +107,7 @@ export function ReviewSessionModal({
                 {showAnswer && (
                   <div className="mt-6 pt-6 border-t border-border-hairline w-full animate-in fade-in zoom-in-95 duration-200">
                     <p className="text-sm font-mono text-primary mb-1">Kana: {currentItem.kana}</p>
-                    <h3 className="text-xl font-bold text-white">{currentItem.meaning}</h3>
+                    <h3 className="text-xl font-bold text-text-primary">{currentItem.meaning}</h3>
                   </div>
                 )}
               </div>
@@ -116,7 +116,7 @@ export function ReviewSessionModal({
             {!showAnswer ? (
               <button
                 onClick={onShowAnswer}
-                className="w-full py-3.5 rounded-xl bg-primary-container hover:bg-primary-hover text-white font-bold text-sm transition shadow-lg shadow-red-950/50"
+                className="w-full py-3.5 rounded-xl bg-primary-container hover:bg-primary-hover text-text-primary font-bold text-sm transition shadow-soft shadow-red-950/50"
               >
                 Show Answer (Spacebar / Tap)
               </button>
@@ -130,7 +130,7 @@ export function ReviewSessionModal({
                 </button>
                 <button
                   onClick={() => handleRatingSubmit(true)}
-                  className="py-3.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition flex items-center justify-center gap-2 shadow-lg shadow-emerald-950/40"
+                  className="py-3.5 rounded-xl bg-emerald-950/40 hover:bg-emerald-950/70 border border-emerald-500/40 text-emerald-300 font-bold text-xs transition flex items-center justify-center gap-2 shadow-soft shadow-emerald-950/40"
                 >
                   <CheckCircle2 size={16} /> Correct (+10 XP)
                 </button>
@@ -140,9 +140,9 @@ export function ReviewSessionModal({
         ) : (
           <div className="text-center py-8 space-y-4">
             <div className="w-16 h-16 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center mx-auto text-3xl">
-              🥋
+              <CheckCircle2 size={30} aria-hidden="true" />
             </div>
-            <h3 className="text-2xl font-black text-white">SRS Review Complete!</h3>
+            <h3 className="text-2xl font-semibold text-text-primary">SRS Review Complete!</h3>
             <p className="text-xs text-text-soft max-w-sm mx-auto">
               You reviewed all due items with{' '}
               <span className="font-bold text-emerald-400">{sessionResults.correct} correct</span> and{' '}
@@ -150,7 +150,7 @@ export function ReviewSessionModal({
             </p>
             <button
               onClick={onClose}
-              className="w-full py-3 rounded-xl bg-primary-container hover:bg-primary-hover text-white font-bold text-xs transition"
+              className="w-full py-3 rounded-xl bg-primary-container hover:bg-primary-hover text-text-primary font-bold text-xs transition"
             >
               Done
             </button>

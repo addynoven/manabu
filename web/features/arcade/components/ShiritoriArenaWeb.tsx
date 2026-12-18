@@ -321,7 +321,7 @@ export function ShiritoriArenaWeb({
           </div>
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-sm font-bold text-white">
+              <h1 className="font-display text-sm font-semibold text-white">
                 {isMultiplayer ? (duelState?.opponent?.displayName || 'Opponent') : 'しりとり • Shiritori Arena'}
               </h1>
               {isMultiplayer && (

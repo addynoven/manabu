@@ -186,7 +186,7 @@ export function KanaDetailPanel({ selectedKana }: KanaDetailPanelProps) {
   return (
     <aside className="lg:col-span-4 flex flex-col gap-5 lg:sticky lg:top-24">
       {/* Overview Card */}
-      <div className="bg-surface-base rounded-xl border border-border-hairline p-5 shadow-xl">
+      <div className="bg-surface-base rounded-xl border border-border-hairline p-5 shadow-lift">
         <div className="flex items-center justify-between border-b border-border-hairline pb-3 mb-4">
           <div className="flex items-center gap-2">
             <span className="text-[10px] font-bold uppercase text-text-muted">{selectedKana.script}</span>
@@ -208,7 +208,7 @@ export function KanaDetailPanel({ selectedKana }: KanaDetailPanelProps) {
           </div>
           <button
             onClick={() => speakJapanese(selectedKana.kana)}
-            className="w-12 h-12 rounded-full bg-primary-container hover:bg-primary-hover text-white flex items-center justify-center shadow-lg transition-transform hover:scale-105"
+            className="w-12 h-12 rounded-full bg-primary-container hover:bg-primary-hover text-text-primary flex items-center justify-center shadow-soft transition-transform hover:scale-105"
             title="Listen Pronunciation"
           >
             <Icon name="volume_up" className="text-[24px]" />
@@ -226,7 +226,7 @@ export function KanaDetailPanel({ selectedKana }: KanaDetailPanelProps) {
       </div>
 
       {/* Interactive Stroke Pad Card */}
-      <div className="bg-surface-base rounded-xl border border-border-hairline p-5 shadow-xl">
+      <div className="bg-surface-base rounded-xl border border-border-hairline p-5 shadow-lift">
         {/* Header & Mode Switcher */}
         <div className="flex flex-col gap-2 pb-3 mb-3 border-b border-border-hairline">
           <div className="flex items-center justify-between">
@@ -242,7 +242,7 @@ export function KanaDetailPanel({ selectedKana }: KanaDetailPanelProps) {
               onClick={() => setPadMode('anim')}
               className={`py-1 rounded font-bold transition flex items-center justify-center gap-1 ${
                 padMode === 'anim'
-                  ? 'bg-primary-container text-white shadow'
+                  ? 'bg-primary-container text-text-primary shadow'
                   : 'text-text-secondary hover:text-white'
               }`}
             >
@@ -253,7 +253,7 @@ export function KanaDetailPanel({ selectedKana }: KanaDetailPanelProps) {
               onClick={() => setPadMode('teacher')}
               className={`py-1 rounded font-bold transition flex items-center justify-center gap-1 ${
                 padMode === 'teacher'
-                  ? 'bg-primary-container text-white shadow'
+                  ? 'bg-primary-container text-text-primary shadow'
                   : 'text-text-secondary hover:text-white'
               }`}
             >
@@ -419,7 +419,7 @@ export function KanaDetailPanel({ selectedKana }: KanaDetailPanelProps) {
         <div className="mt-3 grid grid-cols-2 gap-2 text-xs">
           <button
             onClick={() => speakJapanese(selectedKana.kana)}
-            className="py-2 rounded-lg bg-surface-muted border border-border-hairline font-semibold text-white hover:bg-surface-elevated flex items-center justify-center gap-1 transition"
+            className="py-2 rounded-lg bg-surface-muted border border-border-hairline font-semibold text-text-primary hover:bg-surface-elevated flex items-center justify-center gap-1 transition"
             title="Play Audio"
           >
             <Icon name="play_arrow" className="text-[16px] text-accent-gold" />
@@ -430,7 +430,7 @@ export function KanaDetailPanel({ selectedKana }: KanaDetailPanelProps) {
             onClick={handleResetTeacherMode}
             className={`py-2 rounded-lg border font-semibold transition flex items-center justify-center gap-1 ${
               hasDrawn || isAllStrokesCompleted
-                ? 'bg-primary-container text-white border-primary-container shadow'
+                ? 'bg-primary-container text-text-primary border-primary-container shadow'
                 : 'bg-surface-muted border-border-hairline text-text-secondary hover:text-white'
             }`}
             title="Clear canvas and reset strokes"

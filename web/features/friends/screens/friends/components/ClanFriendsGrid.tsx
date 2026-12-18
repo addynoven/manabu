@@ -44,7 +44,7 @@ export function ClanFriendsGrid({
                 {friend.avatarEmoji || '🥋'}
               </div>
               <div>
-                <div className="text-sm font-bold text-white">{friend.displayName}</div>
+                <div className="text-sm font-bold text-text-primary">{friend.displayName}</div>
                 <div className="text-xs text-text-secondary capitalize">
                   {friend.beltRank} Belt • LV {friend.level}
                 </div>
@@ -76,7 +76,7 @@ export function ClanFriendsGrid({
           <div className="flex gap-2">
             <button
               onClick={() => onOpenChallengeModal(friend, 'duel')}
-              className="flex-1 py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold text-white transition flex items-center justify-center gap-1.5 shadow-md shadow-purple-950/40"
+              className="flex-1 py-2 px-3 rounded-xl bg-purple-600 hover:bg-purple-500 text-xs font-bold text-text-primary transition flex items-center justify-center gap-1.5 shadow-soft shadow-purple-950/40"
             >
               <Swords size={13} /> Live Duel
             </button>

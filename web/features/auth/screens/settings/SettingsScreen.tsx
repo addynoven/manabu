@@ -113,7 +113,7 @@ export function SettingsScreen() {
             </nav>
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
               <div>
-                <h1 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+                <h1 className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tracking-tight">
                   Workstation Settings
                 </h1>
                 <p className="text-xs sm:text-sm text-text-secondary mt-1">
@@ -197,7 +197,7 @@ export function SettingsScreen() {
               {activeTab === 'fsrs' && (
                 <div className="bg-surface-base border border-border-hairline rounded-xl p-6 shadow-sm space-y-6">
                   <div className="border-b border-border-hairline pb-4">
-                    <h2 className="text-xl font-bold text-white">FSRS-6 Algorithm Calibration</h2>
+                    <h2 className="text-xl font-bold text-text-primary">FSRS-6 Algorithm Calibration</h2>
                     <p className="text-xs text-text-secondary mt-1">
                       Configure target memory retention rate and ghost interval scheduling.
                     </p>
@@ -225,7 +225,7 @@ export function SettingsScreen() {
 
                     <div className="pt-4 border-t border-border-hairline flex items-center justify-between">
                       <div>
-                        <span className="text-xs font-bold text-white block">Ghost Reviews</span>
+                        <span className="text-xs font-bold text-text-primary block">Ghost Reviews</span>
                         <span className="text-[11px] text-text-muted">
                           Automatically generate ghost practice cards on lapsed items.
                         </span>
@@ -250,7 +250,7 @@ export function SettingsScreen() {
               {activeTab === 'audio' && (
                 <div className="bg-surface-base border border-border-hairline rounded-xl p-6 shadow-sm space-y-6">
                   <div className="border-b border-border-hairline pb-4">
-                    <h2 className="text-xl font-bold text-white">Tokyo Speech Synthesis Audio</h2>
+                    <h2 className="text-xl font-bold text-text-primary">Tokyo Speech Synthesis Audio</h2>
                     <p className="text-xs text-text-secondary mt-1">
                       Select voice profile and test playback speed.
                     </p>
@@ -271,7 +271,7 @@ export function SettingsScreen() {
                           }}
                           className={`p-4 rounded-xl border text-left transition ${
                             voicePack === v.id
-                              ? 'bg-surface-muted border-primary-container text-white font-bold'
+                              ? 'bg-surface-muted border-primary-container text-text-primary font-bold'
                               : 'bg-background-deep border-border-hairline text-text-secondary'
                           }`}
                         >
@@ -281,7 +281,7 @@ export function SettingsScreen() {
                     </div>
 
                     <div className="pt-4 border-t border-border-hairline flex items-center justify-between">
-                      <span className="text-xs font-bold text-white">Speech Playback Speed</span>
+                      <span className="text-xs font-bold text-text-primary">Speech Playback Speed</span>
                       <div className="flex gap-1">
                         {[0.8, 1.0, 1.2].map((spd) => (
                           <button
@@ -292,7 +292,7 @@ export function SettingsScreen() {
                             }}
                             className={`px-3 py-1 rounded-lg text-xs font-mono transition ${
                               speechSpeed === spd
-                                ? 'bg-primary-container text-white font-bold'
+                                ? 'bg-primary-container text-text-primary font-bold'
                                 : 'bg-surface-muted text-text-secondary border border-border-hairline'
                             }`}
                           >
@@ -305,7 +305,7 @@ export function SettingsScreen() {
                 </div>
               )}
 
-              <div className="sticky bottom-6 z-40 bg-surface-container-high/95 backdrop-blur-md border border-border-hairline rounded-xl p-4 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div className="sticky bottom-6 z-40 bg-surface-container-high/95 backdrop-blur-md border border-border-hairline rounded-xl p-4 shadow-lift flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2.5 text-xs text-text-secondary">
                   <span className="w-2 h-2 rounded-full bg-success" />
                   <span>
@@ -320,7 +320,7 @@ export function SettingsScreen() {
                 <div className="flex items-center gap-3 w-full sm:w-auto justify-end">
                   <button
                     onClick={handleSavePreferences}
-                    className="px-5 py-2 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-xs font-bold flex items-center gap-2 shadow-[0_4px_14px_rgba(199,74,74,0.35)] transition active:scale-95"
+                    className="px-5 py-2 rounded-lg bg-primary-container hover:bg-primary-hover text-text-primary text-xs font-bold flex items-center gap-2 shadow-[0_4px_14px_rgba(199,74,74,0.35)] transition active:scale-95"
                   >
                     <span>Save Preferences</span>
                   </button>

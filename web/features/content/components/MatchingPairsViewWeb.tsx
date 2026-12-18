@@ -72,12 +72,12 @@ export function MatchingPairsViewWeb({
   };
 
   return (
-    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-2xl">
+    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-lift">
       <div className="space-y-1 text-center">
         <span className="text-[10px] font-mono text-info uppercase tracking-wider block font-bold">
           Flip &amp; Match Pairs
         </span>
-        <h3 className="text-lg font-bold text-white">{prompt}</h3>
+        <h3 className="text-lg font-bold text-text-primary">{prompt}</h3>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
@@ -86,11 +86,11 @@ export function MatchingPairsViewWeb({
             key={c.id}
             disabled={c.isMatched}
             onClick={() => handleCardClick(c)}
-            className={`h-24 rounded-2xl border-2 text-xl font-serif font-black transition flex items-center justify-center ${
+            className={`h-24 rounded-2xl border-2 text-xl font-serif font-semibold transition flex items-center justify-center ${
               c.isMatched
                 ? 'bg-success-subtle border-success text-success opacity-60'
                 : selectedCards.includes(c.id)
-                ? 'bg-surface-muted border-primary-container text-white scale-105 shadow-md'
+                ? 'bg-surface-muted border-primary-container text-text-primary scale-105 shadow-soft'
                 : 'bg-surface-base border-border-hairline text-text-soft hover:border-border-hairline'
             }`}
           >

@@ -168,7 +168,7 @@ export function VocabScreen() {
       <StitchHeader />
 
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-primary-container text-white px-4 py-2.5 rounded-xl shadow-2xl font-medium text-xs flex items-center gap-2 border border-white/20 animate-bounce">
+        <div className="fixed bottom-6 right-6 z-50 bg-primary-container text-text-primary px-4 py-2.5 rounded-xl shadow-lift font-medium text-xs flex items-center gap-2 border border-white/20 animate-bounce">
           <Icon name="task_alt" className="text-[18px]" />
           <span>{toastMessage}</span>
         </div>

@@ -38,7 +38,7 @@ export function ArcadeHeaderRibbon({
         </div>
 
         <div className="max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight flex items-center gap-3">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tracking-tight flex items-center gap-3">
             <span>The Dojo Arcade &amp; Linguistic Colosseum</span>
           </h1>
           <p className="text-sm text-text-secondary mt-1">

@@ -85,7 +85,7 @@ export function ConjugatorHeaderSearch({
 
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl sm:text-3xl font-extrabold text-text-primary flex items-center space-x-3 tracking-tight">
+          <h1 className="font-display text-2xl sm:text-3xl font-semibold text-text-primary flex items-center space-x-3 tracking-tight">
             <span>動詞活用 Conjugation Workbench</span>
             <span className="bg-primary-subtle text-primary border border-primary-container/60 px-2 py-0.5 rounded text-[11px] font-bold tracking-wide uppercase">
               Sandbox Live
@@ -97,7 +97,7 @@ export function ConjugatorHeaderSearch({
         </div>
         <button
           onClick={onStartSpeedDrill}
-          className="bg-primary-container hover:bg-primary-hover active:bg-primary-active text-white rounded-lg px-4 py-2 flex items-center space-x-2 shadow-md transition-all font-semibold text-sm self-start md:self-auto"
+          className="bg-primary-container hover:bg-primary-hover active:bg-primary-active text-text-primary rounded-lg px-4 py-2 flex items-center space-x-2 shadow-soft transition-all font-semibold text-sm self-start md:self-auto"
         >
           <Icon name="bolt" className="text-[18px]" />
           <span>Launch Speed Drill</span>
@@ -170,7 +170,7 @@ export function ConjugatorHeaderSearch({
               onClick={() => onSelectVerb(preset.kanji)}
               className={`px-3 py-1 rounded-full text-xs font-medium transition-colors flex-shrink-0 flex items-center space-x-1 ${
                 isSelected
-                  ? 'bg-primary-container text-white border border-primary-container shadow-sm'
+                  ? 'bg-primary-container text-text-primary border border-primary-container shadow-sm'
                   : 'bg-surface-muted hover:bg-surface-elevated text-text-secondary hover:text-text-primary border border-border-hairline'
               }`}
             >
@@ -188,7 +188,7 @@ export function ConjugatorHeaderSearch({
               onClick={() => onSetFormality('plain')}
               className={`px-2.5 py-1 rounded text-xs transition-colors ${
                 formality === 'plain'
-                  ? 'bg-primary-container text-white font-medium shadow-sm'
+                  ? 'bg-primary-container text-text-primary font-medium shadow-sm'
                   : 'text-text-secondary hover:text-text-primary'
               }`}
             >
@@ -198,7 +198,7 @@ export function ConjugatorHeaderSearch({
               onClick={() => onSetFormality('polite')}
               className={`px-2.5 py-1 rounded text-xs transition-colors ${
                 formality === 'polite'
-                  ? 'bg-primary-container text-white font-medium shadow-sm'
+                  ? 'bg-primary-container text-text-primary font-medium shadow-sm'
                   : 'text-text-secondary hover:text-text-primary'
               }`}
             >

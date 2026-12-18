@@ -34,7 +34,7 @@ export function CramFlashcardStage({
   if (!currentItem) return null;
 
   return (
-    <div className="max-w-2xl mx-auto w-full bg-surface-base border border-border-hairline rounded-xl p-6 md:p-10 shadow-2xl space-y-8">
+    <div className="max-w-2xl mx-auto w-full bg-surface-base border border-border-hairline rounded-xl p-6 md:p-10 shadow-lift space-y-8">
       <div className="flex items-center justify-between">
         <span className="text-xs font-mono font-bold text-amber-400">
           Card {currentIndex + 1} of {activeDeck.length}
@@ -52,7 +52,7 @@ export function CramFlashcardStage({
       </div>
 
       <div className="text-center space-y-6 py-4">
-        <div className="text-5xl md:text-6xl font-black font-serif text-white tracking-widest">
+        <div className="text-5xl md:text-6xl font-semibold font-serif text-text-primary tracking-widest">
           {currentItem.kanji || currentItem.kana}
         </div>
         <div className="text-xl font-mono text-text-secondary">{currentItem.kana}</div>
@@ -72,7 +72,7 @@ export function CramFlashcardStage({
         ) : (
           <button
             onClick={onShowAnswer}
-            className="px-8 py-3 bg-surface-muted hover:bg-border-hairline text-white rounded-xl text-sm font-bold transition"
+            className="px-8 py-3 bg-surface-muted hover:bg-border-hairline text-text-primary rounded-xl text-sm font-bold transition"
           >
             Show Answer
           </button>

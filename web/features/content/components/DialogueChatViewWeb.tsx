@@ -54,11 +54,11 @@ export function DialogueChatViewWeb({
   };
 
   return (
-    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-2xl">
+    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-lift">
       <div className="flex items-center justify-between border-b border-border-hairline pb-3">
         <div className="flex items-center gap-2">
           <MessageSquare size={16} className="text-info" />
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider">{scenarioTitle}</h3>
+          <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">{scenarioTitle}</h3>
         </div>
         <span className="text-xs text-text-secondary font-mono">{partnerName}</span>
       </div>
@@ -74,7 +74,7 @@ export function DialogueChatViewWeb({
               className={`w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-sm font-bold ${
                 msg.sender === 'partner'
                   ? 'bg-surface-muted text-info border border-border-hairline'
-                  : 'bg-primary-container text-white shadow-md'
+                  : 'bg-primary-container text-text-primary shadow-soft'
               }`}
             >
               {msg.sender === 'partner' ? <Bot size={18} /> : <User size={18} />}
@@ -83,8 +83,8 @@ export function DialogueChatViewWeb({
             <div
               className={`p-4 rounded-2xl max-w-[80%] space-y-1 ${
                 msg.sender === 'partner'
-                  ? 'bg-surface-base border border-border-hairline text-white rounded-tl-none'
-                  : 'bg-primary-container text-white rounded-tr-none shadow-md'
+                  ? 'bg-surface-base border border-border-hairline text-text-primary rounded-tl-none'
+                  : 'bg-primary-container text-text-primary rounded-tr-none shadow-soft'
               }`}
             >
               <p className="text-base font-bold font-serif">{msg.japanese}</p>

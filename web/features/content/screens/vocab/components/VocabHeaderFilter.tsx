@@ -36,7 +36,7 @@ export function VocabHeaderFilter({
         {/* Workstation Header Banner */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-2 border-b border-border-subtle">
           <div>
-            <h1 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
+            <h1 className="font-display text-2xl sm:text-3xl font-semibold text-text-primary tracking-tight">
               JLPT Master Vocabulary &amp; Pitch Accent Explorer
             </h1>
             <p className="text-xs sm:text-sm text-text-secondary mt-1 max-w-3xl">
@@ -64,7 +64,7 @@ export function VocabHeaderFilter({
                   onClick={() => onSelectLevel(lvl)}
                   className={`px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all flex items-center gap-1.5 flex-shrink-0 ${
                     isActive
-                      ? 'bg-primary-container text-white shadow-md shadow-red-950/40'
+                      ? 'bg-text-primary text-washi-text shadow-red-950/40'
                       : 'bg-background-deep text-text-secondary hover:text-white border border-border-hairline'
                   }`}
                 >
@@ -109,7 +109,7 @@ export function VocabHeaderFilter({
                 onClick={() => onFilterChange(tab.id as any)}
                 className={`px-3.5 py-1.5 rounded-full text-xs transition-all flex items-center gap-1.5 flex-shrink-0 font-medium ${
                   isActive
-                    ? 'bg-surface-muted text-white border border-primary-container shadow-[0_0_10px_rgba(199,74,74,0.25)] font-semibold'
+                    ? 'bg-surface-muted text-text-primary border border-primary-container shadow-[0_0_10px_rgba(199,74,74,0.25)] font-semibold'
                     : 'bg-background-deep text-text-secondary border border-border-hairline hover:border-surface-highlight hover:text-white'
                 }`}
               >
