@@ -75,13 +75,12 @@ class KanjiComponentTests(unittest.TestCase):
 
 
 class MnemonicTests(unittest.TestCase):
-    def test_mnemonics_cover_frequent_n5_kanji_and_are_flagged(self) -> None:
+    def test_mnemonics_cover_n5_and_n4_kanji_and_are_flagged(self) -> None:
         kanji = {k["char"]: k for k in load("kanji")["items"]}
         items = load("mnemonics")["items"]
         covered = {i["char"] for i in items}
-        n5 = sorted((k for k in kanji.values() if k["jlpt"] == 5 and k["meanings"]), key=lambda k: k["frequencyRank"] or 9999)
-        most_frequent = {k["char"] for k in n5[:250]}
-        self.assertEqual(most_frequent - covered, set(), "the 250 most frequent N5 kanji need a mnemonic")
+        early = {c for c, k in kanji.items() if k["jlpt"] in (5, 4) and k["meanings"]}
+        self.assertEqual(early - covered, set(), "every N5 and N4 kanji needs a mnemonic draft")
         for item in items:
             self.assertIn(item["char"], kanji)
             self.assertIn(item["status"], {"draft", "reviewed"})
