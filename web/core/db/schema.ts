@@ -53,6 +53,12 @@ export const cardStates = manabuSchema.table(
     lapses: integer('lapses').notNull().default(0),
     lastReview: timestamp('last_review', { mode: 'date' }),
     dueAt: timestamp('due_at', { mode: 'date' }).notNull().defaultNow(),
+    learningSteps: integer('learning_steps').notNull().default(0),
+    scheduledDays: numeric('scheduled_days').notNull().default('0'),
+    suspended: boolean('suspended').notNull().default(false),
+    deleted: boolean('deleted').notNull().default(false),
+    updatedAt: timestamp('updated_at', { mode: 'date' }).notNull().defaultNow(),
+    syncedAt: timestamp('synced_at', { mode: 'date' }).notNull().defaultNow(),
   },
   (table) => [
     primaryKey({ columns: [table.uid, table.cardId] }),
@@ -69,6 +75,8 @@ export const reviewLogs = manabuSchema.table('review_logs', {
   elapsedDays: numeric('elapsed_days').notNull(),
   scheduledDays: numeric('scheduled_days').notNull(),
   reviewedAt: timestamp('reviewed_at', { mode: 'date' }).notNull().defaultNow(),
+  clientId: varchar('client_id', { length: 128 }),
+  deviceId: varchar('device_id', { length: 64 }),
 });
 
 // 4. Friendships Table

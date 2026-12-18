@@ -2,11 +2,11 @@
 
 import React, { useState } from 'react';
 import { StitchHeader } from '@/features/shell';
-import { AuthGate } from '@/features/auth';
 import { speakJapanese } from '@/features/content';
 import { Zap, RefreshCw } from 'lucide-react';
+import type { SrsGrade } from '@manabu/core';
 import { FsrsRetentionGraph } from '../../components/FsrsRetentionGraph';
-import { useSrsQueue } from '../../hooks/useSrsQueue';
+import { useSrsQueue, type SrsItem } from '../../hooks/useSrsQueue';
 import {
   ReviewHeader,
   SrsProgressionPyramid,
@@ -40,10 +40,14 @@ const STAGE_COLORS = [
 ];
 
 export function ReviewScreen() {
-  const { dueQueue, allCards, stageSummary, loading: queueLoading, submitReview, refetch } = useSrsQueue();
+  const {
+    dueQueue, allCards, stageSummary, streak, goal, loading: queueLoading, submitReview, refetch, intervalLabels,
+  } = useSrsQueue();
 
   const [renderedAtMs] = useState(() => Date.now());
   const [isReviewing, setIsReviewing] = useState(false);
+  // Frozen at session start so the list does not reshuffle while the learner rates cards.
+  const [sessionItems, setSessionItems] = useState<SrsItem[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
   const [sessionResults, setSessionResults] = useState<{ correct: number; incorrect: number }>({
@@ -53,6 +57,7 @@ export function ReviewScreen() {
 
   const startSession = () => {
     if (dueQueue.length === 0) return;
+    setSessionItems(dueQueue);
     setCurrentIndex(0);
     setShowAnswer(false);
     setSessionResults({ correct: 0, incorrect: 0 });
@@ -60,33 +65,33 @@ export function ReviewScreen() {
     speakJapanese(dueQueue[0].kanji || dueQueue[0].kana);
   };
 
-  const currentItem = dueQueue[currentIndex];
+  const currentItem = sessionItems[currentIndex];
+  const LEARNING_REQUEUE_MS = 10 * 60 * 1000;
 
-  const handleRate = async (promoted: boolean) => {
+  const handleRate = async (grade: SrsGrade) => {
     if (!currentItem) return;
 
-    const rating = promoted ? 3 : 1;
-    await submitReview(currentItem.id, 'vocab', rating);
+    const nextDue = await submitReview(currentItem.id, grade);
+    const recalled = grade >= 3;
+    setSessionResults((r) => (recalled ? { ...r, correct: r.correct + 1 } : { ...r, incorrect: r.incorrect + 1 }));
 
-    if (promoted) {
-      setSessionResults((r) => ({ ...r, correct: r.correct + 1 }));
-    } else {
-      setSessionResults((r) => ({ ...r, incorrect: r.incorrect + 1 }));
-    }
+    // Learning-step cards come back within this session instead of tomorrow.
+    const comesBackSoon = nextDue !== null && nextDue - Date.now() <= LEARNING_REQUEUE_MS;
+    const queue = comesBackSoon ? [...sessionItems, currentItem] : sessionItems;
+    if (comesBackSoon) setSessionItems(queue);
 
-    if (currentIndex + 1 < dueQueue.length) {
+    setShowAnswer(false);
+    if (currentIndex + 1 < queue.length) {
       setCurrentIndex((i) => i + 1);
-      setShowAnswer(false);
-      speakJapanese(dueQueue[currentIndex + 1].kanji || dueQueue[currentIndex + 1].kana);
+      speakJapanese(queue[currentIndex + 1].kanji || queue[currentIndex + 1].kana);
     } else {
-      setShowAnswer(false);
-      setCurrentIndex(dueQueue.length);
+      setCurrentIndex(queue.length);
       refetch();
     }
   };
 
   return (
-    <AuthGate>
+    <>
       <div className="bg-background-canvas text-text-primary min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-white">
         <StitchHeader />
 
@@ -97,6 +102,11 @@ export function ReviewScreen() {
             onAddMoreVocab={() => {}}
             onStartSession={startSession}
           />
+
+          <p className="text-xs font-mono text-[#8fa2aa]" data-testid="srs-daily-stats">
+            {streak.current}-day streak · daily goal {Math.min(goal.done, goal.goal)}/{goal.goal}
+            {goal.reached ? ' ✓' : ''}
+          </p>
 
           <SrsProgressionPyramid
             apprenticeCount={stageSummary.apprenticeCount}
@@ -199,7 +209,8 @@ export function ReviewScreen() {
 
           <ReviewSessionModal
             isReviewing={isReviewing}
-            dueItems={dueQueue}
+            dueItems={sessionItems}
+            intervalLabels={currentItem ? intervalLabels(currentItem.id) : null}
             currentIndex={currentIndex}
             showAnswer={showAnswer}
             sessionResults={sessionResults}
@@ -212,6 +223,6 @@ export function ReviewScreen() {
           />
         </main>
       </div>
-    </AuthGate>
+    </>
   );
 }

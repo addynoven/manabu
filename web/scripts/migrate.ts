@@ -154,6 +154,30 @@ async function migrate() {
       CREATE INDEX IF NOT EXISTS review_logs_uid_idx ON manabu.review_logs (uid, reviewed_at);
     `);
 
+    // 10. Sync protocol columns (ADR-0003): per-card LWW metadata, tombstones, idempotent log ids
+    await client.query(`
+      ALTER TABLE manabu.card_states
+        ADD COLUMN IF NOT EXISTS learning_steps integer NOT NULL DEFAULT 0,
+        ADD COLUMN IF NOT EXISTS scheduled_days numeric NOT NULL DEFAULT 0,
+        ADD COLUMN IF NOT EXISTS suspended boolean NOT NULL DEFAULT false,
+        ADD COLUMN IF NOT EXISTS deleted boolean NOT NULL DEFAULT false,
+        ADD COLUMN IF NOT EXISTS updated_at timestamptz NOT NULL DEFAULT now(),
+        ADD COLUMN IF NOT EXISTS synced_at timestamptz NOT NULL DEFAULT now();
+      CREATE INDEX IF NOT EXISTS card_states_synced_idx ON manabu.card_states (uid, synced_at);
+
+      ALTER TABLE manabu.review_logs
+        ADD COLUMN IF NOT EXISTS client_id text,
+        ADD COLUMN IF NOT EXISTS device_id text;
+      CREATE UNIQUE INDEX IF NOT EXISTS review_logs_client_id_uq
+        ON manabu.review_logs (uid, client_id) WHERE client_id IS NOT NULL;
+
+      CREATE TABLE IF NOT EXISTS manabu.activity_days (
+        uid  text NOT NULL REFERENCES manabu.profiles(uid) ON DELETE CASCADE,
+        day  date NOT NULL,
+        PRIMARY KEY (uid, day)
+      );
+    `);
+
     await client.query('COMMIT');
     console.log('✓ All migrations applied successfully to schema [manabu]!');
   } catch (error) {

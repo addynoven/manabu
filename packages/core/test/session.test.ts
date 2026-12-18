@@ -69,3 +69,13 @@ describe('card faces', () => {
     expect(resolveCardFace('kanji:日', new Map()).front).toBe('日');
   });
 });
+
+describe('stageOfCard', () => {
+  test('new cards are stage 1 and stability raises the stage up to 9', async () => {
+    const { stageOfCard, newCardState } = await import('../src');
+    const fresh = newCardState(NOW);
+    expect(stageOfCard(fresh)).toBe(1);
+    expect(stageOfCard({ ...fresh, phase: 'review', stability: 1 })).toBe(3);
+    expect(stageOfCard({ ...fresh, phase: 'review', stability: 500 })).toBe(9);
+  });
+});

@@ -1,10 +1,26 @@
 'use client';
 
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import { fetchWithAuth } from '@/core/api/httpClient';
+import { useCallback, useEffect, useMemo, useState } from 'react';
+import {
+  buildSession,
+  computeStreak,
+  countToday,
+  dailyGoalProgress,
+  dayKeyOf,
+  DEFAULT_DAILY_GOAL,
+  DEFAULT_DAILY_LIMITS,
+  previewIntervals,
+  resolveCardFace,
+  stageOfCard,
+  type CardFaceIndex,
+  type SrsCardRecord,
+  type SrsGrade,
+  type SrsSnapshot,
+} from '@manabu/core';
 import { useAuth } from '@/features/auth';
-import rawVocab from '@/data/vocab_n5.json';
-import curriculumData from '@/data/curriculum.json';
+import { loadCardContent } from '../data/cardFaceIndex';
+import { adoptGuestProgress, srsContext, syncIfSignedIn } from '../services/srsRuntime';
+import { loadSnapshot, reviewCardNow } from '../services/srsService';
 
 export interface SrsItem {
   id: string;
@@ -27,204 +43,120 @@ export interface StageSummary {
   totalCards: number;
 }
 
+const EMPTY_SNAPSHOT: SrsSnapshot = { cards: [], logs: [], activityDays: [] };
+
+function toItem(record: SrsCardRecord, faces: CardFaceIndex): SrsItem {
+  const face = resolveCardFace(record.cardId, faces);
+  return {
+    id: record.cardId,
+    kanji: face.front,
+    kana: face.reading,
+    meaning: face.meaning,
+    stage: stageOfCard(record.card),
+    dueAt: Date.parse(record.card.due),
+    stability: record.card.stability,
+    difficulty: record.card.difficulty,
+    reps: record.card.reps,
+  };
+}
+
+function summariseStages(items: readonly SrsItem[]): StageSummary {
+  const summary: StageSummary = {
+    apprenticeCount: 0, guruCount: 0, masterCount: 0, enlightenedCount: 0, burnedCount: 0, totalCards: items.length,
+  };
+  for (const { stage } of items) {
+    if (stage <= 4) summary.apprenticeCount += 1;
+    else if (stage <= 6) summary.guruCount += 1;
+    else if (stage === 7) summary.masterCount += 1;
+    else if (stage === 8) summary.enlightenedCount += 1;
+    else summary.burnedCount += 1;
+  }
+  return summary;
+}
+
+/** Local-first review queue: guests and signed-in users read the same IndexedDB state; signed-in users also sync. */
 export function useSrsQueue() {
   const { user, loading: authLoading } = useAuth();
+  const uid = user?.uid ?? null;
 
-  const [dueQueue, setDueQueue] = useState<SrsItem[]>([]);
-  const [allCards, setAllCards] = useState<SrsItem[]>([]);
-  const [stageSummary, setStageSummary] = useState<StageSummary>({
-    apprenticeCount: 0,
-    guruCount: 0,
-    masterCount: 0,
-    enlightenedCount: 0,
-    burnedCount: 0,
-    totalCards: 0,
-  });
-  const [loading, setLoading] = useState<boolean>(true);
+  const [snapshot, setSnapshot] = useState<SrsSnapshot>(EMPTY_SNAPSHOT);
+  const [faces, setFaces] = useState<CardFaceIndex>(new Map());
+  const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [clock, setClock] = useState(() => new Date());
 
-  const calculateStage = (reps: number): number => {
-    if (reps <= 4) return Math.max(1, reps);
-    if (reps <= 6) return 5;
-    if (reps === 7) return 7;
-    if (reps === 8) return 8;
-    return 9;
-  };
-
-  // Build comprehensive dictionary map across vocab_n5.json and curriculum.json
-  const dictionaryMap = useMemo(() => {
-    const map = new Map<string, { kanji: string; kana: string; meaning: string }>();
-
-    // 1. Populate from vocab_n5.json
-    (rawVocab as any[]).forEach((item) => {
-      map.set(String(item.jmdict_seq), {
-        kanji: item.kanji || item.kana,
-        kana: item.kana,
-        meaning: item.waller_definition,
-      });
-    });
-
-    // 2. Populate from curriculum.json exercises
-    (curriculumData as any[]).forEach((unit) => {
-      unit.lessons?.forEach((lesson: any) => {
-        lesson.exercises?.forEach((ex: any) => {
-          if (ex.id) {
-            const primaryText = ex.character || ex.correctAnswer || ex.prompt || '';
-            const subText = ex.subPrompt ? ex.subPrompt.split('•')[0].trim() : primaryText;
-            const defText = ex.prompt !== primaryText ? ex.prompt : ex.correctAnswer || 'Lesson Drill';
-
-            map.set(ex.id, {
-              kanji: primaryText,
-              kana: subText,
-              meaning: defText,
-            });
-          }
-        });
-      });
-    });
-
-    return map;
-  }, []);
-
-  const fetchQueue = useCallback(async () => {
+  const refetch = useCallback(async () => {
     if (authLoading) return;
-
-    if (!user) {
-      setDueQueue([]);
-      setAllCards([]);
-      setStageSummary({
-        apprenticeCount: 0,
-        guruCount: 0,
-        masterCount: 0,
-        enlightenedCount: 0,
-        burnedCount: 0,
-        totalCards: 0,
-      });
-      setLoading(false);
-      return;
-    }
-
-    setLoading(true);
     setError(null);
-
     try {
-      const res = await fetchWithAuth<{
-        queue: Array<{
-          cardId: string;
-          cardType: string;
-          state: string;
-          stability: number;
-          difficulty: number;
-          reps: number;
-          lapses: number;
-          dueAt: string;
-        }>;
-        allCards: Array<{
-          cardId: string;
-          cardType: string;
-          state: string;
-          stability: number;
-          difficulty: number;
-          reps: number;
-          lapses: number;
-          dueAt: string;
-        }>;
-        stageSummary: StageSummary;
-      }>('/api/v1/srs/queue');
-
-      if (res.ok && res.data) {
-        const fetchedQueue = res.data.queue || [];
-        const fetchedAll = res.data.allCards || [];
-
-        const mappedQueue: SrsItem[] = fetchedQueue.map((c) => {
-          const vocab = dictionaryMap.get(c.cardId) || {
-            kanji: c.cardId,
-            kana: c.cardId,
-            meaning: 'Japanese Practice Item',
-          };
-          return {
-            id: c.cardId,
-            kanji: vocab.kanji,
-            kana: vocab.kana,
-            meaning: vocab.meaning,
-            stage: calculateStage(c.reps),
-            dueAt: new Date(c.dueAt).getTime(),
-            stability: c.stability,
-            difficulty: c.difficulty,
-            reps: c.reps,
-          };
-        });
-
-        const mappedAll: SrsItem[] = fetchedAll.map((c) => {
-          const vocab = dictionaryMap.get(c.cardId) || {
-            kanji: c.cardId,
-            kana: c.cardId,
-            meaning: 'Japanese Practice Item',
-          };
-          return {
-            id: c.cardId,
-            kanji: vocab.kanji,
-            kana: vocab.kana,
-            meaning: vocab.meaning,
-            stage: calculateStage(c.reps),
-            dueAt: new Date(c.dueAt).getTime(),
-            stability: c.stability,
-            difficulty: c.difficulty,
-            reps: c.reps,
-          };
-        });
-
-        setDueQueue(mappedQueue);
-        setAllCards(mappedAll);
-        if (res.data.stageSummary) {
-          setStageSummary(res.data.stageSummary);
-        }
-        setLoading(false);
-        return;
-      }
+      if (uid) await adoptGuestProgress(uid);
+      const context = srsContext(uid);
+      const [local, content] = await Promise.all([loadSnapshot(context), loadCardContent()]);
+      setFaces(content.faces);
+      setSnapshot(local);
+      setClock(new Date());
+      setLoading(false);
+      const synced = await syncIfSignedIn(uid);
+      if (synced) setSnapshot(await loadSnapshot(context));
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : 'Failed to fetch review queue');
+      setError(err instanceof Error ? err.message : 'Failed to load review queue');
+      setLoading(false);
     }
-
-    setDueQueue([]);
-    setAllCards([]);
-    setLoading(false);
-  }, [authLoading, user, dictionaryMap]);
-
-  const submitReview = async (cardId: string, cardType: string, rating: 1 | 2 | 3 | 4) => {
-    try {
-      const res = await fetchWithAuth('/api/v1/srs/review', {
-        method: 'POST',
-        body: JSON.stringify({
-          cardId,
-          cardType: cardType || 'vocab',
-          rating,
-        }),
-      });
-
-      if (res.ok) {
-        await fetchQueue();
-        return true;
-      }
-    } catch (err) {
-      console.error('[useSrsQueue] Review submit error:', err);
-    }
-    return false;
-  };
+  }, [authLoading, uid]);
 
   useEffect(() => {
-    if (!authLoading) {
-      fetchQueue();
-    }
-  }, [authLoading, user?.uid, fetchQueue]);
+    void refetch();
+  }, [refetch]);
+
+  const offsetMinutes = -new Date().getTimezoneOffset();
+  const today = dayKeyOf(clock, offsetMinutes);
+
+  const derived = useMemo(() => {
+    const live = snapshot.cards.filter((record) => !record.deleted);
+    const counts = countToday(snapshot.logs, today, offsetMinutes);
+    const session = buildSession({ cards: live, now: clock, limits: DEFAULT_DAILY_LIMITS, today: counts });
+    const allCards = live.map((record) => toItem(record, faces));
+    return {
+      dueQueue: session.map((record) => toItem(record, faces)),
+      allCards,
+      stageSummary: summariseStages(allCards),
+      streak: computeStreak(snapshot.activityDays, today),
+      goal: dailyGoalProgress(counts.total, 0, DEFAULT_DAILY_GOAL),
+    };
+  }, [snapshot, faces, clock, today, offsetMinutes]);
+
+  /** Applies the grade locally, then syncs in the background. Returns the card's next due time in ms. */
+  const submitReview = useCallback(
+    async (cardId: string, grade: SrsGrade): Promise<number | null> => {
+      try {
+        const next = await reviewCardNow(srsContext(uid), cardId, grade);
+        setSnapshot(next);
+        setClock(new Date());
+        void syncIfSignedIn(uid);
+        const updated = next.cards.find((record) => record.cardId === cardId);
+        return updated ? Date.parse(updated.card.due) : null;
+      } catch (err: unknown) {
+        setError(err instanceof Error ? err.message : 'Failed to save review');
+        return null;
+      }
+    },
+    [uid],
+  );
+
+  const intervalLabels = useCallback(
+    (cardId: string) => {
+      const record = snapshot.cards.find((candidate) => candidate.cardId === cardId);
+      return record ? previewIntervals(record.card, new Date()) : null;
+    },
+    [snapshot],
+  );
 
   return {
-    dueQueue,
-    allCards,
-    stageSummary,
+    ...derived,
     loading: authLoading || loading,
     error,
-    refetch: fetchQueue,
+    refetch,
     submitReview,
+    intervalLabels,
   };
 }
