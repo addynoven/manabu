@@ -9,8 +9,11 @@ import { QueryProvider } from '../core/query/QueryProvider';
 import { GlobalClipboardToast } from '../core/clipboard/GlobalClipboardToast';
 
 import { useAuthStore } from '../features/auth/store/useAuthStore';
+import { useReminderSync } from '../features/notifications/hooks/useReminderSync';
+import { initErrorReporting } from '../core/monitoring/sentry';
 import { contentSyncService } from '../core/content/contentSync.service';
 
+initErrorReporting();
 SplashScreen.preventAutoHideAsync().catch(() => {});
 
 function AuthNavigationGate() {
@@ -35,6 +38,7 @@ function AuthNavigationGate() {
 }
 
 export default function RootLayout() {
+  useReminderSync();
   useEffect(() => {
     // Hide splash screen after root layout mounts
     SplashScreen.hideAsync().catch(() => {});
