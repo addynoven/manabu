@@ -12,16 +12,17 @@ interface StitchHeaderProps {
 
 export function StitchHeader({ onSearchClick }: StitchHeaderProps) {
   const pathname = usePathname();
-  const { user, profile, signOut } = useAuth();
+  const { user, profile, isGuest, signOut } = useAuth();
+  const beltName = profile?.beltRank ? `${profile.beltRank.charAt(0).toUpperCase()}${profile.beltRank.slice(1)} Belt` : 'White Belt';
   const [isAuthOpen, setIsAuthOpen] = React.useState(false);
 
-  const navLinks = [
+  const navLinks: Array<{ href: string; label: string; badge?: string }> = [
     { href: '/', label: 'Dojo' },
     { href: '/kana', label: 'Kana Chart' },
     { href: '/kanji', label: 'Kanji Index' },
     { href: '/vocab', label: 'Vocab Decks' },
     { href: '/academy', label: 'Academy' },
-    { href: '/review', label: 'Reviews', badge: '38 due' },
+    { href: '/review', label: 'Reviews' },
     { href: '/conjugator', label: 'Conjugator' },
     { href: '/arcade', label: 'Arcade' },
     { href: '/friends', label: 'Community' },
@@ -128,11 +129,21 @@ export function StitchHeader({ onSearchClick }: StitchHeaderProps) {
                   {profile?.displayName || user.displayName || user.email?.split('@')[0]}
                 </span>
                 <span className="text-[10px] font-mono text-accent-gold leading-none">
-                  Lv. {profile?.level || 16} • Master
+                  Lv. {profile?.level ?? 1} • {beltName}
                 </span>
               </div>
             </div>
           ) : (
+            <>
+            {isGuest && (
+              <div className="flex items-center gap-2.5 pl-1.5 pr-3 py-1 rounded-full bg-surface-base border border-border-hairline">
+                <div className="w-7 h-7 rounded-full bg-surface-muted border border-border-hairline flex items-center justify-center text-xs font-bold text-secondary">🥋</div>
+                <div className="flex flex-col text-left">
+                  <span className="text-xs font-semibold text-text-primary leading-tight">Guest</span>
+                  <span className="text-[10px] font-mono text-accent-gold leading-none">Lv. 1 • White Belt</span>
+                </div>
+              </div>
+            )}
             <button
               onClick={() => setIsAuthOpen(true)}
               className="px-3.5 py-1.5 rounded-lg bg-primary-container text-white text-xs font-bold hover:bg-primary-hover active:bg-primary-active transition shadow-[0_0_12px_rgba(199,74,74,0.3)] flex items-center gap-1.5"
@@ -140,6 +151,7 @@ export function StitchHeader({ onSearchClick }: StitchHeaderProps) {
               <span className="material-symbols-outlined text-[16px]">login</span>
               <span>Sign In</span>
             </button>
+            </>
           )}
         </div>
       </header>
