@@ -1,0 +1,19 @@
+/* Self-hosted replacements for the former Google Fonts stylesheet. */
+body {
+  font-family: 'Noto Sans JP Variable', 'Noto Sans JP', var(--font-geist-sans), sans-serif;
+}
+
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined Variable';
+  font-weight: normal;
+  font-style: normal;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: 'liga';
+}

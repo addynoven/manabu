@@ -5,11 +5,12 @@ const isDev = process.env.NODE_ENV !== 'production';
 const contentSecurityPolicy = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline' ${isDev ? "'unsafe-eval' " : ''}https://apis.google.com https://www.gstatic.com`,
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self' data:",
+  "manifest-src 'self'",
   "img-src 'self' data: blob: https:",
   "media-src 'self' data: blob: https:",
-  "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://securetoken.google.com https://cdn.jsdelivr.net",
+  "connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com https://securetoken.google.com",
   "frame-src 'self' https://*.firebaseapp.com https://accounts.google.com",
   "worker-src 'self' blob:",
   "object-src 'none'",
@@ -21,6 +22,14 @@ const contentSecurityPolicy = [
 const nextConfig: NextConfig = {
   async headers() {
     return [
+      {
+        // The worker must always be revalidated so updates reach installed clients.
+        source: '/sw.js',
+        headers: [
+          { key: 'Cache-Control', value: 'no-cache, no-store, must-revalidate' },
+          { key: 'Service-Worker-Allowed', value: '/' },
+        ],
+      },
       {
         source: '/:path*',
         headers: [

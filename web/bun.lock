@@ -5,6 +5,8 @@
     "": {
       "name": "admin",
       "dependencies": {
+        "@fontsource-variable/material-symbols-outlined": "^5.3.13",
+        "@fontsource-variable/noto-sans-jp": "^5.3.2",
         "canvas-confetti": "^1.9.4",
         "drizzle-orm": "^0.45.4",
         "firebase": "^12.19.0",
@@ -270,6 +272,10 @@
     "@firebase/util": ["@firebase/util@1.15.3", "", { "dependencies": { "tslib": "^2.1.0" } }, "sha512-c/z/gaIlaaLZEuGbE6sLUuJ61tskg1JghvhcNQzW948ASBinbVBBRnZTC4b4yt4LaEtJQkYlyzqLHcutFwEIvA=="],
 
     "@firebase/webchannel-wrapper": ["@firebase/webchannel-wrapper@1.0.7", "", {}, "sha512-phBFwieDLvkZGYN9CE9ZFNEIoBVksprzsnCzQejCmCHtgwCXReeuRpoEGN9C4EbhONztv8NRV1tau6Rb9pONwQ=="],
+
+    "@fontsource-variable/material-symbols-outlined": ["@fontsource-variable/material-symbols-outlined@5.3.13", "", {}, "sha512-vt7HAs0RDwFXL+hOUX+F/noIRYfgnz7LriW8eAh94xeLIwj292PuZEkFCRtR1aBZ9EkvL+/9ul1gg0AbT3tSeA=="],
+
+    "@fontsource-variable/noto-sans-jp": ["@fontsource-variable/noto-sans-jp@5.3.2", "", {}, "sha512-cTSTDvPrhRmsn1Ks55chkQ364Tem6a0MVrFhgscMPf62CP6+vK27s3mLSZMyB0hwte7HafZ+g1EBtltPZGaJIA=="],
 
     "@grpc/grpc-js": ["@grpc/grpc-js@1.9.16", "", { "dependencies": { "@grpc/proto-loader": "^0.7.8", "@types/node": ">=12.12.47" } }, "sha512-wE4Ut/olIzfKqp631XrG+wbF0v1vWFN4YL9FyXC2LJiG33DsV7PLzURjrCvY/6je2ntdRkeLpPDluzSRGaVltQ=="],
 

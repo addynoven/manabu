@@ -4,6 +4,7 @@ import n4Data from '@/data/kanji_n4.json';
 import n3Data from '@/data/kanji_n3.json';
 import n2Data from '@/data/kanji_n2.json';
 import n1Data from '@/data/kanji_n1.json';
+import { loadLocalStrokePaths } from './localStrokes';
 
 export interface StrokePoint {
   x: number;
@@ -369,31 +370,21 @@ export function getCharacterStrokeData(
   return undefined;
 }
 
-export function parseKanjiVgXml(char: string, svgText: string): CharacterStrokeData | undefined {
+function buildKanjiStrokeData(
+  char: string,
+  pathDefinitions: string[],
+  numberPosMap: Map<number, StrokePoint>,
+): CharacterStrokeData | undefined {
+  if (pathDefinitions.length === 0) return undefined;
   const meta = kanjiMetaMap[char];
   const level = meta?.level || 'N5';
   const romaji = KANA_ROMAJI[char] || meta?.onyomi || meta?.kunyomi || '';
 
-  const pathMatches = [...svgText.matchAll(/<path[^>]*d="([^"]+)"/g)];
-  if (pathMatches.length === 0) return undefined;
-
-  const textMatches = [...svgText.matchAll(/transform="matrix\(1 0 0 1 ([0-9.-]+) ([0-9.-]+)\)">([0-9]+)</g)];
-  const numberPosMap = new Map<number, { x: number; y: number }>();
-  for (const m of textMatches) {
-    const x = Math.round(parseFloat(m[1]) * 10) / 10;
-    const y = Math.round(parseFloat(m[2]) * 10) / 10;
-    const num = parseInt(m[3], 10);
-    numberPosMap.set(num, { x, y });
-  }
-
-  const strokes: StrokeStep[] = pathMatches.map((m, idx) => {
+  const strokes: StrokeStep[] = pathDefinitions.map((pathD, idx) => {
     const strokeNumber = idx + 1;
-    const pathD = m[1];
-
     const startMatch = pathD.match(/M\s*([0-9.-]+)[,\s]+([0-9.-]+)/i);
     const startX = startMatch ? Math.round(parseFloat(startMatch[1]) * 10) / 10 : 20;
     const startY = startMatch ? Math.round(parseFloat(startMatch[2]) * 10) / 10 : 20;
-
     const numPos = numberPosMap.get(strokeNumber) || { x: startX - 6, y: startY - 2 };
 
     return {
@@ -425,24 +416,27 @@ export function parseKanjiVgXml(char: string, svgText: string): CharacterStrokeD
   return charData;
 }
 
+export function parseKanjiVgXml(char: string, svgText: string): CharacterStrokeData | undefined {
+  const pathDefinitions = [...svgText.matchAll(/<path[^>]*d="([^"]+)"/g)].map((m) => m[1]);
+  const numberPosMap = new Map<number, StrokePoint>();
+  for (const m of svgText.matchAll(/transform="matrix\(1 0 0 1 ([0-9.-]+) ([0-9.-]+)\)">([0-9]+)</g)) {
+    numberPosMap.set(parseInt(m[3], 10), {
+      x: Math.round(parseFloat(m[1]) * 10) / 10,
+      y: Math.round(parseFloat(m[2]) * 10) / 10,
+    });
+  }
+  return buildKanjiStrokeData(char, pathDefinitions, numberPosMap);
+}
+
+/** Kanji outside the bundled N5 set come from the locally shipped KanjiVG bundle (cached offline by the service worker). */
 export async function fetchKanjiVgStrokeData(char: string): Promise<CharacterStrokeData | undefined> {
   if (characterLookup.has(char)) {
     return characterLookup.get(char);
   }
-
-  try {
-    const hex = char.charCodeAt(0).toString(16).padStart(5, '0');
-    const url = `https://cdn.jsdelivr.net/gh/kanjivg/kanjivg/kanji/${hex}.svg`;
-    const res = await fetch(url);
-    if (res.ok) {
-      const svgText = await res.text();
-      return parseKanjiVgXml(char, svgText);
-    }
-  } catch (err) {
-    console.warn(`[strokeData] Failed to fetch KanjiVG SVG for '${char}':`, err);
-  }
-
-  return undefined;
+  const pathsByChar = await loadLocalStrokePaths();
+  const pathDefinitions = pathsByChar.get(char);
+  if (!pathDefinitions) return undefined;
+  return buildKanjiStrokeData(char, pathDefinitions, new Map());
 }
 
 export function getCharactersByLevel(
