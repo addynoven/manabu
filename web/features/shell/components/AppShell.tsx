@@ -36,11 +36,11 @@ export function AppShell({ children }: AppShellProps) {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [copiedCode, setCopiedCode] = useState(false);
 
-  const [streak, setStreak] = useState(3);
-  const [todayXp, setTodayXp] = useState(35);
-  const [totalXp, setTotalXp] = useState(480);
+  const [streak, setStreak] = useState(0);
+  const [todayXp, setTodayXp] = useState(0);
+  const [totalXp, setTotalXp] = useState(0);
   const [dailyGoal, setDailyGoal] = useState(50);
-  const [level, setLevel] = useState(3);
+  const [level, setLevel] = useState(1);
   const [belt, setBelt] = useState('White Belt');
 
   useEffect(() => {
