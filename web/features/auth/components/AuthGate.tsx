@@ -1,11 +1,13 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import { usePathname } from 'next/navigation';
 import { useAuth } from '../hooks/useAuth';
 import { AuthModal } from './AuthModal';
 
 export function AuthGate({ children }: { children: React.ReactNode }) {
-  const { user, profile, loading, signInWithGoogle } = useAuth();
+  const { user, profile, loading, isGuest, continueAsGuest, signInWithGoogle } = useAuth();
+  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authMode, setAuthMode] = useState<'signin' | 'signup'>('signin');
@@ -17,7 +19,8 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
   }, []);
 
   // Pre-render layout during SSR and initial hydration pass (!mounted or loading)
-  if (!mounted || loading || user || profile) {
+  // The admin console has its own secret-based login and must not require a learner account.
+  if (pathname.startsWith('/admin') || !mounted || loading || user || profile || isGuest) {
     return <>{children}</>;
   }
 
@@ -149,6 +152,14 @@ export function AuthGate({ children }: { children: React.ReactNode }) {
           >
             <span className="material-symbols-outlined text-[17px] text-[#8fa2aa]">mail</span>
             <span>Sign in with Email</span>
+          </button>
+
+          <button
+            onClick={continueAsGuest}
+            className="w-full h-10 rounded-xl border border-[#c74a4a]/60 text-[#f0f4f6] hover:bg-[#c74a4a]/15 font-semibold text-xs flex items-center justify-center gap-2 transition cursor-pointer"
+          >
+            <span className="material-symbols-outlined text-[17px] text-[#c74a4a]">bolt</span>
+            <span>Try as guest — no account needed</span>
           </button>
 
           <div className="pt-2 text-center">

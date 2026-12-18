@@ -39,6 +39,8 @@ interface AuthContextType {
   user: User | null;
   profile: UserProfile | null;
   loading: boolean;
+  isGuest: boolean;
+  continueAsGuest: () => void;
   error: string | null;
   signInWithGoogle: () => Promise<void>;
   signInWithEmail: (email: string, pass: string) => Promise<void>;
@@ -49,6 +51,7 @@ interface AuthContextType {
 }
 
 const CACHE_PROFILE_KEY = 'manabu_auth_profile';
+const GUEST_FLAG_KEY = 'manabu_guest_mode';
 
 function getInitialProfile(): UserProfile | null {
   if (typeof window === 'undefined') return null;
@@ -67,6 +70,17 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState<boolean>(() => !getInitialProfile());
   const [error, setError] = useState<string | null>(null);
+  const [isGuest, setIsGuest] = useState(false);
+
+  useEffect(() => {
+    // Read after mount so server and first client render match.
+    setIsGuest(localStorage.getItem(GUEST_FLAG_KEY) === '1');
+  }, []);
+
+  const continueAsGuest = useCallback(() => {
+    localStorage.setItem(GUEST_FLAG_KEY, '1');
+    setIsGuest(true);
+  }, []);
 
   const clearError = useCallback(() => setError(null), []);
 
@@ -214,6 +228,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signOut = async () => {
     setError(null);
     try {
+      localStorage.removeItem(GUEST_FLAG_KEY);
+      setIsGuest(false);
       await fbSignOut(firebaseAuth);
       setUser(null);
       setProfile(null);
@@ -230,6 +246,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         user,
         profile,
         loading,
+        isGuest,
+        continueAsGuest,
         error,
         signInWithGoogle,
         signInWithEmail,
