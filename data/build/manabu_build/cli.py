@@ -46,7 +46,7 @@ def _draft(args: argparse.Namespace) -> int:
     from .drafting.tasks import draft_grammar, draft_mnemonics
 
     try:
-        count = draft_grammar(args.limit) if args.what == "grammar" else draft_mnemonics((5,), args.limit)
+        count = draft_grammar(args.limit) if args.what == "grammar" else draft_mnemonics(tuple(args.levels), args.limit)
     except DraftingUnavailable as error:
         print(f"error: {error}")
         return 1
@@ -78,6 +78,7 @@ def main(argv: list[str]) -> int:
     draft = commands.add_parser("draft", help="draft grammar explanations or kanji mnemonics with the local oMLX model")
     draft.add_argument("what", choices=["grammar", "mnemonics"])
     draft.add_argument("--limit", type=int, default=None)
+    draft.add_argument("--levels", type=int, nargs="+", default=[5, 4], help="kanji JLPT levels for mnemonics")
     draft.set_defaults(handler=_draft)
     args = parser.parse_args(argv)
     return args.handler(args)
