@@ -1,0 +1,30 @@
+{
+  "name": "Manabu",
+  "identifier": "com.manabu.app.source",
+  "subtitle": "Japanese from first kana to JLPT N1",
+  "sourceURL": "https://raw.githubusercontent.com/addynoven/manabu/master/altstore/apps.json",
+  "apps": [
+    {
+      "name": "Manabu",
+      "bundleIdentifier": "com.manabu.app",
+      "developerName": "addynoven",
+      "subtitle": "Master Japanese, N5 to N1",
+      "localizedDescription": "Offline-first Japanese study app: 30-unit curriculum, stroke tracing, FSRS spaced repetition, arcade games and PvP duels.",
+      "iconURL": "https://raw.githubusercontent.com/addynoven/manabu/master/mobile/assets/images/icon.png",
+      "tintColor": "C94B4B",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "buildVersion": "1",
+          "date": "2026-12-18",
+          "downloadURL": "https://github.com/addynoven/manabu/releases/download/v1.0.0/manabu-unsigned.ipa",
+          "size": 28126759,
+          "sha256": "5d9cfdc9f00650437e9f36b8bcf4dc9499b24fc3f4b8f4849bf2740569e81bf0",
+          "minOSVersion": "16.4"
+        }
+      ],
+      "appPermissions": { "entitlements": [], "privacy": {} }
+    }
+  ],
+  "news": []
+}
