@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, useCallback } from 'react';
-import { duelClient, DuelGameType } from '@/features/duels/repositories/duelClient';
+import { duelClient, DuelGameType } from '@/features/duels';
 import { Zap, Layers, MessageSquare, Swords, Bot, UserPlus, RefreshCw, X, Shield } from 'lucide-react';
 import type { ApiResponse } from '@/core/api/httpClient';
 

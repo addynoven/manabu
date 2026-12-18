@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { StitchHeader } from '@/core/components/StitchHeader';
+import { StitchHeader } from '@/features/shell';
 import { AuthGate } from '@/features/auth';
 import { speakJapanese } from '@/features/content';
 import rawVocab from '@/data/vocab_n5.json';
@@ -33,7 +33,7 @@ export function CramScreen() {
   const [activeDeck, setActiveDeck] = useState<CramItem[]>([]);
 
   const startCramSession = () => {
-    let pool = allCramItems;
+    const pool = allCramItems;
     const shuffled = [...pool].sort(() => 0.5 - Math.random());
     const selected = shuffled.slice(0, sessionSize);
     setActiveDeck(selected);

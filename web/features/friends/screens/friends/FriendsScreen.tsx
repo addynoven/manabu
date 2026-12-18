@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
-import { StitchHeader } from '@/core/components/StitchHeader';
+import { StitchHeader } from '@/features/shell';
 import { AuthGate, useAuth } from '@/features/auth';
 import { fetchWithAuth } from '@/core/api/httpClient';
 import { RefreshCw, Trophy, Users } from 'lucide-react';

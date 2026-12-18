@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { StitchHeader } from '@/core/components/StitchHeader';
+import { StitchHeader } from '@/features/shell';
 import { conjugate, type ConjugateResult } from '../../engine/conjugate';
 import {
   ConjugatorHeaderSearch,

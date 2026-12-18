@@ -495,7 +495,7 @@ export async function getDuelState(
   const opponentUid = isPlayerA ? updated.b : updated.a;
 
   const opponentSeen = await valkey.exists(`manabu:seen:${opponentUid}`);
-  let opponentGone = updated.status === 'live' && opponentSeen === 0;
+  const opponentGone = updated.status === 'live' && opponentSeen === 0;
 
   if (opponentGone && updated.status === 'live') {
     const disconnectKey = `manabu:match:${id}:disconnect:${opponentUid}`;

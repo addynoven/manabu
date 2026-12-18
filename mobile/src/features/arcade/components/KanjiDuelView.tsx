@@ -80,9 +80,9 @@ export function KanjiDuelView({
 
   // Timers and Animation refs
   const roundStartTimeRef = useRef<number>(0);
-  const botTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const nextRoundTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const introTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const botTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const nextRoundTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const introTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const [timerAnim] = useState(() => new Animated.Value(1));
   const [slashAnim] = useState(() => new Animated.Value(0));

@@ -94,7 +94,7 @@ export function KanaRainView({ onClose }: KanaRainViewProps) {
   // Refs
   const counterRef = useRef(0);
   const speedMultiplierRef = useRef(1.0);
-  const loopTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const loopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const livesRef = useRef(INITIAL_LIVES);
   livesRef.current = lives;

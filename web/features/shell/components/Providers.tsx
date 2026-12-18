@@ -1,8 +1,8 @@
 'use client';
 
 import React from 'react';
-import { AuthProvider } from '@/features/auth/hooks/useAuth';
-import { AuthGate } from '@/features/auth/components/AuthGate';
+import { AuthProvider } from '@/features/auth';
+import { AuthGate } from '@/features/auth';
 import { StatusBanner } from './StatusBanner';
 import { ErrorBoundary } from '@/core/errors/ErrorBoundary';
 

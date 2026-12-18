@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { StitchHeader } from '@/core/components/StitchHeader';
+import { StitchHeader } from '@/features/shell';
 import { HIRAGANA_DATA, KATAKANA_DATA, KanaItem, speakJapanese } from '../../models/kana';
 import { useKanaProgress } from '../../hooks/useKanaProgress';
 import { KanaHeader, KanaGojuonMatrix, KanaDetailPanel } from './components';

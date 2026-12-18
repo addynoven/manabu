@@ -3,8 +3,8 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useAuth } from '@/features/auth/hooks/useAuth';
-import { AuthModal } from '@/features/auth/components/AuthModal';
+import { useAuth } from '@/features/auth';
+import { AuthModal } from '@/features/auth';
 
 interface StitchHeaderProps {
   onSearchClick?: () => void;

@@ -2,8 +2,8 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { useSearchParams } from 'next/navigation';
-import { StitchHeader } from '@/core/components/StitchHeader';
-import { AuthGate } from '@/features/auth/components/AuthGate';
+import { StitchHeader } from '@/features/shell';
+import { AuthGate } from '@/features/auth';
 import { BattleLobbyModalWeb } from '../../components/BattleLobbyModalWeb';
 import { ShiritoriArenaWeb } from '../../components/ShiritoriArenaWeb';
 import { KarutaBattleWeb } from '../../components/KarutaBattleWeb';
@@ -13,7 +13,7 @@ import { KanaSnakeWeb } from '../../components/KanaSnakeWeb';
 import { KanaCatchWeb } from '../../components/KanaCatchWeb';
 import { BushidoSurvivalWeb } from '../../components/BushidoSurvivalWeb';
 import { DailyGauntletWeb } from '../../components/DailyGauntletWeb';
-import { DuelGameType } from '@/features/duels/repositories/duelClient';
+import { DuelGameType } from '@/features/duels';
 import { ArcadeHeaderRibbon, ArcadeGameCatalog } from './components';
 
 type ActiveGame =
