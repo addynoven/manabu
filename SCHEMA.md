@@ -1,6 +1,6 @@
 # 🏛️ Manabu Production PostgreSQL & Valkey Database Schema
 
-This document details the live production database schema running on **Aiven PostgreSQL** (`manabu` schema) and **Valkey / Redis** for real-time PvP matchmaking.
+This document details the live production database schema running on **PostgreSQL** (Neon in production) (`manabu` schema) and **Valkey / Redis** for real-time PvP matchmaking.
 
 ---
 
