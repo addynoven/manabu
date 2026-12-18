@@ -1,7 +1,6 @@
 import React, { useState } from 'react';
 import {
   ScrollView,
-  StyleSheet,
   Switch,
   Text,
   Pressable,
@@ -10,10 +9,11 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { Palette, Volume2, X } from 'lucide-react-native';
-import { radii, shadows, spacing } from '../../../core/theme';
 import { useAppTheme } from '../../../core/theme/useThemeStore';
 import { config } from '../../../core/config';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { ToolsReferenceSection } from '../components/ToolsReferenceSection';
+import { styles } from '../components/settingsStyles';
 import { BackupRestoreCard } from '../components/BackupRestoreCard';
 import { ThemeSelectorModal } from '../components/ThemeSelectorModal';
 import { speakJapanese } from '../../../core/audio/tts';
@@ -418,119 +418,8 @@ export function SettingsScreen({ onClose }: SettingsScreenProps = {}) {
           </View>
         </View>
 
-        {/* Tools & Reference */}
-        <Text style={[styles.sectionHeader, { color: colors.textSecondary }]}>
-          Tools & Reference
-        </Text>
-        <View
-          style={[
-            styles.card,
-            {
-              backgroundColor: colors.surface,
-              borderColor: colors.border,
-            },
-          ]}
-        >
-          <Pressable
-            style={styles.row}
-            onPress={() => router.push('/academy')}
-          >
-            <View style={styles.rowText}>
-              <Text style={[styles.rowLabel, { color: colors.textPrimary }]}>
-                📚 Kana Academy & Guides (学堂)
-              </Text>
-              <Text style={[styles.rowSub, { color: colors.textSecondary }]}>
-                5 comprehensive guides: Hiragana, Katakana, Kanji & Particles
-              </Text>
-            </View>
-            <Text style={[styles.chevron, { color: colors.textMuted }]}>›</Text>
-          </Pressable>
+        <ToolsReferenceSection />
 
-          <View style={[styles.separator, { backgroundColor: colors.border }]} />
-
-          <Pressable
-            style={styles.row}
-            onPress={() => router.push('/resources')}
-          >
-            <View style={styles.rowText}>
-              <Text style={[styles.rowLabel, { color: colors.textPrimary }]}>
-                🌐 Resource Vault (推薦集)
-              </Text>
-              <Text style={[styles.rowSub, { color: colors.textSecondary }]}>
-                25+ verified apps, textbooks, podcasts & immersion tools
-              </Text>
-            </View>
-            <Text style={[styles.chevron, { color: colors.textMuted }]}>›</Text>
-          </Pressable>
-
-          <View style={[styles.separator, { backgroundColor: colors.border }]} />
-
-          <Pressable
-            style={styles.row}
-            onPress={() => router.push('/cloze')}
-          >
-            <View style={styles.rowText}>
-              <Text style={[styles.rowLabel, { color: colors.textPrimary }]}>
-                穴 Cloze Grammar Drills (穴埋め)
-              </Text>
-              <Text style={[styles.rowSub, { color: colors.textSecondary }]}>
-                Contextual sentence completion & particle practice
-              </Text>
-            </View>
-            <Text style={[styles.chevron, { color: colors.textMuted }]}>›</Text>
-          </Pressable>
-
-          <View style={[styles.separator, { backgroundColor: colors.border }]} />
-
-          <Pressable
-            style={styles.row}
-            onPress={() => router.push('/conjugator')}
-          >
-            <View style={styles.rowText}>
-              <Text style={[styles.rowLabel, { color: colors.textPrimary }]}>
-                🎌 Verb Conjugator (活用形)
-              </Text>
-              <Text style={[styles.rowSub, { color: colors.textSecondary }]}>
-                Search & drill 30+ Japanese verb forms
-              </Text>
-            </View>
-            <Text style={[styles.chevron, { color: colors.textMuted }]}>›</Text>
-          </Pressable>
-
-          <View style={[styles.separator, { backgroundColor: colors.border }]} />
-
-          <Pressable
-            style={styles.row}
-            onPress={() => router.push('/arcade')}
-          >
-            <View style={styles.rowText}>
-              <Text style={[styles.rowLabel, { color: colors.textPrimary }]}>
-                🎮 Arcade & Zen Pavilion (遊楽道場)
-              </Text>
-              <Text style={[styles.rowSub, { color: colors.textSecondary }]}>
-                Zen Breathing, Kana Wordle, Memory Tiles & Kana Rain
-              </Text>
-            </View>
-            <Text style={[styles.chevron, { color: colors.textMuted }]}>›</Text>
-          </Pressable>
-
-          <View style={[styles.separator, { backgroundColor: colors.border }]} />
-
-          <Pressable
-            style={styles.row}
-            onPress={() => router.push('/dev-cards')}
-          >
-            <View style={styles.rowText}>
-              <Text style={[styles.rowLabel, { color: colors.primary }]}>
-                🧪 Dev Cards Gallery (カードプレビュー)
-              </Text>
-              <Text style={[styles.rowSub, { color: colors.textSecondary }]}>
-                Live gallery of all Correct & Incorrect evaluation cards
-              </Text>
-            </View>
-            <Text style={[styles.chevron, { color: colors.primary }]}>›</Text>
-          </Pressable>
-        </View>
 
         {/* Data Management */}
         <Text style={[styles.sectionHeader, { color: colors.textSecondary }]}>
@@ -604,147 +493,3 @@ export function SettingsScreen({ onClose }: SettingsScreenProps = {}) {
   );
 }
 
-const styles = StyleSheet.create({
-  safeArea: {
-    flex: 1,
-  },
-  header: {
-    paddingHorizontal: spacing.base,
-    paddingTop: spacing.xs,
-    paddingBottom: spacing.sm,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  closeBtn: {
-    width: 36,
-    height: 36,
-    borderRadius: radii.full,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '700',
-  },
-  content: {
-    paddingHorizontal: spacing.base,
-    paddingBottom: spacing.xxl,
-    gap: spacing.md,
-  },
-  sectionHeader: {
-    fontSize: 13,
-    fontWeight: '700',
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-    marginTop: spacing.sm,
-  },
-  card: {
-    borderRadius: radii.xl,
-    paddingHorizontal: spacing.base,
-    paddingVertical: spacing.xs,
-    borderWidth: 1,
-    ...shadows.sm,
-  },
-  row: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: spacing.md,
-  },
-  themeInfoLeft: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    flex: 1,
-    gap: spacing.sm,
-  },
-  themeIconBox: {
-    width: 36,
-    height: 36,
-    borderRadius: radii.md,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  themePill: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingHorizontal: spacing.sm,
-    paddingVertical: 6,
-    borderRadius: radii.full,
-    borderWidth: 1,
-    borderColor: 'rgba(0,0,0,0.06)',
-  },
-  colorDot: {
-    width: 10,
-    height: 10,
-    borderRadius: radii.full,
-  },
-  themePillText: {
-    fontSize: 13,
-    fontWeight: '700',
-  },
-  speedRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingVertical: spacing.md,
-  },
-  pillGroup: {
-    flexDirection: 'row',
-    gap: 6,
-  },
-  ratePill: {
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: radii.md,
-    borderWidth: 1,
-  },
-  ratePillText: {
-    fontSize: 12,
-    fontWeight: '700',
-  },
-  testVoiceRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: spacing.sm,
-    paddingVertical: spacing.md,
-    justifyContent: 'center',
-  },
-  testVoiceText: {
-    fontSize: 14,
-    fontWeight: '600',
-  },
-  rowText: {
-    flex: 1,
-    paddingRight: spacing.md,
-  },
-  rowLabel: {
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  rowSub: {
-    fontSize: 13,
-    marginTop: 2,
-  },
-  separator: {
-    height: 1,
-  },
-  infoRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    paddingVertical: spacing.md,
-  },
-  infoLabel: {
-    fontSize: 15,
-  },
-  infoValue: {
-    fontSize: 15,
-    fontWeight: '600',
-  },
-  chevron: {
-    fontSize: 22,
-    fontWeight: '300',
-    marginLeft: spacing.sm,
-  },
-});
