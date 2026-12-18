@@ -54,6 +54,14 @@ def _draft(args: argparse.Namespace) -> int:
     return 0
 
 
+def _attribution(_: argparse.Namespace) -> int:
+    from .attribution import write_all
+
+    write_all()
+    print("wrote data/ATTRIBUTION.md and web credits data")
+    return 0
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser(prog="build.py")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -65,6 +73,8 @@ def main(argv: list[str]) -> int:
     bundles.set_defaults(handler=_bundles)
     curriculum = commands.add_parser("curriculum", help="regenerate data/units from bundles")
     curriculum.set_defaults(handler=_curriculum)
+    attribution = commands.add_parser("attribution", help="regenerate ATTRIBUTION.md and web credits data")
+    attribution.set_defaults(handler=_attribution)
     draft = commands.add_parser("draft", help="draft grammar explanations or kanji mnemonics with the local oMLX model")
     draft.add_argument("what", choices=["grammar", "mnemonics"])
     draft.add_argument("--limit", type=int, default=None)

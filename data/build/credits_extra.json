@@ -1,0 +1,38 @@
+{
+  "$comment": "Credits for content that is not a downloaded source: project-authored data and the Reader. Reader story sources must be listed in readerSources.",
+  "projectWorks": [
+    {
+      "id": "grammar-points",
+      "name": "Manabu grammar points (N5 to N3)",
+      "licence": "MIT",
+      "licenceUrl": "https://opensource.org/license/mit",
+      "attribution": "The grammar point list (data/grammar/points.json) is curated by the Manabu project. Explanations are drafted with a locally run language model and marked draft until a person reviews them. Every example sentence is a real Tatoeba sentence credited below.",
+      "homepage": "https://github.com/addynoven/manabu",
+      "usedFor": "Grammar patterns, formation notes and explanations"
+    },
+    {
+      "id": "kanji-mnemonics",
+      "name": "Manabu kanji mnemonics",
+      "licence": "MIT",
+      "licenceUrl": "https://opensource.org/license/mit",
+      "attribution": "Mnemonic drafts are written with a locally run language model from the KRADFILE component breakdown and stay marked draft until reviewed.",
+      "homepage": "https://github.com/addynoven/manabu",
+      "usedFor": "Kanji memory aids"
+    }
+  ],
+  "readerSources": {
+    "Tatoeba (CC BY 2.0 FR)": "tatoeba",
+    "Aozora Bunko (public domain)": "aozora-bunko"
+  },
+  "readerCredits": {
+    "aozora-bunko": {
+      "id": "aozora-bunko",
+      "name": "Aozora Bunko",
+      "licence": "Public domain",
+      "licenceUrl": "https://www.aozora.gr.jp/guide/aozora_bunko_guide.html",
+      "attribution": "Reader passages taken from Aozora Bunko texts whose authors' copyright has expired. Each story names its author and work.",
+      "homepage": "https://www.aozora.gr.jp/",
+      "usedFor": "Graded Reader passages"
+    }
+  }
+}
