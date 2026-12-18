@@ -166,7 +166,7 @@ export function SettingsScreen() {
                     }`}
                   >
                     <div className="flex items-center gap-3">
-                      <Volume2 size={18} className="text-emerald-400" />
+                      <Volume2 size={18} className="text-success" />
                       <span className="text-sm font-medium">Audio Speech Synthesis</span>
                     </div>
                   </button>

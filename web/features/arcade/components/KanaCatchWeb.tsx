@@ -215,7 +215,7 @@ export function KanaCatchWeb({ onExit }: KanaCatchWebProps) {
             onChange={e => setUseMyCards(e.target.value === 'mine')}
             disabled={isPlaying}
             aria-label="Catch word source"
-            className="bg-[#051b22] border border-[#17424f] rounded-xl px-3 py-1.5 text-xs text-[#c1d0d6] font-bold focus:outline-none"
+            className="bg-background-canvas border border-border-hairline rounded-xl px-3 py-1.5 text-xs text-text-soft font-bold focus:outline-none"
           >
             <option value="kana">あ Kana</option>
             <option value="mine">My due cards</option>

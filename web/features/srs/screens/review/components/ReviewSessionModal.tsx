@@ -47,7 +47,7 @@ interface ReviewSessionModalProps {
 const GRADE_STYLES: Record<SrsGrade, string> = {
   1: 'bg-red-950/40 hover:bg-red-950/70 border-red-500/40 text-red-300',
   2: 'bg-amber-950/40 hover:bg-amber-950/70 border-amber-500/40 text-amber-300',
-  3: 'bg-emerald-950/40 hover:bg-emerald-950/70 border-emerald-500/40 text-emerald-300',
+  3: 'bg-success/40 hover:bg-success/70 border-success/40 text-success',
   4: 'bg-sky-950/40 hover:bg-sky-950/70 border-sky-500/40 text-sky-300',
 };
 
@@ -154,7 +154,7 @@ export function ReviewSessionModal({
             <h3 className="text-2xl font-black text-white">SRS Review Complete!</h3>
             <p className="text-xs text-text-soft max-w-sm mx-auto">
               You reviewed all due items:{' '}
-              <span className="font-bold text-emerald-400">{sessionResults.correct} recalled</span> and{' '}
+              <span className="font-bold text-success">{sessionResults.correct} recalled</span> and{' '}
               <span className="font-bold text-primary">{sessionResults.incorrect} to see again</span>.
             </p>
             <button

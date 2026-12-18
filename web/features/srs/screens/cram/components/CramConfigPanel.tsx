@@ -102,7 +102,7 @@ export function CramConfigPanel({
             </div>
             <div className="flex justify-between py-2 border-b border-border-hairline">
               <span className="text-text-secondary">SRS Impact</span>
-              <span className="text-emerald-400 font-bold">Zero (Isolated)</span>
+              <span className="text-success font-bold">Zero (Isolated)</span>
             </div>
           </div>
         </div>

@@ -6,16 +6,16 @@ interface CreditSourceCardProps {
 
 export function CreditSourceCard({ source }: CreditSourceCardProps) {
   return (
-    <li className="rounded-xl border border-[#17424f] bg-[#00161e] p-5 space-y-2">
-      <h2 className="text-lg font-bold text-[#f0f0f0]">{source.name}</h2>
-      <p className="text-sm text-[#8fa2aa]">Used for: {source.usedFor}</p>
-      <p className="text-sm text-[#f0f0f0]">{source.attribution}</p>
+    <li className="rounded-xl border border-border-hairline bg-surface-container p-5 space-y-2">
+      <h2 className="text-lg font-bold text-text-primary">{source.name}</h2>
+      <p className="text-sm text-text-secondary">Used for: {source.usedFor}</p>
+      <p className="text-sm text-text-primary">{source.attribution}</p>
       <p className="text-sm">
-        <a className="text-[#38bdf8] underline" href={source.licenceUrl} rel="noopener noreferrer" target="_blank">
+        <a className="text-primary underline" href={source.licenceUrl} rel="noopener noreferrer" target="_blank">
           {source.licence}
         </a>
-        <span className="text-[#8fa2aa]"> · </span>
-        <a className="text-[#38bdf8] underline" href={source.homepage} rel="noopener noreferrer" target="_blank">
+        <span className="text-text-secondary"> · </span>
+        <a className="text-primary underline" href={source.homepage} rel="noopener noreferrer" target="_blank">
           Project page
         </a>
       </p>

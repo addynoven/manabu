@@ -257,7 +257,7 @@ export function BattleLobbyModalWeb({
           <div className="space-y-4">
             <div className="p-5 rounded-2xl bg-background-deep border border-border-hairline space-y-3">
               <span className="text-xs font-bold text-text-soft uppercase tracking-wider flex items-center gap-1.5">
-                <Bot size={14} className="text-emerald-400" /> Offline Practice Arena
+                <Bot size={14} className="text-success" /> Offline Practice Arena
               </span>
               <p className="text-xs text-text-secondary">
                 Practice against authentic AI bots with adaptive reaction delays, custom mistake chances, and full TTS recitation.
@@ -265,7 +265,7 @@ export function BattleLobbyModalWeb({
 
               <button
                 onClick={() => onStartSolo(game)}
-                className="w-full py-3.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2"
+                className="w-full py-3.5 px-4 rounded-xl bg-success hover:bg-success text-xs font-black text-white transition shadow-lg shadow-emerald-950/40 flex items-center justify-center gap-2"
               >
                 <Bot size={16} /> Start Solo Game vs Bot
               </button>

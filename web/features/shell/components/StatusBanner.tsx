@@ -35,7 +35,7 @@ export function StatusBanner() {
   }
   if (isGuest && !user) {
     return (
-      <div role="status" className="w-full bg-[#0f3e4f] text-[#cfe3ea] text-xs px-4 py-2 text-center">
+      <div role="status" className="w-full bg-surface-muted text-text-soft text-xs px-4 py-2 text-center">
         Guest mode: learning pages work, but progress, reviews and friends need an account.
       </div>
     );

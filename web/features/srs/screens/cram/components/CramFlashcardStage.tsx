@@ -67,7 +67,7 @@ export function CramFlashcardStage({
         {showAnswer ? (
           <div className="p-6 bg-background-deep border border-border-hairline rounded-2xl space-y-2 animate-in fade-in">
             <span className="text-xs uppercase font-mono text-text-muted block">Definition</span>
-            <p className="text-xl font-bold text-emerald-400">{currentItem.meaning}</p>
+            <p className="text-xl font-bold text-success">{currentItem.meaning}</p>
           </div>
         ) : (
           <button
@@ -88,7 +88,7 @@ export function CramFlashcardStage({
             </button>
             <button
               onClick={() => onScore(true)}
-              className="px-6 py-2.5 bg-emerald-950/60 border border-emerald-800 hover:bg-emerald-900/80 text-emerald-300 font-bold rounded-xl text-sm transition flex items-center gap-2"
+              className="px-6 py-2.5 bg-success/60 border border-success hover:bg-success/80 text-success font-bold rounded-xl text-sm transition flex items-center gap-2"
             >
               <CheckCircle2 size={16} /> Got It!
             </button>

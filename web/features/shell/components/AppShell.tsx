@@ -202,7 +202,7 @@ export function AppShell({ children }: AppShellProps) {
                 >
                   <span className="text-text-muted">CODE:</span>
                   <span className="font-bold text-amber-400">{profile.friendCode}</span>
-                  {copiedCode ? <Check size={12} className="text-emerald-400" /> : <Copy size={12} className="text-text-secondary" />}
+                  {copiedCode ? <Check size={12} className="text-success" /> : <Copy size={12} className="text-text-secondary" />}
                 </button>
               )}
             </div>
@@ -284,7 +284,7 @@ export function AppShell({ children }: AppShellProps) {
                 className="flex items-center gap-1.5 px-2 py-0.5 bg-surface-muted hover:bg-border-hairline rounded-md text-[11px] font-mono font-bold text-amber-400 transition"
               >
                 <span>{profile.friendCode}</span>
-                {copiedCode ? <Check size={11} className="text-emerald-400" /> : <Copy size={11} className="text-text-secondary" />}
+                {copiedCode ? <Check size={11} className="text-success" /> : <Copy size={11} className="text-text-secondary" />}
               </button>
             </div>
           ) : !user ? (
@@ -326,10 +326,10 @@ export function AppShell({ children }: AppShellProps) {
         <div className="bg-gradient-to-br from-neutral-900 to-neutral-950 border border-border-hairline/80 rounded-2xl p-5 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
-              <RefreshCw size={18} className="text-emerald-400" />
+              <RefreshCw size={18} className="text-success" />
               <h4 className="text-xs font-bold uppercase tracking-wider text-text-soft">SRS Spaced Reviews</h4>
             </div>
-            <span className="text-xs bg-emerald-950 border border-emerald-800 text-emerald-400 px-2 py-0.5 rounded-full font-bold">
+            <span className="text-xs bg-success border border-success text-success px-2 py-0.5 rounded-full font-bold">
               3 Due Now
             </span>
           </div>
@@ -339,7 +339,7 @@ export function AppShell({ children }: AppShellProps) {
           <Link
             href="/review"
             prefetch={true}
-            className="block text-center w-full bg-emerald-600 hover:bg-emerald-500 text-white font-semibold py-2 rounded-xl text-xs transition shadow-lg shadow-emerald-950/40"
+            className="block text-center w-full bg-success hover:bg-success text-white font-semibold py-2 rounded-xl text-xs transition shadow-lg shadow-emerald-950/40"
           >
             Start Review Drill (3)
           </Link>

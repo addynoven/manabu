@@ -197,7 +197,7 @@ export function KarutaBattleWeb({ onExit }: KarutaBattleWebProps) {
         <div className="flex items-center gap-6 border-t md:border-t-0 md:border-l border-border-hairline pt-3 md:pt-0 md:pl-6">
           <div className="text-center">
             <div className="text-[10px] text-text-secondary font-bold uppercase">You</div>
-            <div className="text-2xl font-black text-emerald-400 font-mono">{playerScore}</div>
+            <div className="text-2xl font-black text-success font-mono">{playerScore}</div>
           </div>
           <div className="text-sm font-bold text-text-faint">VS</div>
           <div className="text-center">

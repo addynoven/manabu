@@ -16,11 +16,11 @@ const FIELDS: Array<{ key: keyof SrsSettings; label: string; hint: string }> = [
 
 export function SrsSettingsPanel({ settings, onChange }: SrsSettingsPanelProps) {
   return (
-    <section aria-label="Study settings" className="bg-[#0a3240]/60 border border-[#17424f] rounded-2xl p-4">
+    <section aria-label="Study settings" className="bg-surface-base/60 border border-border-hairline rounded-2xl p-4">
       <h3 className="text-sm font-bold text-white mb-3">Study settings</h3>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
         {FIELDS.map(({ key, label, hint }) => (
-          <label key={key} className="flex flex-col gap-1 text-xs text-[#c1d0d6]">
+          <label key={key} className="flex flex-col gap-1 text-xs text-text-soft">
             <span className="font-semibold">{label}</span>
             <input
               type="number"
@@ -31,9 +31,9 @@ export function SrsSettingsPanel({ settings, onChange }: SrsSettingsPanelProps) 
                 const value = event.target.valueAsNumber;
                 if (Number.isFinite(value)) onChange({ ...settings, [key]: value });
               }}
-              className="bg-[#051b22] border border-[#17424f] rounded-lg px-3 py-2 text-white font-mono"
+              className="bg-background-canvas border border-border-hairline rounded-lg px-3 py-2 text-white font-mono"
             />
-            <span className="text-[10px] text-[#627780]">{hint}</span>
+            <span className="text-[10px] text-text-muted">{hint}</span>
           </label>
         ))}
       </div>

@@ -343,7 +343,7 @@ export function FsrsRetentionGraph({
       {/* Footer Banner */}
       <div className="pt-3 border-t border-border-hairline flex items-center justify-between text-xs text-text-secondary">
         <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-emerald-400" />
+          <ShieldCheck className="w-4 h-4 text-success" />
           <span>FSRS-6 automatically schedules reviews before retention drops below 90%</span>
         </div>
       </div>

@@ -210,7 +210,7 @@ export function ArcadeGameCatalog({
                 onClick={() => onOpenSolo('kanaSnake')}
                 className="w-full py-2.5 rounded-xl bg-surface-muted hover:bg-border-hairline text-text-primary font-bold text-xs transition border border-border-hairline flex items-center justify-center gap-2"
               >
-                <Gamepad2 size={14} className="text-emerald-400" />
+                <Gamepad2 size={14} className="text-success" />
                 <span>Play Kana Snake</span>
               </button>
             </div>

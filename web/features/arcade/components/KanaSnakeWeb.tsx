@@ -156,7 +156,7 @@ export function KanaSnakeWeb({ onExit }: KanaSnakeWebProps) {
       {/* Top Header */}
       <div className="flex items-center justify-between bg-surface-base border border-border-hairline p-4 rounded-2xl">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">
+          <div className="w-10 h-10 rounded-xl bg-success/20 text-success flex items-center justify-center font-bold text-lg">
             🐍
           </div>
           <div>
@@ -206,7 +206,7 @@ export function KanaSnakeWeb({ onExit }: KanaSnakeWebProps) {
             </p>
             <button
               onClick={startGame}
-              className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition shadow-lg shadow-emerald-950/40"
+              className="px-6 py-3 rounded-xl bg-success hover:bg-success text-xs font-black text-white transition shadow-lg shadow-emerald-950/40"
             >
               Start Game
             </button>
@@ -220,7 +220,7 @@ export function KanaSnakeWeb({ onExit }: KanaSnakeWebProps) {
             <p className="text-xs text-text-secondary">Final Score: {score} pts</p>
             <button
               onClick={startGame}
-              className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition flex items-center gap-2 mx-auto shadow-lg shadow-emerald-950/40"
+              className="px-6 py-3 rounded-xl bg-success hover:bg-success text-xs font-black text-white transition flex items-center gap-2 mx-auto shadow-lg shadow-emerald-950/40"
             >
               <RotateCcw size={15} /> Play Again
             </button>
@@ -243,8 +243,8 @@ export function KanaSnakeWeb({ onExit }: KanaSnakeWebProps) {
               const isFood = food.x === x && food.y === y;
 
               let cellStyle = 'bg-background-deep';
-              if (isHead) cellStyle = 'bg-emerald-500 rounded-sm shadow-sm shadow-emerald-500/50';
-              else if (isBody) cellStyle = 'bg-emerald-700/80 rounded-sm';
+              if (isHead) cellStyle = 'bg-success rounded-sm shadow-sm shadow-emerald-500/50';
+              else if (isBody) cellStyle = 'bg-success/80 rounded-sm';
               else if (isFood) cellStyle = 'bg-amber-500/20 border border-amber-500/60 animate-pulse';
 
               return (

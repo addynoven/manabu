@@ -262,7 +262,7 @@ export function BushidoSurvivalWeb({ onExit }: BushidoSurvivalWebProps) {
 
                 let btnStyle = 'bg-surface-base hover:bg-surface-muted border-border-hairline text-white';
                 if (selectedOption) {
-                  if (isCorrect) btnStyle = 'bg-emerald-600 border-emerald-500 text-white';
+                  if (isCorrect) btnStyle = 'bg-success border-success text-white';
                   else if (isSelected) btnStyle = 'bg-primary-container border-red-500 text-white';
                   else btnStyle = 'bg-background-deep border-border-hairline text-text-faint';
                 }

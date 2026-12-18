@@ -215,11 +215,11 @@ export function KanjiDuelWeb({ onExit }: KanjiDuelWebProps) {
                 </span>
               )}
             </span>
-            <span className="font-mono font-bold text-emerald-400">{playerHp} / 1000 HP</span>
+            <span className="font-mono font-bold text-success">{playerHp} / 1000 HP</span>
           </div>
           <div className="w-full bg-background-deep h-3 rounded-full overflow-hidden border border-border-hairline">
             <div
-              className="bg-emerald-500 h-full transition-all duration-300 ease-out"
+              className="bg-success h-full transition-all duration-300 ease-out"
               style={{ width: `${(playerHp / 1000) * 100}%` }}
             />
           </div>
@@ -284,7 +284,7 @@ export function KanjiDuelWeb({ onExit }: KanjiDuelWebProps) {
                 let btnStyle = 'bg-surface-base hover:bg-surface-muted border-border-hairline text-white';
                 if (answered) {
                   if (isCorrect) {
-                    btnStyle = 'bg-emerald-600 border-emerald-500 text-white shadow-lg shadow-emerald-950/40';
+                    btnStyle = 'bg-success border-success text-white shadow-lg shadow-emerald-950/40';
                   } else if (isSelected) {
                     btnStyle = 'bg-primary-container border-red-500 text-white';
                   } else {

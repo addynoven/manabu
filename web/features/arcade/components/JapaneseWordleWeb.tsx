@@ -107,7 +107,7 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
       {/* Top Header */}
       <div className="flex items-center justify-between bg-surface-base border border-border-hairline p-4 rounded-2xl">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">
+          <div className="w-10 h-10 rounded-xl bg-success/20 text-success flex items-center justify-center font-bold text-lg">
             語
           </div>
           <div>
@@ -147,7 +147,7 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
                   char = Array.from(guess)[colIdx] || '';
                   const status = evaluation?.[colIdx]?.status;
                   if (status === 'correct') {
-                    tileStyle = 'bg-emerald-600 border-emerald-500 text-white shadow-md shadow-emerald-950/40';
+                    tileStyle = 'bg-success border-success text-white shadow-md shadow-emerald-950/40';
                   } else if (status === 'present') {
                     tileStyle = 'bg-amber-600 border-amber-500 text-white shadow-md shadow-amber-950/40';
                   } else {
@@ -199,7 +199,7 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
 
           <button
             onClick={startNewGame}
-            className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition flex items-center gap-2 mx-auto shadow-lg shadow-emerald-950/40"
+            className="px-6 py-3 rounded-xl bg-success hover:bg-success text-xs font-black text-white transition flex items-center gap-2 mx-auto shadow-lg shadow-emerald-950/40"
           >
             <RotateCcw size={15} /> Play Another Word
           </button>
@@ -227,7 +227,7 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
             <button
               onClick={handleSubmit}
               disabled={Array.from(currentGuess).length !== wordLength}
-              className="py-2.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-xs font-black text-white transition flex items-center gap-1.5"
+              className="py-2.5 px-6 rounded-xl bg-success hover:bg-success disabled:opacity-40 text-xs font-black text-white transition flex items-center gap-1.5"
             >
               <Check size={14} /> Enter
             </button>

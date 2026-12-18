@@ -338,8 +338,8 @@ export function ShiritoriArenaWeb({
                 {isMultiplayer ? (duelState?.opponent?.displayName || 'Opponent') : 'しりとり • Shiritori Arena'}
               </h1>
               {isMultiplayer && (
-                <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/20 text-emerald-400 border border-emerald-500/40">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" /> Live Duel
+                <span className="flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-success/20 text-success border border-success/40">
+                  <span className="w-1.5 h-1.5 rounded-full bg-success animate-pulse" /> Live Duel
                 </span>
               )}
             </div>
@@ -377,7 +377,7 @@ export function ShiritoriArenaWeb({
       <div
         className={`border p-4 rounded-xl flex items-center justify-between transition-colors ${
           (isMultiplayer ? isMyTurnPvP : currentTurn === 'player')
-            ? 'bg-emerald-950/20 border-emerald-500/50 shadow-lg shadow-emerald-950/30'
+            ? 'bg-success/20 border-success/50 shadow-lg shadow-emerald-950/30'
             : 'bg-gradient-to-r from-neutral-950 via-neutral-900 to-neutral-950 border-border-hairline'
         }`}
       >
@@ -385,7 +385,7 @@ export function ShiritoriArenaWeb({
           <div
             className={`w-3.5 h-3.5 rounded-full ${
               (isMultiplayer ? isMyTurnPvP : currentTurn === 'player')
-                ? 'bg-emerald-500 animate-pulse'
+                ? 'bg-success animate-pulse'
                 : 'bg-amber-500'
             }`}
           />
@@ -393,7 +393,7 @@ export function ShiritoriArenaWeb({
             <div className="text-xs font-bold text-text-secondary uppercase tracking-wider">Turn Status</div>
             <div className="text-sm font-black text-white">
               {(isMultiplayer ? isMyTurnPvP : currentTurn === 'player') ? (
-                <span className="text-emerald-400 font-black">🎯 YOUR TURN</span>
+                <span className="text-success font-black">🎯 YOUR TURN</span>
               ) : (
                 <span className="text-amber-400">
                   ⏳ Waiting for {isMultiplayer ? (duelState?.opponent?.displayName || 'Opponent') : botProfile.name}...
@@ -518,7 +518,7 @@ export function ShiritoriArenaWeb({
                 {onRematch && (
                   <button
                     onClick={onRematch}
-                    className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition flex items-center gap-2 shadow-lg shadow-emerald-950/40"
+                    className="px-6 py-3 rounded-xl bg-success hover:bg-success text-xs font-black text-white transition flex items-center gap-2 shadow-lg shadow-emerald-950/40"
                   >
                     <Swords size={15} /> Find Another Match
                   </button>

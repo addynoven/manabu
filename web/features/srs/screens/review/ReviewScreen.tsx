@@ -111,7 +111,7 @@ export function ReviewScreen() {
             onStartSession={startSession}
           />
 
-          <p className="text-xs font-mono text-[#8fa2aa]" data-testid="srs-daily-stats">
+          <p className="text-xs font-mono text-text-secondary" data-testid="srs-daily-stats">
             {streak.current}-day streak · daily goal {Math.min(goal.done, goal.goal)}/{goal.goal}
             {goal.reached ? ' ✓' : ''}
           </p>
@@ -157,7 +157,7 @@ export function ReviewScreen() {
 
             {queueLoading ? (
               <div className="p-8 text-center text-xs text-text-muted bg-surface-base/40 border border-border-hairline rounded-2xl flex items-center justify-center gap-2 font-mono">
-                <RefreshCw size={14} className="animate-spin text-emerald-400" />
+                <RefreshCw size={14} className="animate-spin text-success" />
                 <span>Loading SRS Dojo items...</span>
               </div>
             ) : (
