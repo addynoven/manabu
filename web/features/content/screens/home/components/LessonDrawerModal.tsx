@@ -1,5 +1,6 @@
 'use client';
 
+import { useEscapeToClose } from '@/core/a11y/useEscapeToClose';
 import React from 'react';
 import { UnitLesson, CurriculumUnit } from '../../../models/curriculum';
 import {
@@ -40,12 +41,13 @@ export function LessonDrawerModal({
   onLaunchEarlyUnlock,
   onInstantBypassCooldown,
 }: LessonDrawerModalProps) {
+  useEscapeToClose(onClose);
   if (!drawerLesson) return null;
 
   const isCompleted = completedLessonIds.includes(drawerLesson.lesson.id);
 
   return (
-    <div className="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Lesson options" className="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-lg w-full p-6 shadow-lift space-y-5 relative overflow-hidden">
         {/* Top Header Row */}
         <div className="flex items-start justify-between border-b border-border-hairline pb-3">
@@ -74,6 +76,7 @@ export function LessonDrawerModal({
           </div>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="p-1.5 text-text-secondary hover:text-text-primary rounded-lg bg-surface-muted hover:bg-surface-elevated border border-border-hairline transition"
           >
             <X size={16} />

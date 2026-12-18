@@ -1,5 +1,6 @@
 'use client';
 
+import { useEscapeToClose } from '@/core/a11y/useEscapeToClose';
 import React from 'react';
 import { UnitLesson, LessonExercise } from '../../../models/curriculum';
 import { speakJapanese } from '../../../models/kana';
@@ -41,15 +42,17 @@ export function ExerciseRunnerModal({
   onCheckAnswer,
   onNextExercise,
 }: ExerciseRunnerModalProps) {
+  useEscapeToClose(onClose);
   if (!activeLesson) return null;
 
   const currentExercise: LessonExercise | undefined = activeLesson.exercises[exerciseIndex];
 
   return (
-    <div className="fixed inset-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Lesson exercises" className="fixed inset-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-center p-4">
       <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-lift space-y-6 relative">
         <button
           onClick={onClose}
+          aria-label="Close"
           className="absolute top-5 right-5 p-2 text-text-secondary hover:text-text-primary bg-surface-muted border border-border-hairline rounded-lg transition"
         >
           <X size={18} />
@@ -227,6 +230,7 @@ export function ExerciseRunnerModal({
           <div className="text-center py-8 space-y-6 relative">
             <button
               onClick={onClose}
+              aria-label="Close"
               className="absolute -top-3 -right-2 p-2 text-text-secondary hover:text-text-primary bg-surface-muted border border-border-hairline rounded-lg transition"
               title="Exit Session"
             >
@@ -250,6 +254,7 @@ export function ExerciseRunnerModal({
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={onClose}
+                aria-label="Close"
                 className="w-full sm:w-auto px-8 py-3.5 bg-primary-container hover:bg-primary-hover text-text-primary rounded-xl text-xs font-bold shadow-soft shadow-red-950/50 transition flex items-center justify-center gap-2"
               >
                 <X size={16} />

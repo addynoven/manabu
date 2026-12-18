@@ -6,11 +6,10 @@ import { ArrowRight } from 'lucide-react';
 interface ReviewHeaderProps {
   dueCount: number;
   loading?: boolean;
-  onAddMoreVocab?: () => void;
   onStartSession: () => void;
 }
 
-export function ReviewHeader({ dueCount, loading = false, onAddMoreVocab, onStartSession }: ReviewHeaderProps) {
+export function ReviewHeader({ dueCount, loading = false, onStartSession }: ReviewHeaderProps) {
   return (
     <section aria-labelledby="review-heading" className="animate-rise pt-4 md:pt-8">
       <p className="mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-text-muted">
@@ -29,15 +28,6 @@ export function ReviewHeader({ dueCount, loading = false, onAddMoreVocab, onStar
           </p>
         </div>
         <div className="flex shrink-0 items-center gap-3">
-          {onAddMoreVocab && (
-            <button
-              type="button"
-              onClick={onAddMoreVocab}
-              className="press h-12 rounded-md border border-border-strong px-5 text-sm font-medium text-text-primary hover:bg-surface-muted"
-            >
-              Add 10 words
-            </button>
-          )}
           <button
             type="button"
             onClick={onStartSession}

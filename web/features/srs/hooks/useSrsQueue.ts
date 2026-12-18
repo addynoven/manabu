@@ -11,8 +11,9 @@ import {
   type SrsSettings,
   previewIntervals,
   resolveCardFace,
-  stageOfCard,
+  computeSrsStats,
   type CardFaceIndex,
+  type SrsCardPhase,
   type SrsCardRecord,
   type SrsGrade,
   type SrsSnapshot,
@@ -28,20 +29,11 @@ export interface SrsItem {
   kanji: string;
   kana: string;
   meaning: string;
-  stage: number;
+  phase: SrsCardPhase;
   dueAt: number;
   stability?: number;
   difficulty?: number;
   reps?: number;
-}
-
-export interface StageSummary {
-  apprenticeCount: number;
-  guruCount: number;
-  masterCount: number;
-  enlightenedCount: number;
-  burnedCount: number;
-  totalCards: number;
 }
 
 const EMPTY_SNAPSHOT: SrsSnapshot = { cards: [], logs: [], activityDays: [] };
@@ -53,26 +45,12 @@ function toItem(record: SrsCardRecord, faces: CardFaceIndex): SrsItem {
     kanji: face.front,
     kana: face.reading,
     meaning: face.meaning,
-    stage: stageOfCard(record.card),
+    phase: record.card.phase,
     dueAt: Date.parse(record.card.due),
     stability: record.card.stability,
     difficulty: record.card.difficulty,
     reps: record.card.reps,
   };
-}
-
-function summariseStages(items: readonly SrsItem[]): StageSummary {
-  const summary: StageSummary = {
-    apprenticeCount: 0, guruCount: 0, masterCount: 0, enlightenedCount: 0, burnedCount: 0, totalCards: items.length,
-  };
-  for (const { stage } of items) {
-    if (stage <= 4) summary.apprenticeCount += 1;
-    else if (stage <= 6) summary.guruCount += 1;
-    else if (stage === 7) summary.masterCount += 1;
-    else if (stage === 8) summary.enlightenedCount += 1;
-    else summary.burnedCount += 1;
-  }
-  return summary;
 }
 
 /** Local-first review queue: guests and signed-in users read the same IndexedDB state; signed-in users also sync. */
@@ -121,7 +99,7 @@ export function useSrsQueue() {
     return {
       dueQueue: session.map((record) => toItem(record, faces)),
       allCards,
-      stageSummary: summariseStages(allCards),
+      stats: computeSrsStats({ cards: live, logs: snapshot.logs, now: clock, offsetMinutes }),
       streak: computeStreak(snapshot.activityDays, today),
       leeches: live.filter((record) => isLeech(record.card)).map((record) => toItem(record, faces)),
       goal: dailyGoalProgress(counts.total, lessonsCompletedOn(today), settings.dailyGoal),

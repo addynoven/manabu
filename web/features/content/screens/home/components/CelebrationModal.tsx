@@ -1,5 +1,6 @@
 'use client';
 
+import { useEscapeToClose } from '@/core/a11y/useEscapeToClose';
 import React from 'react';
 import { Trophy } from 'lucide-react';
 import { CurriculumUnit } from '../../../models/curriculum';
@@ -10,10 +11,11 @@ interface CelebrationModalProps {
 }
 
 export function CelebrationModal({ celebrationUnit, onClose }: CelebrationModalProps) {
+  useEscapeToClose(onClose);
   if (!celebrationUnit) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Unit complete" className="fixed inset-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-center p-4">
       <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-md w-full p-8 text-center space-y-5 shadow-lift">
         <div className="w-16 h-16 rounded-xl bg-accent-gold-subtle border border-accent-gold/50 text-accent-gold mx-auto flex items-center justify-center text-3xl">
           <Trophy size={28} aria-hidden="true" />

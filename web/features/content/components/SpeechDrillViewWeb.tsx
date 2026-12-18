@@ -259,7 +259,7 @@ export function SpeechDrillViewWeb({
 
       {/* Error / Permission Alert */}
       {errorMessage && (
-        <div className="p-3.5 rounded-xl bg-red-950/60 border border-red-800 text-red-300 text-xs flex items-center justify-center gap-2">
+        <div role="alert" className="p-3.5 rounded-xl bg-red-950/60 border border-red-800 text-red-300 text-xs flex items-center justify-center gap-2">
           <AlertCircle size={16} className="shrink-0" />
           <span>{errorMessage}</span>
         </div>
@@ -271,6 +271,7 @@ export function SpeechDrillViewWeb({
           <div>
             <button
               onClick={handleStartSpeechToText}
+              aria-label={isListening ? 'Stop listening' : 'Start speaking'}
               className={`w-20 h-20 rounded-full mx-auto flex items-center justify-center transition-all shadow-lift ${
                 isListening
                   ? 'bg-red-500 text-text-primary animate-pulse shadow-red-950/80 scale-110'
@@ -282,6 +283,13 @@ export function SpeechDrillViewWeb({
             <span className="text-xs text-text-secondary block font-medium mt-2">
               {isListening ? 'Listening... Speak Japanese now!' : 'Tap Microphone & Speak Japanese'}
             </span>
+            <button
+              type="button"
+              onClick={handleContinueNext}
+              className="mt-3 text-xs text-text-secondary underline underline-offset-4 hover:text-text-primary"
+            >
+              Can&apos;t use a microphone? Skip this drill
+            </button>
           </div>
         ) : (
           <button

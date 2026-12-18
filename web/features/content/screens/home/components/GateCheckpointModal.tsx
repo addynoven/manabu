@@ -1,5 +1,6 @@
 'use client';
 
+import { useEscapeToClose } from '@/core/a11y/useEscapeToClose';
 import React from 'react';
 import { CurriculumUnit } from '../../../models/curriculum';
 import { Flag, X } from 'lucide-react';
@@ -17,10 +18,11 @@ export function GateCheckpointModal({
   onClose,
   onPassGate,
 }: GateCheckpointModalProps) {
+  useEscapeToClose(onClose);
   if (!gateUnit) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Revision gate" className="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
       <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-md w-full p-6 shadow-lift space-y-5">
         <div className="flex items-start justify-between border-b border-border-hairline pb-3">
           <div className="flex items-center gap-3">
@@ -34,6 +36,7 @@ export function GateCheckpointModal({
           </div>
           <button
             onClick={onClose}
+            aria-label="Close"
             className="p-1.5 text-text-secondary hover:text-text-primary rounded-lg bg-surface-muted border border-border-hairline"
           >
             <X size={16} />
