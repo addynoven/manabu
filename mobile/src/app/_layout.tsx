@@ -11,6 +11,7 @@ import { GlobalClipboardToast } from '../core/clipboard/GlobalClipboardToast';
 import { useAuthStore } from '../features/auth/store/useAuthStore';
 import { useReminderSync } from '../features/notifications/hooks/useReminderSync';
 import { initErrorReporting } from '../core/monitoring/sentry';
+import { useSrsBootstrap } from '../features/srs/hooks/useSrsBootstrap';
 import { contentSyncService } from '../core/content/contentSync.service';
 
 initErrorReporting();
@@ -39,6 +40,7 @@ function AuthNavigationGate() {
 
 export default function RootLayout() {
   useReminderSync();
+  useSrsBootstrap();
   useEffect(() => {
     // Hide splash screen after root layout mounts
     SplashScreen.hideAsync().catch(() => {});

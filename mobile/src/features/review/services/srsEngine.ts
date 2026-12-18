@@ -87,46 +87,6 @@ export const SRS_CONFIG: Record<SrsStage, SrsStageInfo> = {
 };
 
 /**
- * Calculates next SRS stage, interval, and next review ISO timestamp.
- */
-export function calculateNextSrsStep(
-  currentStage: SrsStage = 'apprentice-1',
-  isCorrect: boolean,
-  now: Date = new Date(),
-): {
-  nextStage: SrsStage;
-  intervalDays: number;
-  nextReviewAt: string;
-} {
-  const currentIndex = SRS_STAGE_ORDER.indexOf(currentStage);
-  const safeIndex = currentIndex >= 0 ? currentIndex : 0;
-
-  let nextIndex: number;
-  if (isCorrect) {
-    nextIndex = Math.min(SRS_STAGE_ORDER.length - 1, safeIndex + 1);
-  } else {
-    // If apprentice, drop back to apprentice-1
-    // If guru or above, drop back by 1 or 2 levels to reinforce
-    if (safeIndex <= 3) {
-      nextIndex = 0;
-    } else {
-      nextIndex = Math.max(0, safeIndex - 2);
-    }
-  }
-
-  const nextStage = SRS_STAGE_ORDER[nextIndex];
-  const stageInfo = SRS_CONFIG[nextStage];
-  const intervalMs = stageInfo.intervalHours * 3600 * 1000;
-  const nextReviewAt = new Date(now.getTime() + intervalMs).toISOString();
-
-  return {
-    nextStage,
-    intervalDays: stageInfo.intervalDays,
-    nextReviewAt,
-  };
-}
-
-/**
  * Determines whether a CharacterMastery item is currently due for review.
  * An item is due if:
  * 1. It has never had nextReviewAt set, but has attempts (initial state).

@@ -30,8 +30,16 @@ import {
 import {
   getStageColor,
   SRS_CONFIG,
-  calculateNextSrsStep,
 } from '../services/srsEngine';
+
+import { formatInterval } from '@manabu/core';
+
+/** Reads the interval the shared scheduler just assigned, from the mastery read model. */
+function nextReviewLabel(characterKey: string): string {
+  const dueAt = useProgressStore.getState().mastery[characterKey]?.nextReviewAt;
+  if (!dueAt) return 'soon';
+  return formatInterval(Math.max(0, Date.parse(dueAt) - Date.now()));
+}
 
 export type ReviewMode = 'daily' | 'weakness' | 'speed';
 
@@ -543,7 +551,7 @@ function ReviewSessionContent({
                   </Text>
                   <Text style={[styles.feedbackSub, { color: theme.textSecondary }]}>
                     {evaluation === 'correct'
-                      ? `Promoted to ${calculateNextSrsStep(currentItem.srsStage, true).nextStage}`
+                      ? `Next review in ${nextReviewLabel(currentItem.characterKey)}`
                       : 'Review scheduled again soon'}
                   </Text>
                 </View>

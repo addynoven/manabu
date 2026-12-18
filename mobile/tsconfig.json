@@ -12,6 +12,12 @@
       ],
       "@manabu/core": [
         "../packages/core/src/index.ts"
+      ],
+      "ts-fsrs": [
+        "./node_modules/ts-fsrs"
+      ],
+      "zod": [
+        "./node_modules/zod"
       ]
     }
   },

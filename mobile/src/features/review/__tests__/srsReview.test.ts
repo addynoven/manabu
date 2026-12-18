@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach } from 'vitest';
+import { useSrsStore } from '../../srs/store/useSrsStore';
+import { scheduleOfCard } from '../../srs/services/cardMapping';
 import {
-  calculateNextSrsStep,
   isItemDue,
   getStageGroup,
   getStageColor,
@@ -10,40 +11,29 @@ import { useProgressStore } from '../../progress/store/useProgressStore';
 import type { CharacterMastery } from '../../progress/models/progress.model';
 
 describe('SRS Engine (Spaced Repetition System)', () => {
-  it('advances SRS stages and increases intervals on correct answers', () => {
-    const fixedNow = new Date('2026-09-30T10:00:00.000Z');
-
-    // 1. Apprentice 1 -> Apprentice 2
-    const step1 = calculateNextSrsStep('apprentice-1', true, fixedNow);
-    expect(step1.nextStage).toBe('apprentice-2');
-    expect(step1.intervalDays).toBeCloseTo(8 / 24, 2);
-    expect(new Date(step1.nextReviewAt).getTime()).toBeGreaterThan(fixedNow.getTime());
-
-    // 2. Apprentice 4 -> Guru 1 (7 days)
-    const step2 = calculateNextSrsStep('apprentice-4', true, fixedNow);
-    expect(step2.nextStage).toBe('guru-1');
-    expect(step2.intervalDays).toBe(7);
-
-    // 3. Guru 2 -> Master (30 days)
-    const step3 = calculateNextSrsStep('guru-2', true, fixedNow);
-    expect(step3.nextStage).toBe('master');
-    expect(step3.intervalDays).toBe(30);
-
-    // 4. Enlightened -> Burned
-    const step4 = calculateNextSrsStep('enlightened', true, fixedNow);
-    expect(step4.nextStage).toBe('burned');
+  beforeEach(() => {
+    useSrsStore.getState().resetSrs();
   });
 
-  it('demotes SRS stages on incorrect answers', () => {
-    const fixedNow = new Date('2026-09-30T10:00:00.000Z');
+  it('advances the display stage and spacing on correct answers (shared FSRS)', () => {
+    const store = useSrsStore.getState();
+    const first = store.recordReview({ characterKey: '日', category: 'kanji', grade: 3, now: new Date('2026-09-30T10:00:00.000Z') });
+    const learned = store.recordReview({ characterKey: '日', category: 'kanji', grade: 3, now: new Date(first.card.due) });
+    const second = store.recordReview({ characterKey: '日', category: 'kanji', grade: 3, now: new Date(learned.card.due) });
+    expect(second.card.phase).toBe('review');
+    expect(Date.parse(second.card.due)).toBeGreaterThan(Date.parse(learned.card.due));
+    expect(second.card.stability).toBeGreaterThan(learned.card.stability);
+    expect(scheduleOfCard(second.card).nextReviewAt).toBe(second.card.due);
+  });
 
-    // Apprentice miss resets to Apprentice 1
-    const miss1 = calculateNextSrsStep('apprentice-3', false, fixedNow);
-    expect(miss1.nextStage).toBe('apprentice-1');
-
-    // Guru miss drops back by 2 levels to Apprentice 3
-    const miss2 = calculateNextSrsStep('guru-1', false, fixedNow);
-    expect(miss2.nextStage).toBe('apprentice-3');
+  it('counts a lapse and schedules sooner on incorrect answers', () => {
+    const store = useSrsStore.getState();
+    const start = new Date('2026-09-30T10:00:00.000Z');
+    store.recordReview({ characterKey: 'ク', category: 'kana', grade: 3, now: start });
+    const graduated = store.recordReview({ characterKey: 'ク', category: 'kana', grade: 3, now: new Date(start.getTime() + 600_000) });
+    const missed = store.recordReview({ characterKey: 'ク', category: 'kana', grade: 1, now: new Date(graduated.card.due) });
+    expect(missed.card.lapses).toBe(graduated.card.lapses + 1);
+    expect(missed.card.stability).toBeLessThan(graduated.card.stability);
   });
 
   it('determines whether an item is due for review', () => {
@@ -182,21 +172,21 @@ describe('useProgressStore SRS Integration', () => {
     store.recordSrsReview('ク', true, 'kana');
     const item1 = useProgressStore.getState().getCharacterMastery('ク');
     expect(item1).not.toBeNull();
-    expect(item1?.srsStage).toBe('apprentice-2');
+    expect(item1?.srsStage).toBe('apprentice-1');
+    expect(new Date(item1?.nextReviewAt ?? 0).getTime()).toBeGreaterThan(Date.now());
     expect(item1?.correct).toBe(1);
     expect(item1?.streak).toBe(1);
     expect(useProgressStore.getState().totalXp).toBe(15);
 
-    // 2. Second correct answer -> apprentice-3
+    // 2. Second correct answer keeps the streak counting
     store.recordSrsReview('ク', true, 'kana');
     const item2 = useProgressStore.getState().getCharacterMastery('ク');
-    expect(item2?.srsStage).toBe('apprentice-3');
     expect(item2?.streak).toBe(2);
 
-    // 3. Incorrect answer resets to apprentice-1
+    // 3. Incorrect answer stays in the early stages and resets the answer streak
     store.recordSrsReview('ク', false, 'kana');
     const item3 = useProgressStore.getState().getCharacterMastery('ク');
-    expect(item3?.srsStage).toBe('apprentice-1');
+    expect(['apprentice-1', 'apprentice-2']).toContain(item3?.srsStage);
     expect(item3?.streak).toBe(0);
     expect(item3?.incorrect).toBe(1);
   });

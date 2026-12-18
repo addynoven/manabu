@@ -9,12 +9,20 @@ import {
   type UserStats,
 } from '../models/progress.model';
 import { useAchievementStore } from '../../achievements/store/useAchievementStore';
-import {
-  calculateNextSrsStep,
-  isItemDue,
-  getStageGroup,
-} from '../../review/services/srsEngine';
+import { isItemDue, getStageGroup } from '../../review/services/srsEngine';
+import { useSrsStore } from '../../srs/store/useSrsStore';
+import { gradeForAnswer, scheduleOfCard } from '../../srs/services/cardMapping';
 import { getWeekId } from '../../community/models/social.model';
+
+/** Every answer is scheduled by the shared FSRS engine; the mastery record only mirrors the resulting card. */
+function scheduleWithSharedCore(characterKey: string, category: 'kana' | 'kanji' | 'vocab', isCorrect: boolean) {
+  const record = useSrsStore.getState().recordReview({
+    characterKey,
+    category,
+    grade: gradeForAnswer(isCorrect),
+  });
+  return scheduleOfCard(record.card);
+}
 
 interface ProgressState extends UserStats {
   recordAnswer: (
@@ -149,7 +157,7 @@ export const useProgressStore = create<ProgressState>()(
         const newTotal = newCorrect + newIncorrect;
         const newAccuracy = Math.round((newCorrect / newTotal) * 100);
         const newMasteryLevel = calculateMasteryLevel(newCorrect, newTotal);
-        const srsStep = calculateNextSrsStep(prevRecord.srsStage || 'apprentice-1', isCorrect);
+        const srsStep = scheduleWithSharedCore(characterKey, category, isCorrect);
 
         const updatedMastery: Record<string, CharacterMastery> = {
           ...mastery,
@@ -162,7 +170,7 @@ export const useProgressStore = create<ProgressState>()(
             accuracy: newAccuracy,
             masteryLevel: newMasteryLevel,
             lastPracticedAt: new Date().toISOString(),
-            srsStage: srsStep.nextStage,
+            srsStage: srsStep.srsStage,
             nextReviewAt: srsStep.nextReviewAt,
             intervalDays: srsStep.intervalDays,
             streak: isCorrect ? (prevRecord.streak || 0) + 1 : 0,
@@ -258,7 +266,7 @@ export const useProgressStore = create<ProgressState>()(
         const newTotal = newCorrect + newIncorrect;
         const newAccuracy = Math.round((newCorrect / newTotal) * 100);
         const newMasteryLevel = calculateMasteryLevel(newCorrect, newTotal);
-        const srsStep = calculateNextSrsStep(prevRecord.srsStage || 'apprentice-1', isCorrect);
+        const srsStep = scheduleWithSharedCore(characterKey, category, isCorrect);
 
         const updatedMastery: Record<string, CharacterMastery> = {
           ...mastery,
@@ -271,7 +279,7 @@ export const useProgressStore = create<ProgressState>()(
             accuracy: newAccuracy,
             masteryLevel: newMasteryLevel,
             lastPracticedAt: new Date().toISOString(),
-            srsStage: srsStep.nextStage,
+            srsStage: srsStep.srsStage,
             nextReviewAt: srsStep.nextReviewAt,
             intervalDays: srsStep.intervalDays,
             streak: isCorrect ? (prevRecord.streak || 0) + 1 : 0,
@@ -500,6 +508,8 @@ export const useProgressStore = create<ProgressState>()(
             vocabPracticedCount: stats.vocabPracticedCount,
             mastery: stats.mastery,
           });
+          useSrsStore.setState({ stageMigrationDone: false });
+          useSrsStore.getState().migrateStageState(stats.mastery);
 
           return { success: true };
         } catch (e: unknown) {
@@ -510,7 +520,8 @@ export const useProgressStore = create<ProgressState>()(
         }
       },
 
-      resetAllStats: () =>
+      resetAllStats: () => {
+        useSrsStore.getState().resetSrs();
         set({
           currentStreak: 0,
           bestStreak: 0,
@@ -524,7 +535,8 @@ export const useProgressStore = create<ProgressState>()(
           kanjiPracticedCount: 0,
           vocabPracticedCount: 0,
           mastery: {},
-        }),
+        });
+      },
     }),
     {
       name: 'manabu_progress_store',
