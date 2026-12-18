@@ -105,29 +105,29 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Top Header */}
-      <div className="flex items-center justify-between bg-[#0a3240] border border-[#17424f] p-4 rounded-2xl">
+      <div className="flex items-center justify-between bg-surface-base border border-border-hairline p-4 rounded-2xl">
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold text-lg">
+          <div className="w-10 h-10 rounded-xl bg-success/20 text-success flex items-center justify-center font-bold text-lg">
             語
           </div>
           <div>
-            <h1 className="text-sm font-bold text-white">言葉のパズル • Japanese Wordle</h1>
-            <p className="text-[11px] text-[#8fa2aa]">Guess the secret {wordLength}-kana Japanese word in 6 tries.</p>
+            <h1 className="font-display text-sm font-semibold text-white">言葉のパズル • Japanese Wordle</h1>
+            <p className="text-[11px] text-text-secondary">Guess the secret {wordLength}-kana Japanese word in 6 tries.</p>
           </div>
         </div>
 
         <button
           onClick={onExit}
-          className="px-3 py-1.5 rounded-xl bg-[#0f3947] hover:bg-[#17424f] text-xs font-bold text-[#c1d0d6] transition"
+          className="px-3 py-1.5 rounded-xl bg-surface-muted hover:bg-border-hairline text-xs font-bold text-text-soft transition"
         >
           Exit Game
         </button>
       </div>
 
       {/* Grid Display */}
-      <div className="bg-[#0a3240]/60 border border-[#17424f] rounded-xl p-6 flex flex-col items-center gap-2">
+      <div className="bg-surface-base/60 border border-border-hairline rounded-xl p-6 flex flex-col items-center gap-2">
         {errorMessage && (
-          <div className="p-2 px-4 rounded-xl bg-red-500/10 border border-red-500/30 text-[#ffb4ab] text-xs font-bold mb-2">
+          <div className="p-2 px-4 rounded-xl bg-red-500/10 border border-red-500/30 text-primary text-xs font-bold mb-2">
             {errorMessage}
           </div>
         )}
@@ -141,22 +141,22 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
             <div key={rowIdx} className="flex gap-2">
               {[...Array(wordLength)].map((_, colIdx) => {
                 let char = '';
-                let tileStyle = 'bg-[#051b22] border-[#17424f] text-white';
+                let tileStyle = 'bg-background-deep border-border-hairline text-white';
 
                 if (guess) {
                   char = Array.from(guess)[colIdx] || '';
                   const status = evaluation?.[colIdx]?.status;
                   if (status === 'correct') {
-                    tileStyle = 'bg-emerald-600 border-emerald-500 text-white shadow-md shadow-emerald-950/40';
+                    tileStyle = 'bg-success border-success text-white shadow-md shadow-emerald-950/40';
                   } else if (status === 'present') {
                     tileStyle = 'bg-amber-600 border-amber-500 text-white shadow-md shadow-amber-950/40';
                   } else {
-                    tileStyle = 'bg-[#0f3947] border-[#17424f] text-[#8fa2aa]';
+                    tileStyle = 'bg-surface-muted border-border-hairline text-text-secondary';
                   }
                 } else if (isCurrentRow) {
                   char = Array.from(currentGuess)[colIdx] || '';
                   if (char) {
-                    tileStyle = 'bg-[#0a3240] border-[#17424f] text-white scale-105';
+                    tileStyle = 'bg-surface-base border-border-hairline text-white scale-105';
                   }
                 }
 
@@ -176,7 +176,7 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
 
       {/* Game Over Banner */}
       {gameOver && (
-        <div className="p-6 rounded-xl bg-[#0a3240] border border-[#17424f] text-center space-y-4 shadow-xl">
+        <div className="p-6 rounded-xl bg-surface-base border border-border-hairline text-center space-y-4 shadow-xl">
           <div className="text-3xl">{hasWon ? '🎉' : '📖'}</div>
           <div>
             <h2 className="text-xl font-black text-white">
@@ -184,22 +184,22 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
             </h2>
             <div className="text-2xl font-black text-amber-400 font-serif mt-2 flex items-center justify-center gap-3">
               <span>{targetWord.word}</span>
-              {targetWord.kanji && <span className="text-[#c1d0d6]">({targetWord.kanji})</span>}
+              {targetWord.kanji && <span className="text-text-soft">({targetWord.kanji})</span>}
               <button
                 onClick={() => speakJapanese(targetWord.word)}
-                className="p-1.5 rounded-lg bg-[#0f3947] text-white hover:text-amber-400"
+                className="p-1.5 rounded-lg bg-surface-muted text-white hover:text-amber-400"
               >
                 <Volume2 size={16} />
               </button>
             </div>
-            <div className="text-xs text-[#8fa2aa] mt-1 italic">
+            <div className="text-xs text-text-secondary mt-1 italic">
               {targetWord.reading} • &quot;{targetWord.meaning}&quot;
             </div>
           </div>
 
           <button
             onClick={startNewGame}
-            className="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-black text-white transition flex items-center gap-2 mx-auto shadow-lg shadow-emerald-950/40"
+            className="px-6 py-3 rounded-xl bg-success hover:bg-success text-xs font-black text-white transition flex items-center gap-2 mx-auto shadow-lg shadow-emerald-950/40"
           >
             <RotateCcw size={15} /> Play Another Word
           </button>
@@ -208,14 +208,14 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
 
       {/* On-Screen Kana Keyboard */}
       {!gameOver && (
-        <div className="bg-[#051b22] border border-[#17424f] rounded-xl p-4 space-y-2">
+        <div className="bg-background-deep border border-border-hairline rounded-xl p-4 space-y-2">
           {KANA_KEYBOARD_ROWS.map((row, rIdx) => (
             <div key={rIdx} className="flex justify-center gap-1.5">
               {row.map(char => (
                 <button
                   key={char}
                   onClick={() => handleKeyPress(char)}
-                  className="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-[#0a3240] hover:bg-[#0f3947] active:scale-95 border border-[#17424f] text-sm font-serif font-bold text-[#dbe6eb] transition"
+                  className="w-10 h-10 md:w-11 md:h-11 rounded-xl bg-surface-base hover:bg-surface-muted active:scale-95 border border-border-hairline text-sm font-serif font-bold text-text-primary transition"
                 >
                   {char}
                 </button>
@@ -227,13 +227,13 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
             <button
               onClick={handleSubmit}
               disabled={Array.from(currentGuess).length !== wordLength}
-              className="py-2.5 px-6 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-xs font-black text-white transition flex items-center gap-1.5"
+              className="py-2.5 px-6 rounded-xl bg-success hover:bg-success disabled:opacity-40 text-xs font-black text-white transition flex items-center gap-1.5"
             >
               <Check size={14} /> Enter
             </button>
             <button
               onClick={handleBackspace}
-              className="py-2.5 px-5 rounded-xl bg-[#0f3947] hover:bg-[#17424f] text-xs font-black text-[#c1d0d6] transition flex items-center gap-1.5"
+              className="py-2.5 px-5 rounded-xl bg-surface-muted hover:bg-border-hairline text-xs font-black text-text-soft transition flex items-center gap-1.5"
             >
               <Delete size={14} /> Delete
             </button>

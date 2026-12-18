@@ -71,16 +71,16 @@ export function EvaluationCardSheetWeb({
 
   return (
     <div
-      className={`rounded-2xl p-5 md:p-6 border-t-4 space-y-4 shadow-2xl transition-all animate-in slide-in-from-bottom-3 ${
+      className={`rounded-2xl p-5 md:p-6 border-t-4 space-y-4 shadow-lift transition-all animate-in slide-in-from-bottom-3 ${
         isCorrect
-          ? 'bg-[#063b28]/95 border-[#34d399] text-[#34d399]'
-          : 'bg-[#93000a]/90 border-[#ffb4ab] text-[#ffb4ab]'
+          ? 'bg-success-subtle/95 border-success text-success'
+          : 'bg-error-container/90 border-primary text-primary'
       }`}
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           {isCorrect ? <CheckCircle2 size={28} /> : <XCircle size={28} />}
-          <span className="text-xl font-black tracking-wide uppercase">
+          <span className="text-xl font-semibold tracking-wide uppercase">
             {isCorrect ? 'Correct!' : 'Incorrect'}
           </span>
         </div>
@@ -91,8 +91,8 @@ export function EvaluationCardSheetWeb({
 
       {!isCorrect && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
-          <div className="bg-[#051b22]/90 border border-red-500/40 rounded-xl p-3.5 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold text-red-400 uppercase font-mono tracking-wider">
+          <div className="bg-background-deep/90 border border-red-500/40 rounded-xl p-3.5 space-y-1">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-red-400 uppercase font-mono tracking-wider">
               <XCircle size={14} /> YOUR ANSWER
             </div>
             <p className="text-base font-bold text-red-300 font-serif line-through">
@@ -105,8 +105,8 @@ export function EvaluationCardSheetWeb({
             )}
           </div>
 
-          <div className="bg-[#051b22]/90 border border-emerald-500/40 rounded-xl p-3.5 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-400 uppercase font-mono tracking-wider">
+          <div className="bg-background-deep/90 border border-emerald-500/40 rounded-xl p-3.5 space-y-1">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 uppercase font-mono tracking-wider">
               <CheckCircle2 size={14} /> CORRECT ANSWER
             </div>
             <p className="text-base font-bold text-emerald-300 font-serif">
@@ -121,7 +121,7 @@ export function EvaluationCardSheetWeb({
         </div>
       )}
 
-      <div className="bg-[#051b22]/70 border border-current/20 rounded-xl p-4 space-y-2 text-white">
+      <div className="bg-background-deep/70 border border-current/20 rounded-xl p-4 space-y-2 text-text-primary">
         <div className="flex items-center justify-between">
           <p className="text-lg font-bold font-serif">{primaryJapanese}</p>
           <button
@@ -133,20 +133,20 @@ export function EvaluationCardSheetWeb({
           </button>
         </div>
 
-        {romajiText && <p className="text-xs font-mono text-[#38bdf8]">{romajiText}</p>}
-        {englishText && <p className="text-xs text-[#8fa2aa]">{englishText}</p>}
+        {romajiText && <p className="text-xs font-mono text-info">{romajiText}</p>}
+        {englishText && <p className="text-xs text-text-secondary">{englishText}</p>}
       </div>
 
       {explanation && (
-        <div className="bg-[#1c180e] border border-[#fbbf24]/40 rounded-xl overflow-hidden text-xs">
+        <div className="bg-accent-gold-subtle border border-accent-gold/40 rounded-xl overflow-hidden text-xs">
           <button
             onClick={() => setIsExplanationExpanded((prev) => !prev)}
-            className="w-full px-4 py-3 bg-[#2a2415] hover:bg-[#342c19] text-[#fbbf24] flex items-center justify-between transition text-left cursor-pointer"
+            className="w-full px-4 py-3 bg-accent-gold-subtle hover:bg-accent-gold-subtle text-accent-gold flex items-center justify-between transition text-left cursor-pointer"
           >
             <span className="font-bold uppercase font-mono tracking-wider text-[11px]">
               Grammar Explanation &amp; Cultural Context
             </span>
-            <span className="text-[11px] font-mono font-bold flex items-center gap-1 text-[#fbbf24]">
+            <span className="text-[11px] font-mono font-bold flex items-center gap-1 text-accent-gold">
               <span>{isExplanationExpanded ? 'Hide Details' : 'View Deep Context'}</span>
               <ChevronDown
                 size={14}
@@ -156,9 +156,9 @@ export function EvaluationCardSheetWeb({
           </button>
 
           {isExplanationExpanded && (
-            <div className="p-4 bg-[#14110a] text-[#f0f0f0] font-medium leading-relaxed border-t border-[#fbbf24]/20 space-y-2.5 animate-in fade-in duration-200">
+            <div className="p-4 bg-background-deep text-text-primary font-medium leading-relaxed border-t border-accent-gold/20 space-y-2.5 animate-in fade-in duration-200">
               {explanation.split('\n\n').map((paragraph, pIdx) => (
-                <p key={pIdx} className="text-xs text-[#e2e8f0] leading-relaxed">
+                <p key={pIdx} className="text-xs text-text-primary leading-relaxed">
                   {paragraph}
                 </p>
               ))}
@@ -169,7 +169,7 @@ export function EvaluationCardSheetWeb({
 
       <button
         onClick={onContinue}
-        className={`w-full py-3.5 rounded-xl font-bold text-sm text-white shadow-lg transition flex items-center justify-center gap-2 ${
+        className={`w-full py-3.5 rounded-xl font-bold text-sm text-text-primary shadow-soft transition flex items-center justify-center gap-2 ${
           isCorrect
             ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-950/60'
             : 'bg-red-600 hover:bg-red-500 shadow-red-950/60'

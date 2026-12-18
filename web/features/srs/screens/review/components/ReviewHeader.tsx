@@ -1,48 +1,54 @@
 'use client';
 
 import React from 'react';
-import { Zap } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface ReviewHeaderProps {
   dueCount: number;
   loading?: boolean;
-  onAddMoreVocab: () => void;
+  onAddMoreVocab?: () => void;
   onStartSession: () => void;
 }
 
-export function ReviewHeader({
-  dueCount,
-  loading = false,
-  onAddMoreVocab,
-  onStartSession,
-}: ReviewHeaderProps) {
+export function ReviewHeader({ dueCount, loading = false, onAddMoreVocab, onStartSession }: ReviewHeaderProps) {
   return (
-    <div className="bg-surface-base border border-border-hairline rounded-xl p-6 shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-4">
-      <div>
-        <h1 className="text-2xl sm:text-3xl font-bold text-text-primary tracking-tight">
-          SRS Cloze Study Workstation • <span className="font-serif text-accent-gold font-normal">復習道場</span>
-        </h1>
-        <p className="text-xs text-text-secondary mt-1 max-w-2xl">
-          Scientifically calibrated memory decay scheduling using FSRS-6 algorithm. Retain kanji readings and vocabulary definitions permanently.
-        </p>
+    <section aria-labelledby="review-heading" className="animate-rise pt-4 md:pt-8">
+      <p className="mb-4 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.2em] text-text-muted">
+        <span className="h-px w-8 bg-primary-container" /> 復習
+      </p>
+      <h1 id="review-heading" className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-text-primary md:text-5xl">
+        Review
+      </h1>
+      <div className="mt-6 flex flex-col gap-5 border-y border-border-hairline py-6 md:flex-row md:items-center md:justify-between">
+        <div>
+          <p className="font-display text-2xl font-semibold text-text-primary">
+            {loading ? 'Syncing your queue…' : dueCount > 0 ? `${dueCount} ${dueCount === 1 ? 'card is' : 'cards are'} ready` : 'All caught up'}
+          </p>
+          <p className="mt-1 max-w-xl text-sm text-text-secondary">
+            FSRS-6 schedules each card just before you would forget it, so a few minutes a day keeps readings and vocabulary.
+          </p>
+        </div>
+        <div className="flex shrink-0 items-center gap-3">
+          {onAddMoreVocab && (
+            <button
+              type="button"
+              onClick={onAddMoreVocab}
+              className="press h-12 rounded-md border border-border-strong px-5 text-sm font-medium text-text-primary hover:bg-surface-muted"
+            >
+              Add 10 words
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={onStartSession}
+            disabled={loading || dueCount === 0}
+            className="press group flex h-12 items-center gap-2.5 rounded-md bg-primary-container px-6 text-base font-medium text-on-primary-container shadow-soft hover:bg-primary-hover disabled:opacity-40 disabled:active:scale-100"
+          >
+            Start review
+            <ArrowRight size={18} aria-hidden="true" className="transition-transform duration-150 group-hover:translate-x-0.5" />
+          </button>
+        </div>
       </div>
-
-      <div className="flex items-center gap-2.5">
-        <button
-          onClick={onAddMoreVocab}
-          className="bg-surface-muted hover:bg-surface-elevated border border-border-hairline text-text-primary font-semibold px-4 py-2.5 rounded-lg text-xs transition"
-        >
-          + Add 10 Words
-        </button>
-        <button
-          onClick={onStartSession}
-          disabled={loading || dueCount === 0}
-          className="bg-primary-container hover:bg-primary-hover disabled:opacity-40 text-white font-bold px-5 py-2.5 rounded-lg text-xs transition shadow-[0_4px_14px_rgba(199,74,74,0.35)] flex items-center gap-2"
-        >
-          <Zap size={14} fill="white" />
-          <span>{loading ? 'Syncing Queue...' : `Launch Reviews (${dueCount} Due)`}</span>
-        </button>
-      </div>
-    </div>
+    </section>
   );
 }

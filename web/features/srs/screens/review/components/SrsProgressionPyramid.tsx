@@ -17,28 +17,37 @@ export function SrsProgressionPyramid({
   enlightenedCount,
   burnedCount,
 }: SrsProgressionPyramidProps) {
+  const tiers = [
+    { name: 'Apprentice', count: apprenticeCount, bar: 'bg-primary-container/60' },
+    { name: 'Guru', count: guruCount, bar: 'bg-accent-gold/70' },
+    { name: 'Master', count: masterCount, bar: 'bg-info/70' },
+    { name: 'Enlightened', count: enlightenedCount, bar: 'bg-success/70' },
+    { name: 'Burned', count: burnedCount, bar: 'bg-text-muted' },
+  ];
+  const total = tiers.reduce((sum, tier) => sum + tier.count, 0);
+
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-5 gap-3.5">
-      {[
-        { name: 'Apprentice', count: apprenticeCount, color: 'text-info', bg: 'bg-info-subtle', border: 'border-info/30' },
-        { name: 'Guru', count: guruCount, color: 'text-accent-gold', bg: 'bg-accent-gold-subtle', border: 'border-accent-gold/30' },
-        { name: 'Master', count: masterCount, color: 'text-purple-300', bg: 'bg-purple-950/40', border: 'border-purple-500/30' },
-        { name: 'Enlightened', count: enlightenedCount, color: 'text-cyan-300', bg: 'bg-cyan-950/40', border: 'border-cyan-400/30' },
-        { name: 'Burned 🏆', count: burnedCount, color: 'text-orange-400', bg: 'bg-orange-950/40', border: 'border-orange-500/30' },
-      ].map((tier) => (
-        <div
-          key={tier.name}
-          className={`p-4 rounded-xl border ${tier.border} ${tier.bg} flex flex-col justify-between`}
-        >
-          <span className={`text-[11px] font-bold uppercase tracking-wider ${tier.color}`}>
-            {tier.name}
-          </span>
-          <div className="mt-3 flex items-baseline justify-between">
-            <span className="text-2xl font-bold font-mono text-text-primary">{tier.count}</span>
-            <span className="text-[11px] text-text-muted">items</span>
+    <section aria-label="Cards by memory stage" className="space-y-4">
+      <div className="flex h-1.5 overflow-hidden rounded-full bg-surface-elevated" aria-hidden="true">
+        {tiers.map((tier) => (
+          <span
+            key={tier.name}
+            className={`${tier.bar} transition-[width] duration-[240ms]`}
+            style={{ width: total ? `${(tier.count / total) * 100}%` : '0%' }}
+          />
+        ))}
+      </div>
+      <dl className="grid grid-cols-3 gap-y-5 sm:grid-cols-5 sm:divide-x sm:divide-border-hairline">
+        {tiers.map((tier) => (
+          <div key={tier.name} className="sm:px-4 sm:first:pl-0">
+            <dt className="flex items-center gap-2 text-xs text-text-muted">
+              <span aria-hidden="true" className={`h-2 w-2 rounded-full ${tier.bar}`} />
+              {tier.name}
+            </dt>
+            <dd className="font-display mt-1 text-3xl font-semibold text-text-primary">{tier.count}</dd>
           </div>
-        </div>
-      ))}
-    </div>
+        ))}
+      </dl>
+    </section>
   );
 }

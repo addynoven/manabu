@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { AcademyItem } from '../../../models/academyData';
+import { Icon } from '@/core/components/Icon';
 
 interface AcademyTreeOutlineProps {
   items: AcademyItem[];
@@ -37,9 +38,7 @@ export function AcademyTreeOutline({
     <aside className="col-span-12 lg:col-span-4 xl:col-span-3 bg-surface-base border border-border-hairline rounded-xl p-3 flex flex-col space-y-3 sticky top-20 max-h-[calc(100vh-120px)] overflow-hidden shadow-sm">
       <div className="flex items-center justify-between pb-2.5 border-b border-border-subtle px-1">
         <div className="flex items-center space-x-2">
-          <span className="material-symbols-outlined text-[18px] text-accent-gold">
-            account_tree
-          </span>
+          <Icon name="account_tree" className="text-[18px] text-accent-gold" />
           <h2 className="text-xs uppercase tracking-wider text-text-primary font-bold">
             Curriculum Structure
           </h2>
@@ -54,7 +53,7 @@ export function AcademyTreeOutline({
         {guideItems.length > 0 && (
           <div className="rounded-lg bg-surface-container border border-border-hairline overflow-hidden p-2 space-y-1.5">
             <div className="flex items-center space-x-1.5 px-1 py-1 border-b border-border-hairline text-xs font-bold text-accent-gold">
-              <span className="material-symbols-outlined text-[16px]">menu_book</span>
+              <Icon name="menu_book" className="text-[16px]" />
               <span>Learning Guides ({guideItems.length})</span>
             </div>
             {guideItems.map((item) => {
@@ -69,7 +68,7 @@ export function AcademyTreeOutline({
                   onClick={() => onSelectItem(guide.id)}
                   className={`w-full p-2 rounded-lg flex items-center justify-between text-left transition-all ${
                     isSelected
-                      ? 'bg-surface-muted border-l-4 border-l-accent-gold text-white font-bold shadow'
+                      ? 'bg-surface-muted border-l-4 border-l-accent-gold text-text-primary font-bold shadow'
                       : 'hover:bg-surface-muted/60 text-text-secondary border border-transparent'
                   }`}
                 >
@@ -87,9 +86,7 @@ export function AcademyTreeOutline({
                     </div>
                   </div>
                   {isBookmarked && (
-                    <span className="material-symbols-outlined text-[14px] text-accent-gold shrink-0">
-                      bookmark
-                    </span>
+                    <Icon name="bookmark" className="text-[14px] text-accent-gold shrink-0" />
                   )}
                 </button>
               );
@@ -105,9 +102,7 @@ export function AcademyTreeOutline({
           >
             <div className="px-3 py-2 bg-surface-muted/80 border-b border-border-subtle flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <span className="material-symbols-outlined text-[16px] text-accent-gold">
-                  folder_open
-                </span>
+                <Icon name="folder_open" className="text-[16px] text-accent-gold" />
                 <span className="text-xs font-bold text-text-primary">
                   {unitGroup.unitTitle}
                 </span>
@@ -131,7 +126,7 @@ export function AcademyTreeOutline({
                     onClick={() => onSelectItem(grammar.id)}
                     className={`w-full px-2.5 py-2 rounded-lg flex items-center justify-between text-left transition-all ${
                       isSelected
-                        ? 'bg-surface-muted border-l-4 border-l-primary-container border-y border-r border-border-hairline shadow-md'
+                        ? 'bg-surface-muted border-l-4 border-l-primary-container border-y border-r border-border-hairline shadow-soft'
                         : 'hover:bg-surface-muted/60 border border-transparent'
                     }`}
                   >
@@ -151,7 +146,7 @@ export function AcademyTreeOutline({
                         <span
                           className={`text-xs block truncate ${
                             isSelected
-                              ? 'font-bold text-white'
+                              ? 'font-bold text-text-primary'
                               : 'text-text-primary'
                           }`}
                         >
@@ -165,9 +160,7 @@ export function AcademyTreeOutline({
 
                     <div className="flex items-center space-x-1 shrink-0">
                       {isBookmarked && (
-                        <span className="material-symbols-outlined text-[14px] text-accent-gold">
-                          bookmark
-                        </span>
+                        <Icon name="bookmark" className="text-[14px] text-accent-gold" />
                       )}
                       <span
                         className={`px-1.5 py-0.2 rounded text-[9px] font-semibold uppercase ${

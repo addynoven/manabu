@@ -1,22 +1,34 @@
 'use client';
 
 import React from 'react';
-import { CurriculumUnit, UnitLesson } from '../../../models/curriculum';
-import { ChevronRight, ChevronDown, Flag, CheckCircle2, Lock } from 'lucide-react';
+import { ChevronDown, Flag } from 'lucide-react';
+import type { CurriculumUnit, UnitLesson } from '../../../models/curriculum';
+import { LessonRow } from './LessonRow';
 
 interface UnitAccordionCardProps {
   unit: CurriculumUnit;
   isExpanded: boolean;
+  isCurrent: boolean;
+  nextLessonId: string | null;
   completedLessonIds: string[];
   passedGates: string[];
-  onToggleExpand: (unitId: string) => void;
+  onToggleExpand: (unitId: string, isCurrentlyExpanded: boolean) => void;
   onOpenGateModal: (unit: CurriculumUnit) => void;
   onSelectLessonNode: (lesson: UnitLesson, unit: CurriculumUnit) => void;
+}
+
+/** First lesson of every unit is open; later lessons unlock once the previous one is done. */
+function isLessonUnlocked(unit: CurriculumUnit, lessonIndex: number, completedLessonIds: string[]): boolean {
+  const lessons = unit.lessons;
+  if (unit.number === 1 || lessonIndex === 0) return true;
+  return completedLessonIds.includes(lessons[lessonIndex].id) || completedLessonIds.includes(lessons[lessonIndex - 1]?.id);
 }
 
 export function UnitAccordionCard({
   unit,
   isExpanded,
+  isCurrent,
+  nextLessonId,
   completedLessonIds,
   passedGates,
   onToggleExpand,
@@ -24,120 +36,99 @@ export function UnitAccordionCard({
   onSelectLessonNode,
 }: UnitAccordionCardProps) {
   const unitLessons = unit.lessons || [];
-  const unitDone = unitLessons.length > 0 && unitLessons.every((l: UnitLesson) => completedLessonIds.includes(l.id));
-  const gatePassed = passedGates.includes(unit.id);
+  const doneCount = unitLessons.filter((lesson) => completedLessonIds.includes(lesson.id)).length;
+  const isUnitDone = unitLessons.length > 0 && doneCount === unitLessons.length;
+  const isGatePassed = passedGates.includes(unit.id);
+  const progressPercent = unitLessons.length ? (doneCount / unitLessons.length) * 100 : 0;
+  const panelId = `unit-panel-${unit.id}`;
 
   return (
-    <div className="bg-[#0a3240] border border-[#17424f] rounded-xl overflow-hidden shadow-sm">
-      <div
-        onClick={() => onToggleExpand(unit.id)}
-        className="px-6 py-4 border-b border-[#17424f] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#071f27]/60 cursor-pointer select-none"
-        style={{ borderLeftColor: unit.color || '#c74a4a', borderLeftWidth: 4 }}
-      >
-        <div className="flex items-center gap-3">
-          <button className="text-[#8fa2aa] hover:text-white transition">
-            {isExpanded ? <ChevronDown size={18} /> : <ChevronRight size={18} />}
-          </button>
-          <span
-            className="w-10 h-10 rounded-lg flex items-center justify-center font-bold text-base text-white shadow-sm font-serif"
-            style={{ backgroundColor: unit.color || '#c74a4a' }}
-          >
-            {unit.icon || `#${unit.number}`}
+    <article
+      aria-label={`Unit ${unit.number}: ${unit.title}`}
+      className={`relative border-l-2 pl-5 sm:pl-7 ${isCurrent ? 'border-primary-container' : isUnitDone ? 'border-success/50' : 'border-border-hairline'}`}
+    >
+      <span
+        aria-hidden="true"
+        className={`absolute -left-[5px] top-[26px] h-2 w-2 rounded-full ${
+          isCurrent ? 'bg-primary-container ring-4 ring-primary-container/20' : isUnitDone ? 'bg-success' : 'bg-border-strong'
+        }`}
+      />
+      <div className="flex items-start gap-3 py-4">
+        <button
+          type="button"
+          aria-expanded={isExpanded}
+          aria-controls={panelId}
+          onClick={() => onToggleExpand(unit.id, isExpanded)}
+          className="press group flex min-w-0 flex-1 items-start gap-4 text-left"
+        >
+          <span className="font-display w-9 shrink-0 pt-0.5 text-2xl font-semibold leading-none text-text-faint">
+            {String(unit.number).padStart(2, '0')}
           </span>
-          <div>
-            <h2 className="text-base font-bold text-[#f0f0f0] flex items-center gap-2">
-              Unit {unit.number}: {unit.title}
-              <span className="text-xs font-serif text-[#8fa2aa] font-normal">
-                ({unit.japaneseTitle})
+          <span className="min-w-0 flex-1">
+            <span className="font-display block text-lg font-semibold leading-snug text-text-primary group-hover:text-white">
+              {unit.title}
+              {isCurrent && (
+                <span className="ml-3 align-middle font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-primary">Current</span>
+              )}
+            </span>
+            <span className="font-display block text-sm text-text-muted">{unit.japaneseTitle}</span>
+            {!isExpanded && <span className="mt-1 line-clamp-1 block text-sm text-text-secondary">{unit.description}</span>}
+            <span className="mt-3 flex items-center gap-3">
+              <span className="h-1 w-28 overflow-hidden rounded-full bg-surface-elevated">
+                <span
+                  className="block h-full rounded-full bg-primary-container transition-[width] duration-[240ms] ease-out"
+                  style={{ width: `${progressPercent}%` }}
+                />
               </span>
-            </h2>
-            <p className="text-xs text-[#8fa2aa] mt-0.5">{unit.description}</p>
-          </div>
-        </div>
+              <span className="font-mono text-xs text-text-muted">
+                {doneCount}/{unitLessons.length}
+              </span>
+            </span>
+          </span>
+          <ChevronDown
+            size={18}
+            aria-hidden="true"
+            className={`mt-1 shrink-0 text-text-muted transition-transform duration-[180ms] ${isExpanded ? 'rotate-180' : ''}`}
+          />
+        </button>
 
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            onClick={(e) => {
-              e.stopPropagation();
-              onOpenGateModal(unit);
-            }}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 border transition ${
-              gatePassed
-                ? 'bg-[#063b28] border-[#34d399]/40 text-[#34d399]'
-                : unitDone
-                ? 'bg-[#2a2415] border-[#fbbf24]/50 text-[#fbbf24] animate-pulse'
-                : 'bg-[#0f3947] border-[#17424f] text-[#8fa2aa] hover:text-[#f0f0f0] hover:bg-[#134454]'
-            }`}
-          >
-            <Flag size={13} />
-            <span>{gatePassed ? 'Gate Cleared' : 'Revision Gate'}</span>
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => onOpenGateModal(unit)}
+          className={`press hidden shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium sm:flex ${
+            isGatePassed
+              ? 'border-success/40 text-success'
+              : isUnitDone
+              ? 'border-accent-gold/50 text-accent-gold'
+              : 'border-border-hairline text-text-muted hover:border-border-strong hover:text-text-secondary'
+          }`}
+        >
+          <Flag size={12} aria-hidden="true" />
+          {isGatePassed ? 'Gate cleared' : 'Revision gate'}
+        </button>
       </div>
 
-      {isExpanded && (
-        <div className="p-5 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {unitLessons.map((lesson: UnitLesson, idx: number) => {
-            const isCompleted = completedLessonIds.includes(lesson.id);
-            const isUnlocked =
-              unit.number === 1 ||
-              isCompleted ||
-              idx === 0 ||
-              completedLessonIds.includes(unitLessons[idx - 1]?.id);
-
-            return (
-              <div
+      <div
+        id={panelId}
+        inert={!isExpanded}
+        className={`grid transition-[grid-template-rows] duration-[200ms] ease-out ${isExpanded ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
+      >
+        <div className="overflow-hidden">
+          <ul className="pb-5">
+            {unitLessons.map((lesson, idx) => (
+              <LessonRow
                 key={lesson.id}
-                onClick={() => {
-                  if (isUnlocked) {
-                    onSelectLessonNode(lesson, unit);
-                  }
-                }}
-                className={`p-4 rounded-lg border transition-all cursor-pointer flex flex-col justify-between ${
-                  isCompleted
-                    ? 'bg-[#051b22] border-[#34d399]/40 hover:border-[#34d399]'
-                    : isUnlocked
-                    ? 'bg-[#00161e] border-[#17424f] hover:border-[#38bdf8]/60 hover:bg-[#071f27]'
-                    : 'bg-[#001017]/50 border-[#12333e] opacity-40 cursor-not-allowed'
-                }`}
-              >
-                <div className="flex items-start justify-between mb-3">
-                  <div>
-                    <span className="text-[10px] font-mono font-bold text-[#5c727d] uppercase tracking-wider">
-                      Lesson {idx + 1}
-                    </span>
-                    <h3 className="text-sm font-bold text-[#f0f0f0] mt-0.5">{lesson.title}</h3>
-                    <p className="text-xs text-[#8fa2aa] mt-0.5">{lesson.subtitle}</p>
-                  </div>
-
-                  {isCompleted ? (
-                    <div className="w-5 h-5 rounded-full bg-[#063b28] border border-[#34d399]/40 flex items-center justify-center text-[#34d399] shrink-0">
-                      <CheckCircle2 size={13} />
-                    </div>
-                  ) : isUnlocked ? (
-                    <span className="text-[11px] font-mono font-bold text-[#fbbf24] bg-[#2a2415] border border-[#fbbf24]/40 px-2 py-0.5 rounded">
-                      +{lesson.xpReward} XP
-                    </span>
-                  ) : (
-                    <Lock size={15} className="text-[#5c727d] shrink-0" />
-                  )}
-                </div>
-
-                <div className="flex items-center justify-between text-xs pt-2.5 border-t border-[#17424f]/60">
-                  <span className="text-[#5c727d] font-mono text-[11px]">
-                    {lesson.exercises?.length || 8} Drills
-                  </span>
-                  {isUnlocked && (
-                    <span className="text-[#ffb3af] font-semibold text-xs flex items-center gap-1 group-hover:translate-x-0.5 transition">
-                      Open Modes <ChevronRight size={13} />
-                    </span>
-                  )}
-                </div>
-              </div>
-            );
-          })}
+                lesson={lesson}
+                position={idx + 1}
+                isCompleted={completedLessonIds.includes(lesson.id)}
+                isUnlocked={isLessonUnlocked(unit, idx, completedLessonIds)}
+                isNext={lesson.id === nextLessonId}
+                onOpen={() => onSelectLessonNode(lesson, unit)}
+              />
+            ))}
+          </ul>
         </div>
-      )}
-    </div>
+      </div>
+    </article>
   );
 }

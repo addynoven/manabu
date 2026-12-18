@@ -1,83 +1,193 @@
 @import "tailwindcss";
 
+/*
+  Manabu design tokens — "calm Japanese stationery".
+  Warm sumi-ink surfaces, washi-paper text, one vermilion (shu) accent.
+  Existing semantic token names are kept so every screen inherits the palette.
+*/
 @theme {
-  --color-surface-muted: #0f3947;
-  --color-on-primary-fixed: #410005;
-  --color-tatami-grid: #133e4c;
-  --color-tertiary: #f9bd22;
-  --color-on-background: #cae7f4;
-  --color-info: #38bdf8;
-  --color-text-muted: #5c727d;
-  --color-primary-hover: #d95a5a;
-  --color-inverse-primary: #aa3436;
-  --color-error-container: #93000a;
-  --color-surface-elevated: #134454;
-  --color-border-hairline: #17424f;
-  --color-surface-variant: #1d3843;
-  --color-text-primary: #f0f0f0;
-  --color-success-subtle: #063b28;
-  --color-surface-base: #0a3240;
-  --color-text-secondary: #8fa2aa;
-  --color-surface-container-lowest: #001017;
-  --color-primary: #ffb3af;
-  --color-surface-container-highest: #1d3843;
-  --color-accent-gold: #fbbf24;
-  --color-washi-card: #fcfcfc;
-  --color-surface-container-low: #011f29;
-  --color-washi-text: #1f1e1d;
-  --color-background-canvas: #082630;
-  --color-tatami-canvas: #071f27;
-  --color-background-deep: #051b22;
-  --color-accent-gold-subtle: #2a2415;
-  --color-surface-container: #04232d;
-  --color-surface-highlight: #1a5163;
-  --color-primary-active: #b33d3d;
-  --color-primary-container: #c74a4a;
-  --color-on-primary-container: #fffbff;
-  --color-success: #34d399;
-  --color-warning: #f59e0b;
-  --color-primary-subtle: #2d1b22;
-  --color-border-subtle: #12333e;
-  --color-surface-container-high: #112d38;
+  /* Ink surfaces (dark, warm) */
+  --color-background-deep: #0f0d0b;
+  --color-background-canvas: #151210;
+  --color-tatami-canvas: #12100e;
+  --color-surface-container-lowest: #0b0908;
+  --color-surface-container-low: #13110e;
+  --color-surface-container: #181512;
+  --color-surface-container-high: #211c18;
+  --color-surface-container-highest: #2a241f;
+  --color-surface-base: #1c1815;
+  --color-surface-muted: #241f1b;
+  --color-surface-elevated: #2c2621;
+  --color-surface-highlight: #3b342d;
+  --color-surface-variant: #2a241f;
+  --color-tatami-grid: #2a2520;
+
+  /* Hairlines */
+  --color-border-subtle: #272220;
+  --color-border-hairline: #332d27;
+  --color-border-strong: #453d34;
+
+  /* Washi text */
+  --color-text-primary: #f2ebde;
+  --color-on-background: #f2ebde;
+  --color-text-soft: #d3c9ba;
+  --color-text-secondary: #aaa092;
+  --color-text-muted: #978e82;
+  --color-text-faint: #6b6359;
+
+  /* Paper (inverse surfaces) */
+  --color-washi-card: #f6f0e4;
+  --color-washi-text: #1f1b17;
+
+  /* Shu (vermilion) accent — used sparingly */
+  --color-primary: #f08a79;
+  --color-primary-container: #c8402f;
+  --color-primary-hover: #d54b39;
+  --color-primary-active: #a8331f;
+  --color-primary-subtle: #2e1b17;
+  --color-inverse-primary: #a8331f;
+  --color-on-primary-container: #fffbf5;
+  --color-on-primary-fixed: #410d05;
+  --color-error: #f08a79;
+  --color-error-container: #7a1d12;
+
+  /* Semantic */
+  --color-accent-gold: #d9a441;
+  --color-tertiary: #d9a441;
+  --color-warning: #d9a441;
+  --color-accent-gold-subtle: #2a2115;
+  --color-success: #8fbf9f;
+  --color-success-subtle: #1c2a22;
+  --color-info: #8fb3cf;
+  --color-info-subtle: #1a2530;
+
+  /* Remap Tailwind palette families used across legacy screens to the same restrained set */
+  --color-emerald-300: #b4d6c0; --color-emerald-400: #8fbf9f; --color-emerald-500: #6fa684; --color-emerald-600: #4f8a66; --color-emerald-700: #3f6d52; --color-emerald-800: #2f5240; --color-emerald-900: #25382d; --color-emerald-950: #1c2a22;
+  --color-green-400: #8fbf9f; --color-green-500: #6fa684; --color-green-600: #4f8a66; --color-green-950: #1c2a22;
+  --color-amber-300: #ebc77f; --color-amber-400: #d9a441; --color-amber-500: #c48f2e; --color-amber-600: #a47220; --color-amber-900: #4a3814; --color-amber-950: #2a2115;
+  --color-yellow-400: #d9a441; --color-yellow-500: #c48f2e;
+  --color-red-300: #f4b3a7; --color-red-400: #f08a79; --color-red-500: #dd5744; --color-red-600: #c8402f; --color-red-700: #a8331f; --color-red-800: #7a2418; --color-red-900: #561a12; --color-red-950: #2e1b17;
+  --color-rose-400: #f08a79; --color-rose-500: #dd5744; --color-rose-600: #c8402f; --color-rose-700: #a8331f;
+  --color-pink-400: #de9aa8; --color-pink-500: #c97a8b; --color-pink-600: #a9606f;
+  --color-purple-400: #9fb0c9; --color-purple-500: #7f93b3; --color-purple-600: #667a9b;
+  --color-violet-400: #9fb0c9; --color-violet-500: #7f93b3;
+  --color-indigo-400: #9fb0c9; --color-indigo-500: #7f93b3;
+  --color-sky-400: #8fb3cf; --color-sky-500: #6e97b6; --color-blue-400: #8fb3cf; --color-blue-500: #6e97b6; --color-blue-600: #567e9d;
+  --color-cyan-400: #8fb3cf; --color-teal-400: #8fbf9f; --color-teal-500: #6fa684;
+  --color-zinc-50: #f6f0e4; --color-zinc-100: #efe6d6; --color-zinc-200: #e0d6c5; --color-zinc-300: #cbc1b2; --color-zinc-400: #a89f92; --color-zinc-500: #8c8377; --color-zinc-600: #6b6359; --color-zinc-700: #453d34; --color-zinc-800: #332d27; --color-zinc-900: #1f1b17; --color-zinc-950: #151210;
+
+  /* Typography */
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, "Hiragino Sans", "Yu Gothic UI", "Noto Sans CJK JP", "Noto Sans JP", sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+  --font-serif: "Shippori Mincho", "Hiragino Mincho ProN", "Yu Mincho", serif;
+
+  --text-display: 3.25rem;
+  --text-display--line-height: 1.08;
+  --text-title: 1.75rem;
+  --text-title--line-height: 1.2;
+  --text-heading: 1.125rem;
+  --text-heading--line-height: 1.35;
+
+  /* Radii */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+
+  /* Soft layered shadows */
+  --shadow-hairline: 0 0 0 1px rgb(242 235 222 / 0.04);
+  --shadow-soft: 0 1px 2px rgb(0 0 0 / 0.30), 0 8px 24px -12px rgb(0 0 0 / 0.55);
+  --shadow-lift: 0 2px 4px rgb(0 0 0 / 0.30), 0 18px 40px -16px rgb(0 0 0 / 0.65);
+
+  /* Motion */
+  --duration-fast: 120ms;
+  --duration-base: 180ms;
+  --duration-slow: 240ms;
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-rise: rise var(--duration-slow) var(--ease-out-soft) both;
+  --animate-fade: fade var(--duration-base) ease-out both;
 }
 
-/* Custom Stitch Scrollbar */
-.custom-scrollbar::-webkit-scrollbar {
-  width: 5px;
-  height: 5px;
+@keyframes rise {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
 }
-.custom-scrollbar::-webkit-scrollbar-track {
-  background: #051b22;
+@keyframes fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
-.custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #17424f;
-  border-radius: 4px;
-}
-.custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #284b5a;
+
+html {
+  color-scheme: dark;
+  scroll-behavior: smooth;
 }
 
 body {
-  font-family: 'Noto Sans JP', var(--font-geist-sans), sans-serif;
-  background-color: #082630;
-  color: #f0f0f0;
+  font-family: var(--font-sans);
+  background-color: var(--color-background-canvas);
+  color: var(--color-text-primary);
+  font-feature-settings: "palt" 0, "kern" 1;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
 }
+
+/* Paper grain: a very faint fixed noise layer so flat ink surfaces feel tactile */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 0.95  0 0 0 0 0.85  0 0 0 0.9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* Ink-wash glow behind the page, anchored top-centre */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: 520px;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(60% 100% at 50% 0%, rgb(200 64 47 / 0.07), transparent 70%);
+}
+
+::selection { background: var(--color-primary-container); color: #fff; }
+
+/* Focus: one consistent, visible ring for keyboard users */
+:where(a, button, input, select, textarea, summary, [role="button"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+/* Press feedback shared by buttons and links styled as buttons */
+.press { transition: transform var(--duration-fast) var(--ease-out-soft), background-color var(--duration-base), border-color var(--duration-base), color var(--duration-base); }
+.press:active { transform: scale(0.97); }
+
+.font-display { font-family: var(--font-display); font-feature-settings: "palt" 1; letter-spacing: -0.01em; }
+
+.custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+.custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+.custom-scrollbar::-webkit-scrollbar-thumb { background: var(--color-border-strong); border-radius: 4px; }
+.custom-scrollbar::-webkit-scrollbar-thumb:hover { background: var(--color-surface-highlight); }
 
 /* Furigana Display Modes */
-[data-furigana="hidden"] ruby rt {
-  display: none !important;
-}
+[data-furigana="hidden"] ruby rt { display: none !important; }
+[data-furigana="hover"] ruby rt { opacity: 0; transition: opacity 0.15s ease-in-out; }
+[data-furigana="hover"] ruby:hover rt { opacity: 1; }
+[data-furigana="always"] ruby rt { opacity: 1 !important; }
 
-[data-furigana="hover"] ruby rt {
-  opacity: 0;
-  transition: opacity 0.15s ease-in-out;
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
-
-[data-furigana="hover"] ruby:hover rt {
-  opacity: 1;
-}
-
-[data-furigana="always"] ruby rt {
-  opacity: 1 !important;
-}
-

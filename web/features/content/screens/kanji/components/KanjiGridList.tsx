@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { speakJapanese } from '../../../models/kana';
+import { Icon } from '@/core/components/Icon';
 
 export interface KanjiEntry {
   id: number;
@@ -42,11 +43,11 @@ export function KanjiGridList({
 }: KanjiGridListProps) {
   return (
     <section className="flex-1 min-w-0 flex flex-col gap-4">
-      <div className="bg-surface-base border border-border-hairline rounded-xl p-4 flex flex-col gap-3 shadow-md">
+      <div className="bg-surface-base border border-border-hairline rounded-xl p-4 flex flex-col gap-3 shadow-soft">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2">
-              <h1 className="text-xl font-bold text-text-primary">
+              <h1 className="font-display text-xl font-semibold text-text-primary">
                 JLPT {selectedLevel} Kanji Directory
               </h1>
             </div>
@@ -62,20 +63,20 @@ export function KanjiGridList({
               <button
                 onClick={() => onSetViewMode('grid')}
                 className={`px-2 py-1 rounded text-xs flex items-center transition ${
-                  viewMode === 'grid' ? 'bg-surface-muted text-white shadow-sm' : 'text-text-muted hover:text-white'
+                  viewMode === 'grid' ? 'bg-surface-muted text-text-primary shadow-sm' : 'text-text-muted hover:text-white'
                 }`}
                 title="Grid View"
               >
-                <span className="material-symbols-outlined text-[16px]">grid_view</span>
+                <Icon name="grid_view" className="text-[16px]" />
               </button>
               <button
                 onClick={() => onSetViewMode('table')}
                 className={`px-2 py-1 rounded text-xs flex items-center transition ${
-                  viewMode === 'table' ? 'bg-surface-muted text-white shadow-sm' : 'text-text-muted hover:text-white'
+                  viewMode === 'table' ? 'bg-surface-muted text-text-primary shadow-sm' : 'text-text-muted hover:text-white'
                 }`}
                 title="List View"
               >
-                <span className="material-symbols-outlined text-[16px]">table_rows</span>
+                <Icon name="table_rows" className="text-[16px]" />
               </button>
             </div>
           </div>
@@ -107,11 +108,11 @@ export function KanjiGridList({
               }`}
             >
               <div className="flex items-start justify-between">
-                <span className="px-1.5 py-0.2 rounded bg-surface-muted text-[9px] font-mono text-[#38bdf8] border border-[#17424f]">
+                <span className="px-1.5 py-0.2 rounded bg-surface-muted text-[9px] font-mono text-info border border-border-hairline">
                   {k.level || 'JLPT'}
                 </span>
                 <span className="text-[10px] font-mono text-accent-gold font-semibold">
-                  {k.strokes ? `${k.strokes} st.` : 'Glyph'}
+                  {k.strokes ? `${k.strokes} st.` : ''}
                 </span>
               </div>
               <div className="py-2.5 text-center">
@@ -145,7 +146,7 @@ export function KanjiGridList({
           >
             Previous
           </button>
-          <span className="px-3 py-1.5 rounded-lg bg-primary-container text-white text-xs font-mono font-bold shadow-sm">
+          <span className="px-3 py-1.5 rounded-lg bg-primary-container text-text-primary text-xs font-mono font-bold shadow-sm">
             {currentPage} / {totalPages}
           </span>
           <button

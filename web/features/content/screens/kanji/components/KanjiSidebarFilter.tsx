@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Icon } from '@/core/components/Icon';
 
 const COMMON_RADICALS = ['人', '水', '木', '食', '日', '手', '言', '糸'];
 
@@ -28,11 +29,11 @@ export function KanjiSidebarFilter({
   onSortChange,
 }: KanjiSidebarFilterProps) {
   return (
-    <aside className="w-full lg:w-[260px] flex-shrink-0 bg-surface-base border border-border-hairline rounded-xl p-4 flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] overflow-y-auto custom-scrollbar shadow-lg">
+    <aside className="w-full lg:w-[260px] flex-shrink-0 bg-surface-base border border-border-hairline rounded-xl p-4 flex flex-col gap-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] overflow-y-auto custom-scrollbar shadow-soft">
       <div className="flex flex-col gap-1.5">
         <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">INDEX SEARCH</span>
         <div className="relative flex items-center">
-          <span className="material-symbols-outlined absolute left-2.5 text-text-muted text-[17px]">search</span>
+          <Icon name="search" className="absolute left-2.5 text-text-muted text-[17px]" />
           <input
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
@@ -53,7 +54,7 @@ export function KanjiSidebarFilter({
             onClick={() => onSelectLevel('All')}
             className={`px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors flex items-center justify-between ${
               selectedLevel === 'All'
-                ? 'bg-surface-elevated border border-primary-container text-white font-semibold shadow-[0_0_12px_rgba(199,74,74,0.25)]'
+                ? 'bg-surface-elevated border border-primary-container text-text-primary font-semibold shadow-[0_0_12px_rgba(199,74,74,0.25)]'
                 : 'bg-surface-muted border border-border-subtle text-text-secondary hover:text-text-primary'
             }`}
           >
@@ -64,7 +65,7 @@ export function KanjiSidebarFilter({
             onClick={() => onSelectLevel('N5')}
             className={`px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors flex items-center justify-between ${
               selectedLevel === 'N5'
-                ? 'bg-surface-elevated border border-primary-container text-white font-semibold shadow-[0_0_12px_rgba(199,74,74,0.25)]'
+                ? 'bg-surface-elevated border border-primary-container text-text-primary font-semibold shadow-[0_0_12px_rgba(199,74,74,0.25)]'
                 : 'bg-surface-muted border border-border-subtle text-text-secondary hover:text-text-primary'
             }`}
           >
@@ -77,7 +78,7 @@ export function KanjiSidebarFilter({
               onClick={() => onSelectLevel(lvl)}
               className={`px-2.5 py-1.5 rounded-lg text-left text-xs transition-colors flex items-center justify-between ${
                 selectedLevel === lvl
-                  ? 'bg-surface-elevated border border-primary-container text-white font-semibold'
+                  ? 'bg-surface-elevated border border-primary-container text-text-primary font-semibold'
                   : 'bg-surface-muted border border-border-subtle text-text-secondary hover:text-text-primary'
               }`}
             >
@@ -101,13 +102,11 @@ export function KanjiSidebarFilter({
             <option>Stroke Count (Most first)</option>
             <option>Alphabetical (English Meaning)</option>
           </select>
-          <span className="material-symbols-outlined absolute right-2 top-2 text-text-muted text-[16px] pointer-events-none">
-            expand_more
-          </span>
+          <Icon name="expand_more" className="absolute right-2 top-2 text-text-muted text-[16px] pointer-events-none" />
         </div>
       </div>
 
-      <div className="flex flex-col gap-1.5">
+      <div className="flex flex-col gap-1.5 max-lg:hidden">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-bold uppercase tracking-wider text-text-muted">COMMON RADICALS</span>
           <button
@@ -138,9 +137,9 @@ export function KanjiSidebarFilter({
         </div>
       </div>
 
-      <div className="mt-auto p-3 bg-tatami-canvas border border-border-hairline rounded-lg flex flex-col gap-1.5">
+      <div className="mt-auto max-lg:hidden p-3 bg-tatami-canvas border border-border-hairline rounded-lg flex flex-col gap-1.5">
         <div className="flex items-center gap-2">
-          <span className="material-symbols-outlined text-accent-gold text-[18px]">verified</span>
+          <Icon name="verified" className="text-accent-gold text-[18px]" />
           <span className="text-xs text-text-primary font-bold">JLPT {selectedLevel} Directory</span>
         </div>
         <p className="text-[11px] text-text-muted leading-tight">

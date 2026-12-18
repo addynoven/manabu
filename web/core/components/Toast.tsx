@@ -29,7 +29,7 @@ export function Toast({ message, type = 'info', duration = 3000, onClose }: Toas
   }[type];
 
   return (
-    <div className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl border text-sm font-medium shadow-2xl backdrop-blur-md transition-all ${bg}`}>
+    <div className={`fixed bottom-6 right-6 z-50 px-4 py-3 rounded-xl border text-sm font-medium shadow-lift backdrop-blur-md transition-all ${bg}`}>
       {message}
     </div>
   );
