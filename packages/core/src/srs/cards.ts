@@ -9,6 +9,26 @@ export function kanjiCardId(character: string): string {
   return `kanji:${character}`;
 }
 
+/** Grammar cards are keyed by the stable point id from the content bundle (e.g. "g4_20"). */
+export function grammarCardId(pointId: string): string {
+  return `grammar:${pointId}`;
+}
+
+export interface GrammarFaceSource {
+  pattern: string;
+  formation: string;
+  meaning: string;
+}
+
+/** Front is the pattern, reading line is how it is formed, meaning is the English gloss. */
+export function grammarCardFace(point: GrammarFaceSource): CardFace {
+  return { front: point.pattern, reading: point.formation, meaning: point.meaning };
+}
+
+export function grammarCardSeeds(pointIds: readonly string[]): CardSeed[] {
+  return [...new Set(pointIds)].map((pointId) => ({ cardId: grammarCardId(pointId), cardType: 'grammar' }));
+}
+
 export interface CardSeed {
   cardId: string;
   cardType: SrsCardType;
