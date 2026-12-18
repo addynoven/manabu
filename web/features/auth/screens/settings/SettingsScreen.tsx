@@ -6,7 +6,7 @@ import { AuthGate, useAuth } from '@/features/auth';
 import { firebaseAuth } from '@/core/api/firebaseClient';
 import { speakJapanese } from '@/features/content';
 import { getWeekId } from '@/core/utils/helpers';
-import { VisualThemePanel } from './components';
+import { AboutLinks, VisualThemePanel } from './components';
 import { Volume2, Sliders, Palette } from 'lucide-react';
 
 export function SettingsScreen() {
@@ -303,6 +303,8 @@ export function SettingsScreen() {
                   </div>
                 </div>
               )}
+
+              <AboutLinks />
 
               <div className="sticky bottom-6 z-40 bg-surface-container-high/95 backdrop-blur-md border border-border-hairline rounded-xl p-4 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-4">
                 <div className="flex items-center gap-2.5 text-xs text-text-secondary">

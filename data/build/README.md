@@ -26,3 +26,5 @@ Drafting (needs the oMLX env, never commit keys): `set -a; . ~/.config/omlx-mac.
 Curriculum themes (`themes.json`) use gloss keywords, `wordPattern`, and JMdict `fields` tags (law, comp, med, ...); themed words claim their best-fitting unit before leftovers fill the quota.
 
 Sentences without a named author are dropped (CC BY requires attribution). Output is sorted and compact so hashes are stable.
+
+Attribution: `python3 -I build.py attribution` regenerates `data/ATTRIBUTION.md` and the web `/credits` data from `sources.json` + `credits_extra.json`; the content tests fail when they drift or when a Reader story cites an uncredited source.
