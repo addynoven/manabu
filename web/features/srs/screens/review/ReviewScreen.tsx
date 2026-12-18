@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
-import { StitchHeader } from '@/core/components/StitchHeader';
+import { StitchHeader } from '@/features/shell';
 import { AuthGate } from '@/features/auth';
 import { speakJapanese } from '@/features/content';
 import { Zap, RefreshCw } from 'lucide-react';
@@ -42,6 +42,7 @@ const STAGE_COLORS = [
 export function ReviewScreen() {
   const { dueQueue, allCards, stageSummary, loading: queueLoading, submitReview, refetch } = useSrsQueue();
 
+  const [renderedAtMs] = useState(() => Date.now());
   const [isReviewing, setIsReviewing] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showAnswer, setShowAnswer] = useState(false);
@@ -161,7 +162,7 @@ export function ReviewScreen() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
                 {allCards.slice(0, 30).map((item) => {
-                  const isDue = item.dueAt <= Date.now() && item.stage < 9;
+                  const isDue = item.dueAt <= renderedAtMs && item.stage < 9;
                   return (
                     <div
                       key={item.id}

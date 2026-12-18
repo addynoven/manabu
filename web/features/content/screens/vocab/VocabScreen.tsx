@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { StitchHeader } from '@/core/components/StitchHeader';
+import { StitchHeader } from '@/features/shell';
 import { fetchWithAuth } from '@/core/api/httpClient';
 import vocabN5 from '@/data/vocab_n5.json';
 import vocabN4 from '@/data/vocab_n4.json';

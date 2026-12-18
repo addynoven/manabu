@@ -2,8 +2,8 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import confetti from 'canvas-confetti';
-import { AuthGate } from '@/features/auth/components/AuthGate';
-import { StitchHeader } from '@/core/components/StitchHeader';
+import { AuthGate } from '@/features/auth';
+import { StitchHeader } from '@/features/shell';
 import { MANABU_CURRICULUM, CurriculumUnit, UnitLesson, LessonExercise } from '../../models/curriculum';
 import { speakJapanese } from '../../models/kana';
 import { syncContentWithBackend, getCachedBundle } from '../../store/contentStore';

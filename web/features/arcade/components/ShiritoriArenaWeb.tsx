@@ -12,9 +12,9 @@ import {
   getBotShiritoriMove,
   getPlayerSuggestions,
 } from '../engine/shiritoriEngine';
-import { speakJapanese } from '@/features/content/models/kana';
-import { duelClient, DuelState } from '@/features/duels/repositories/duelClient';
-import { useAuth } from '@/features/auth/hooks/useAuth';
+import { speakJapanese } from '@/features/content';
+import { duelClient, DuelState } from '@/features/duels';
+import { useAuth } from '@/features/auth';
 import {
   Timer,
   Volume2,
@@ -413,7 +413,7 @@ export function ShiritoriArenaWeb({
 
       {isMultiplayer && duelState?.opponentGone && !gameOver && (
         <div className="p-3 bg-amber-500/15 border border-amber-500/30 rounded-2xl flex items-center justify-between text-xs text-amber-300 font-bold animate-pulse">
-          <span>⚠️ {duelState.opponent?.displayName || 'Opponent'} seems disconnected. Forfeiting in 15s if they don't return...</span>
+          <span>⚠️ {duelState.opponent?.displayName || 'Opponent'} seems disconnected. Forfeiting in 15s if they don&apos;t return...</span>
         </div>
       )}
 

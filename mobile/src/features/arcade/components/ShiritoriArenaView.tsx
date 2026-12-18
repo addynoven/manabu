@@ -90,7 +90,7 @@ export function ShiritoriArenaView({
     ? 20
     : 30;
   const [timeLeft, setTimeLeft] = useState(TURN_SECONDS);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Game Over state
   const [gameOver, setGameOver] = useState<{

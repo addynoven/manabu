@@ -77,10 +77,10 @@ export function KarutaBattleView({
   const [isRoundActive, setIsRoundActive] = useState(false);
   const [isMatchOver, setIsMatchOver] = useState(false);
   const roundStartTimeRef = useRef<number>(0);
-  const botTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const transitionTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const introTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const otetsukiTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const botTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const transitionTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const introTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const otetsukiTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Animations using useState for React 19 safety
   const [timerAnim] = useState(() => new Animated.Value(1));

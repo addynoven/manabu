@@ -171,7 +171,7 @@ export class DuelService {
     intervalMs = 700
   ): () => void {
     let cancelled = false;
-    let timer: NodeJS.Timeout | null = null;
+    let timer: ReturnType<typeof setTimeout> | null = null;
 
     const poll = async () => {
       if (cancelled) return;

@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-import { Providers } from "@/core/components/Providers";
+import { Providers } from "@/features/shell";
 
 export const metadata: Metadata = {
   title: "Manabu - Japanese Dojo & Curriculum",

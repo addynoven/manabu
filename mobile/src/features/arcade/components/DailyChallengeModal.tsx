@@ -59,7 +59,7 @@ export function DailyChallengeModal({ visible, onClose }: DailyChallengeModalPro
   const [isFinished, setIsFinished] = useState(false);
   const [finalScore, setFinalScore] = useState(0);
 
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const friends = useCommunityStore(state => state.data?.friends) ?? EMPTY_FRIENDS;
   const { displayName, avatarEmoji } = useProgressStore();

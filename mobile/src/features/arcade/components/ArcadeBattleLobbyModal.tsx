@@ -66,8 +66,8 @@ export function ArcadeBattleLobbyModal({
   const [searchElapsed, setSearchElapsed] = useState(0);
   const [challengingUid, setChallengingUid] = useState<string | null>(null);
 
-  const searchTimerRef = useRef<NodeJS.Timeout | null>(null);
-  const searchPollRef = useRef<NodeJS.Timeout | null>(null);
+  const searchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const searchPollRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const isSearchingRef = useRef<boolean>(false);
 
   useEffect(() => {

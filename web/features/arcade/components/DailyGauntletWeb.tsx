@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import confetti from 'canvas-confetti';
-import { HIRAGANA_DATA, speakJapanese } from '@/features/content/models/kana';
+import { HIRAGANA_DATA, speakJapanese } from '@/features/content';
 import kanjiN5 from '@/data/kanji_n5.json';
 import vocabN5 from '@/data/vocab_n5.json';
 import { fetchWithAuth } from '@/core/api/httpClient';
-import { useAuth } from '@/features/auth/hooks/useAuth';
+import { useAuth } from '@/features/auth';
 import { Trophy, Timer, CheckCircle, XCircle, RotateCcw, Sparkles, Flame, ArrowRight } from 'lucide-react';
 
 interface DailyGauntletWebProps {

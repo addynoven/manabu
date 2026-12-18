@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { DuelGameType } from '@/features/duels/repositories/duelClient';
+import { DuelGameType } from '@/features/duels';
 import { Swords, Bot, Zap, Gamepad2, Flame } from 'lucide-react';
 
 interface ArcadeGameCatalogProps {

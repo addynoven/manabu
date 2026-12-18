@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useMemo } from 'react';
-import { StitchHeader } from '@/core/components/StitchHeader';
+import { StitchHeader } from '@/features/shell';
 import { speakJapanese } from '../../models/kana';
 import { getCharacterStrokeData } from '../../models/strokeData';
 import n5Kanji from '@/data/kanji_n5.json';
