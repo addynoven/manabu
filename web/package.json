@@ -7,6 +7,7 @@
     "prebuild": "node -e \"const fs = require('fs'); if (fs.existsSync('./scripts/export_curriculum_to_web.ts')) { require('child_process').execSync('bun run ./scripts/export_curriculum_to_web.ts', { stdio: 'inherit' }); } else { console.log('Using pre-bundled curriculum.json'); }\"",
     "sync:strokes": "cp ../data/bundles/strokes.json public/content/strokes.json",
     "sync:curriculum": "bun run ./scripts/export_curriculum_to_web.ts",
+    "sync:bundles": "bun run ./scripts/sync_content_bundles.ts",
     "gen:feature": "bun scripts/gen-feature.ts",
     "typecheck": "tsc --noEmit",
     "test": "bun test --path-ignore-patterns \"**/*.integration.test.ts\"",

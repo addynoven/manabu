@@ -1,4 +1,4 @@
-import { cardSeedsForLesson, dayKeyOf, kanjiCardId, vocabCardId, SyncResponseSchema, type CardSeed, type SrsSnapshot } from '@manabu/core';
+import { cardSeedsForLesson, dayKeyOf, grammarCardId, grammarCardSeeds, kanjiCardId, vocabCardId, SyncResponseSchema, type CardSeed, type SrsSnapshot } from '@manabu/core';
 import { fetchWithAuth } from '@/core/api/httpClient';
 import { recordLessonCompletion } from '../repositories/srsPreferences';
 import { loadCardContent } from '../data/cardFaceIndex';
@@ -71,5 +71,19 @@ export async function listVocabWords(uid: string | null): Promise<Set<string>> {
 
 export async function addVocabWords(words: readonly string[], uid: string | null): Promise<void> {
   await createCards(srsContext(uid), words.map((word) => ({ cardId: vocabCardId(word), cardType: 'vocab' as const })));
+  void syncIfSignedIn(uid);
+}
+
+/** Grammar point ids the learner already has a card for. */
+export async function listGrammarPointIds(uid: string | null): Promise<Set<string>> {
+  const snapshot = await loadSnapshot(srsContext(uid));
+  const prefix = grammarCardId('');
+  return new Set(
+    snapshot.cards.filter((card) => !card.deleted && card.cardId.startsWith(prefix)).map((card) => card.cardId.slice(prefix.length)),
+  );
+}
+
+export async function addGrammarPoints(pointIds: readonly string[], uid: string | null): Promise<void> {
+  await createCards(srsContext(uid), grammarCardSeeds(pointIds));
   void syncIfSignedIn(uid);
 }

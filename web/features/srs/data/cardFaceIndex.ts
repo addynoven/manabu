@@ -1,5 +1,5 @@
 import type { CardFace, CardFaceIndex } from '@manabu/core';
-import { kanjiCardId, vocabCardId } from '@manabu/core';
+import { grammarCardFace, grammarCardId, kanjiCardId, vocabCardId } from '@manabu/core';
 
 interface VocabEntry {
   kanji: string;
@@ -18,6 +18,12 @@ interface ExerciseEntry {
   prompt?: string;
   subPrompt?: string;
   correctAnswer?: string;
+}
+interface GrammarEntry {
+  id: string;
+  pattern: string;
+  formation: string;
+  meaning: string;
 }
 interface CurriculumUnit {
   lessons: Array<{ exercises: ExerciseEntry[] }>;
@@ -61,8 +67,9 @@ async function buildCardContent(): Promise<CardContent> {
   const faces = new Map<string, CardFace>();
   const kanjiCharacters = new Set<string>();
 
-  const [curriculum, ...levels] = await Promise.all([
+  const [curriculum, grammar, ...levels] = await Promise.all([
     import('@/data/curriculum.json'),
+    import('@/data/grammar.json'),
     ...DICTIONARY_LOADERS.map((load) => load()),
   ]);
 
@@ -72,6 +79,10 @@ async function buildCardContent(): Promise<CardContent> {
         if (!faces.has(exercise.id)) faces.set(exercise.id, legacyExerciseFace(exercise));
       }
     }
+  }
+
+  for (const point of grammar.default as unknown as GrammarEntry[]) {
+    faces.set(grammarCardId(point.id), grammarCardFace(point));
   }
 
   levels.forEach((module, position) => {
