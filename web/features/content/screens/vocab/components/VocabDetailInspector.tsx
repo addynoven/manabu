@@ -138,7 +138,7 @@ export function VocabDetailInspector({
 
   return (
     <aside className="lg:col-span-5 lg:sticky lg:top-24 space-y-4">
-      <div className="bg-surface-base border border-border-hairline rounded-xl p-5 shadow-2xl space-y-5">
+      <div className="bg-surface-base border border-border-hairline rounded-xl p-5 shadow-lift space-y-5">
         <div className="pb-4 border-b border-border-hairline space-y-4">
           <div className="flex items-start justify-between gap-4">
             <div>
@@ -169,7 +169,7 @@ export function VocabDetailInspector({
             <div className="flex flex-col items-center gap-1">
               <button
                 onClick={() => speakJapanese(selectedWord.kanji || selectedWord.kana)}
-                className="w-14 h-14 rounded-full bg-primary-container text-white flex items-center justify-center shadow-[0_4px_16px_rgba(199,74,74,0.4)] hover:bg-primary-hover active:bg-primary-active transition-all group"
+                className="w-14 h-14 rounded-full bg-primary-container text-text-primary flex items-center justify-center shadow-[0_4px_16px_rgba(199,74,74,0.4)] hover:bg-primary-hover active:bg-primary-active transition-all group"
                 title="Listen Native Pronunciation"
               >
                 <Volume2 size={28} />
@@ -191,7 +191,7 @@ export function VocabDetailInspector({
                   onClick={() => onSetSpeechSpeed(spd)}
                   className={`px-2 py-0.5 rounded text-[11px] font-mono transition ${
                     speechSpeed === spd
-                      ? 'font-bold text-white bg-primary-container shadow-[0_0_8px_rgba(199,74,74,0.4)]'
+                      ? 'font-bold text-text-primary bg-primary-container shadow-[0_0_8px_rgba(199,74,74,0.4)]'
                       : 'text-text-secondary hover:text-white bg-surface-muted border border-border-hairline'
                   }`}
                 >
@@ -205,7 +205,7 @@ export function VocabDetailInspector({
         {/* 🎙️ Web Speech API Microphone Pronunciation Verification Section */}
         <div className="space-y-3 p-4 bg-background-deep border border-border-hairline rounded-xl">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-bold text-white flex items-center gap-1.5 uppercase tracking-wider font-mono">
+            <span className="text-xs font-bold text-text-primary flex items-center gap-1.5 uppercase tracking-wider font-mono">
               <Mic size={15} className="text-info" />
               Voice Pronunciation Verification
             </span>
@@ -215,9 +215,9 @@ export function VocabDetailInspector({
           <div className="flex items-center justify-between gap-3">
             <button
               onClick={handleStartSpeechToText}
-              className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-md ${
+              className={`flex-1 py-2.5 px-4 rounded-xl text-xs font-bold transition flex items-center justify-center gap-2 shadow-soft ${
                 isListening
-                  ? 'bg-red-500 text-white animate-pulse'
+                  ? 'bg-red-500 text-text-primary animate-pulse'
                   : 'bg-surface-muted hover:bg-border-hairline text-info border border-border-hairline'
               }`}
             >
@@ -247,12 +247,12 @@ export function VocabDetailInspector({
                   {matchScore >= 70 ? <CheckCircle2 size={14} /> : <XCircle size={14} />}
                   <span>{matchScore >= 70 ? 'PASSED (≥70%)' : 'TRY AGAIN (<70%)'}</span>
                 </span>
-                <span className="font-black text-sm">{matchScore}% Match</span>
+                <span className="font-semibold text-sm">{matchScore}% Match</span>
               </div>
 
               <div className="text-[11px] space-y-1">
-                <div><span className="opacity-70">Target:</span> <span className="font-bold text-white font-serif">{cleanTarget}</span></div>
-                <div><span className="opacity-70">Heard:</span> <span className="font-bold text-white font-serif">{recognizedText}</span></div>
+                <div><span className="opacity-70">Target:</span> <span className="font-bold text-text-primary font-serif">{cleanTarget}</span></div>
+                <div><span className="opacity-70">Heard:</span> <span className="font-bold text-text-primary font-serif">{recognizedText}</span></div>
               </div>
 
               <div className="flex flex-wrap gap-1 pt-1 justify-center">
@@ -344,7 +344,7 @@ export function VocabDetailInspector({
         <div className="space-y-2.5 pt-3 border-t border-border-hairline">
           <button
             onClick={() => onAddToCram(selectedWord.kanji || selectedWord.kana)}
-            className="w-full py-3 px-4 rounded-xl bg-primary-container text-white font-bold text-xs flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(199,74,74,0.4)] hover:bg-primary-hover active:bg-primary-active transition-all"
+            className="w-full py-3 px-4 rounded-xl bg-primary-container text-text-primary font-bold text-xs flex items-center justify-center gap-2 shadow-[0_4px_16px_rgba(199,74,74,0.4)] hover:bg-primary-hover active:bg-primary-active transition-all"
           >
             <Icon name="add_circle" className="text-[18px]" />
             <span>+ Add to Live PostgreSQL SRS Review Deck →</span>

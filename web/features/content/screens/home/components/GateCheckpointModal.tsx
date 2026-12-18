@@ -21,7 +21,7 @@ export function GateCheckpointModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-surface-container-lowest/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-5">
+      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-md w-full p-6 shadow-lift space-y-5">
         <div className="flex items-start justify-between border-b border-border-hairline pb-3">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-lg bg-accent-gold-subtle border border-accent-gold/50 flex items-center justify-center text-accent-gold">
@@ -60,7 +60,7 @@ export function GateCheckpointModal({
           </button>
           <button
             onClick={() => onPassGate(gateUnit.id)}
-            className="flex-1 py-2.5 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-xs font-bold transition shadow-md"
+            className="flex-1 py-2.5 rounded-lg bg-primary-container hover:bg-primary-hover text-text-primary text-xs font-bold transition shadow-soft"
           >
             Pass Revision Checkpoint
           </button>

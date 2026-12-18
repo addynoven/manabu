@@ -160,7 +160,7 @@ export function KanaSnakeWeb({ onExit }: KanaSnakeWebProps) {
             🐍
           </div>
           <div>
-            <h1 className="text-sm font-bold text-white">蛇行道 • Kana Snake</h1>
+            <h1 className="font-display text-sm font-semibold text-white">蛇行道 • Kana Snake</h1>
             <p className="text-[11px] text-text-secondary">Eat the target kana character to grow your snake.</p>
           </div>
         </div>

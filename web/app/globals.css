@@ -93,8 +93,9 @@
   --radius-xs: 4px;
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 20px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
 
   /* Soft layered shadows */
   --shadow-hairline: 0 0 0 1px rgb(242 235 222 / 0.04);

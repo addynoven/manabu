@@ -42,7 +42,7 @@ export function VisualThemePanel({
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-text-primary">Bunpro Dark Learning</span>
               {theme === 'bunpro' && (
-                <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-white">
+                <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-text-primary">
                   <Icon name="check" className="text-[12px] font-bold" />
                 </span>
               )}
@@ -68,7 +68,7 @@ export function VisualThemePanel({
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-text-primary">Nocturnal Obsidian</span>
               {theme === 'obsidian' && (
-                <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-white">
+                <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-text-primary">
                   <Icon name="check" className="text-[12px] font-bold" />
                 </span>
               )}
@@ -94,7 +94,7 @@ export function VisualThemePanel({
             <div className="flex items-center justify-between mb-2">
               <span className="text-xs font-bold text-text-primary">Alabaster Paper</span>
               {theme === 'alabaster' && (
-                <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-white">
+                <span className="w-4 h-4 rounded-full bg-primary-container flex items-center justify-center text-text-primary">
                   <Icon name="check" className="text-[12px] font-bold" />
                 </span>
               )}

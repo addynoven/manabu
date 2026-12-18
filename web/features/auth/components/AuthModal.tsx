@@ -74,7 +74,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-background-deep/90 backdrop-blur-sm animate-in fade-in duration-200">
       <div
-        className="relative w-full max-w-md bg-surface-base border border-border-hairline rounded-xl shadow-2xl overflow-hidden p-6 md:p-8"
+        className="relative w-full max-w-md bg-surface-base border border-border-hairline rounded-xl shadow-lift overflow-hidden p-6 md:p-8"
         onClick={(e) => e.stopPropagation()}
       >
         <button
@@ -86,10 +86,10 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
         </button>
 
         <div className="text-center mb-6">
-          <div className="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 to-red-700 items-center justify-center text-3xl shadow-lg shadow-red-950/60 mb-3">
-            🥋
+          <div className="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-br from-red-500 to-red-700 items-center justify-center text-3xl shadow-soft shadow-red-950/60 mb-3">
+            <span className="font-display">学</span>
           </div>
-          <h2 className="text-xl font-bold text-white tracking-tight">
+          <h2 className="text-xl font-bold text-text-primary tracking-tight">
             {mode === 'signin' ? 'Welcome Back to Manabu' : 'Join the Manabu Dojo'}
           </h2>
           <p className="text-xs text-text-secondary mt-1">
@@ -105,7 +105,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
             onClick={() => handleModeChange('signin')}
             className={`flex-1 py-2 text-xs font-semibold rounded-xl transition ${
               mode === 'signin'
-                ? 'bg-surface-muted text-white shadow-sm'
+                ? 'bg-surface-muted text-text-primary shadow-sm'
                 : 'text-text-secondary hover:text-text-primary'
             }`}
           >
@@ -116,7 +116,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
             onClick={() => handleModeChange('signup')}
             className={`flex-1 py-2 text-xs font-semibold rounded-xl transition ${
               mode === 'signup'
-                ? 'bg-surface-muted text-white shadow-sm'
+                ? 'bg-surface-muted text-text-primary shadow-sm'
                 : 'text-text-secondary hover:text-text-primary'
             }`}
           >
@@ -135,7 +135,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
           type="button"
           onClick={handleGoogleSignIn}
           disabled={submitting}
-          className="w-full flex items-center justify-center gap-3 py-3 px-4 bg-white hover:bg-neutral-100 text-neutral-900 font-semibold rounded-2xl transition shadow-md disabled:opacity-60 cursor-pointer"
+          className="w-full flex items-center justify-center gap-3 py-3 px-4 bg-white hover:bg-neutral-100 text-neutral-900 font-semibold rounded-2xl transition shadow-soft disabled:opacity-60 cursor-pointer"
         >
           <svg className="w-5 h-5" viewBox="0 0 24 24">
             <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -169,7 +169,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="e.g. Kenji, Sakura..."
                   maxLength={24}
-                  className="w-full pl-10 pr-4 py-2.5 bg-background-deep border border-border-hairline rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-500 transition"
+                  className="w-full pl-10 pr-4 py-2.5 bg-background-deep border border-border-hairline rounded-xl text-sm text-text-primary placeholder-neutral-500 focus:outline-none focus:border-red-500 transition"
                 />
               </div>
             </div>
@@ -187,7 +187,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="you@domain.com"
-                className="w-full pl-10 pr-4 py-2.5 bg-background-deep border border-border-hairline rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-500 transition"
+                className="w-full pl-10 pr-4 py-2.5 bg-background-deep border border-border-hairline rounded-xl text-sm text-text-primary placeholder-neutral-500 focus:outline-none focus:border-red-500 transition"
               />
             </div>
           </div>
@@ -205,7 +205,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="At least 6 characters"
                 minLength={6}
-                className="w-full pl-10 pr-10 py-2.5 bg-background-deep border border-border-hairline rounded-xl text-sm text-white placeholder-neutral-500 focus:outline-none focus:border-red-500 transition"
+                className="w-full pl-10 pr-10 py-2.5 bg-background-deep border border-border-hairline rounded-xl text-sm text-text-primary placeholder-neutral-500 focus:outline-none focus:border-red-500 transition"
               />
               <button
                 type="button"
@@ -220,7 +220,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
           <button
             type="submit"
             disabled={submitting}
-            className="w-full mt-2 py-3 bg-primary-container hover:bg-primary-hover text-white font-bold rounded-2xl text-sm transition shadow-lg shadow-red-950/40 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
+            className="w-full mt-2 py-3 bg-primary-container hover:bg-primary-hover text-text-primary font-bold rounded-2xl text-sm transition shadow-soft shadow-red-950/40 flex items-center justify-center gap-2 disabled:opacity-60 cursor-pointer"
           >
             {submitting ? (
               <>
@@ -236,7 +236,7 @@ export function AuthModal({ isOpen, onClose, defaultMode = 'signin' }: AuthModal
         </form>
 
         <p className="text-[11px] text-text-muted text-center mt-5">
-          🔒 Secure Firebase Auth & synced directly with PostgreSQL.
+          Secure Firebase Auth & synced directly with PostgreSQL.
         </p>
       </div>
     </div>

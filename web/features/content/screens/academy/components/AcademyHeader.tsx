@@ -114,7 +114,7 @@ export function AcademyHeader({
                 onClick={() => onSelectTier(tier)}
                 className={`px-2.5 py-0.5 rounded font-semibold transition-all ${
                   selectedTier === tier
-                    ? 'bg-primary-container text-white shadow-sm'
+                    ? 'bg-primary-container text-text-primary shadow-sm'
                     : 'text-text-muted hover:text-text-primary'
                 }`}
               >
@@ -127,7 +127,7 @@ export function AcademyHeader({
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
           <div>
             <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold text-text-primary tracking-tight">
+              <h1 className="font-display text-2xl font-semibold text-text-primary tracking-tight">
                 JLPT {selectedTier} Grammar &amp; Guides
               </h1>
             </div>
@@ -168,7 +168,7 @@ export function AcademyHeader({
                   onClick={() => onCategoryChange(cat.id)}
                   className={`px-2.5 py-1.5 rounded-lg text-xs capitalize transition-all ${
                     activeCategory === cat.id
-                      ? 'bg-surface-container border border-primary-container text-white font-medium shadow-sm'
+                      ? 'bg-surface-container border border-primary-container text-text-primary font-medium shadow-sm'
                       : 'hover:bg-surface-muted border border-transparent text-text-secondary hover:text-text-primary'
                   }`}
                 >

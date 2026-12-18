@@ -140,13 +140,13 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
 
   return (
     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-lg w-full p-6 shadow-2xl relative overflow-hidden flex flex-col space-y-6">
+      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-lg w-full p-6 shadow-lift relative overflow-hidden flex flex-col space-y-6">
         {/* Modal Top Bar */}
         <div className="flex items-center justify-between border-b border-border-hairline pb-4">
           <div className="flex items-center space-x-2">
             <Icon name="bolt" className="text-accent-gold text-2xl" />
             <div>
-              <h2 className="text-lg font-bold text-white">Conjugation Speed Drill</h2>
+              <h2 className="text-lg font-bold text-text-primary">Conjugation Speed Drill</h2>
               <p className="text-xs text-text-muted">Test your inflection speed under time pressure</p>
             </div>
           </div>
@@ -181,7 +181,7 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
               <div className="text-xs text-text-muted uppercase tracking-wider font-mono">
                 Target Form: <span className="text-accent-gold font-bold">{currentQuestion.formDef.nameJa} ({currentQuestion.formDef.name})</span>
               </div>
-              <div className="text-4xl font-extrabold text-white font-serif tracking-tight">
+              <div className="text-4xl font-semibold text-text-primary font-serif tracking-tight">
                 {currentQuestion.verb.kanji}
               </div>
               <div className="text-xs text-text-secondary">
@@ -196,7 +196,7 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
                   'bg-surface-container hover:bg-surface-muted border-border-hairline text-text-primary';
                 if (selectedOption !== null) {
                   if (option === currentQuestion.correctAnswer) {
-                    btnStyle = 'bg-success-subtle border-success text-success font-bold shadow-md';
+                    btnStyle = 'bg-success-subtle border-success text-success font-bold shadow-soft';
                   } else if (option === selectedOption) {
                     btnStyle = 'bg-primary-subtle border-primary-container text-primary font-bold';
                   } else {
@@ -222,7 +222,7 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
         {isFinished && (
           <div className="p-6 text-center space-y-4">
             <Icon name="emoji_events" className="text-5xl text-accent-gold animate-bounce" />
-            <h3 className="text-2xl font-extrabold text-white">Drill Complete!</h3>
+            <h3 className="text-2xl font-semibold text-text-primary">Drill Complete!</h3>
             <div className="p-4 rounded-xl bg-surface-container border border-border-hairline space-y-2 text-sm font-mono">
               <div className="flex justify-between">
                 <span className="text-text-muted">Final Score:</span>
@@ -245,7 +245,7 @@ export function SpeedDrillModal({ isOpen, onClose, onSpeak }: SpeedDrillModalPro
                   setIsCorrect(null);
                   setCurrentQuestion(generateQuestion());
                 }}
-                className="flex-1 bg-primary-container hover:bg-primary-hover text-white font-bold py-2.5 rounded-xl transition-all shadow-md"
+                className="flex-1 bg-primary-container hover:bg-primary-hover text-text-primary font-bold py-2.5 rounded-xl transition-all shadow-soft"
               >
                 Play Again
               </button>

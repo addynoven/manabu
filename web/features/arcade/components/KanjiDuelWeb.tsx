@@ -176,7 +176,7 @@ export function KanjiDuelWeb({ onExit }: KanjiDuelWebProps) {
             ⚡
           </div>
           <div>
-            <h1 className="text-sm font-bold text-white">漢字決闘 • Kanji Duel</h1>
+            <h1 className="font-display text-sm font-semibold text-white">漢字決闘 • Kanji Duel</h1>
             <p className="text-[11px] text-text-secondary">
               1000 HP Speed Strike Combat • vs {botProfile.name}
             </p>

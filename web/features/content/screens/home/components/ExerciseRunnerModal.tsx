@@ -47,7 +47,7 @@ export function ExerciseRunnerModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-surface-container-lowest/85 backdrop-blur-md flex items-center justify-center p-4">
-      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-2xl space-y-6 relative">
+      <div className="bg-surface-base border border-border-hairline rounded-2xl max-w-2xl w-full p-6 md:p-8 shadow-lift space-y-6 relative">
         <button
           onClick={onClose}
           className="absolute top-5 right-5 p-2 text-text-secondary hover:text-text-primary bg-surface-muted border border-border-hairline rounded-lg transition"
@@ -153,7 +153,7 @@ export function ExerciseRunnerModal({
                   return (
                     <div className="text-center space-y-2">
 
-                      <div className={`text-3xl md:text-5xl font-black text-text-primary tracking-wide my-2 ${isJapaneseMainText ? 'font-serif' : ''}`}>
+                      <div className={`text-3xl md:text-5xl font-semibold text-text-primary tracking-wide my-2 ${isJapaneseMainText ? 'font-serif' : ''}`}>
                         {mainText}
                       </div>
 
@@ -182,7 +182,7 @@ export function ExerciseRunnerModal({
                         btnStyle = 'bg-error-container/50 border-primary text-primary font-bold';
                       }
                     } else if (isSelected) {
-                      btnStyle = 'bg-primary-subtle border-primary-container text-white font-bold shadow-sm';
+                      btnStyle = 'bg-primary-subtle border-primary-container text-text-primary font-bold shadow-sm';
                     }
 
                     return (
@@ -203,7 +203,7 @@ export function ExerciseRunnerModal({
                     <button
                       disabled={!selectedOption}
                       onClick={onCheckAnswer}
-                      className="px-6 py-2.5 bg-primary-container hover:bg-primary-hover disabled:opacity-40 text-white rounded-xl text-xs font-bold shadow-md transition"
+                      className="px-6 py-2.5 bg-primary-container hover:bg-primary-hover disabled:opacity-40 text-text-primary rounded-xl text-xs font-bold shadow-soft transition"
                     >
                       Check Answer
                     </button>
@@ -233,7 +233,7 @@ export function ExerciseRunnerModal({
               <X size={18} />
             </button>
 
-            <div className="w-20 h-20 rounded-2xl bg-success-subtle border-2 border-success text-success mx-auto flex items-center justify-center shadow-xl shadow-emerald-950/50">
+            <div className="w-20 h-20 rounded-2xl bg-success-subtle border-2 border-success text-success mx-auto flex items-center justify-center shadow-lift shadow-emerald-950/50">
               <CheckCircle2 size={44} />
             </div>
 
@@ -241,7 +241,7 @@ export function ExerciseRunnerModal({
               <span className="px-3 py-1 rounded-full bg-accent-gold-subtle border border-accent-gold/50 text-accent-gold text-xs font-mono font-bold uppercase tracking-wider">
                 +20 XP CREDITED
               </span>
-              <h3 className="text-3xl font-black text-white font-serif">{activeLesson.title} Complete!</h3>
+              <h3 className="text-3xl font-semibold text-text-primary font-serif">{activeLesson.title} Complete!</h3>
               <p className="text-xs text-text-secondary max-w-sm mx-auto">
                 All {activeLesson.exercises.length} drills cleared! Your progress has been synced to your Dojo Belt and SRS Review Queue.
               </p>
@@ -250,7 +250,7 @@ export function ExerciseRunnerModal({
             <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
               <button
                 onClick={onClose}
-                className="w-full sm:w-auto px-8 py-3.5 bg-primary-container hover:bg-primary-hover text-white rounded-xl text-xs font-bold shadow-lg shadow-red-950/50 transition flex items-center justify-center gap-2"
+                className="w-full sm:w-auto px-8 py-3.5 bg-primary-container hover:bg-primary-hover text-text-primary rounded-xl text-xs font-bold shadow-soft shadow-red-950/50 transition flex items-center justify-center gap-2"
               >
                 <X size={16} />
                 <span>Exit &amp; Return to Roadmap</span>

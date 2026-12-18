@@ -71,7 +71,7 @@ export function EvaluationCardSheetWeb({
 
   return (
     <div
-      className={`rounded-2xl p-5 md:p-6 border-t-4 space-y-4 shadow-2xl transition-all animate-in slide-in-from-bottom-3 ${
+      className={`rounded-2xl p-5 md:p-6 border-t-4 space-y-4 shadow-lift transition-all animate-in slide-in-from-bottom-3 ${
         isCorrect
           ? 'bg-success-subtle/95 border-success text-success'
           : 'bg-error-container/90 border-primary text-primary'
@@ -80,7 +80,7 @@ export function EvaluationCardSheetWeb({
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2.5">
           {isCorrect ? <CheckCircle2 size={28} /> : <XCircle size={28} />}
-          <span className="text-xl font-black tracking-wide uppercase">
+          <span className="text-xl font-semibold tracking-wide uppercase">
             {isCorrect ? 'Correct!' : 'Incorrect'}
           </span>
         </div>
@@ -92,7 +92,7 @@ export function EvaluationCardSheetWeb({
       {!isCorrect && (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3 pt-1">
           <div className="bg-background-deep/90 border border-red-500/40 rounded-xl p-3.5 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold text-red-400 uppercase font-mono tracking-wider">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-red-400 uppercase font-mono tracking-wider">
               <XCircle size={14} /> YOUR ANSWER
             </div>
             <p className="text-base font-bold text-red-300 font-serif line-through">
@@ -106,7 +106,7 @@ export function EvaluationCardSheetWeb({
           </div>
 
           <div className="bg-background-deep/90 border border-emerald-500/40 rounded-xl p-3.5 space-y-1">
-            <div className="flex items-center gap-1.5 text-xs font-extrabold text-emerald-400 uppercase font-mono tracking-wider">
+            <div className="flex items-center gap-1.5 text-xs font-semibold text-emerald-400 uppercase font-mono tracking-wider">
               <CheckCircle2 size={14} /> CORRECT ANSWER
             </div>
             <p className="text-base font-bold text-emerald-300 font-serif">
@@ -121,7 +121,7 @@ export function EvaluationCardSheetWeb({
         </div>
       )}
 
-      <div className="bg-background-deep/70 border border-current/20 rounded-xl p-4 space-y-2 text-white">
+      <div className="bg-background-deep/70 border border-current/20 rounded-xl p-4 space-y-2 text-text-primary">
         <div className="flex items-center justify-between">
           <p className="text-lg font-bold font-serif">{primaryJapanese}</p>
           <button
@@ -169,7 +169,7 @@ export function EvaluationCardSheetWeb({
 
       <button
         onClick={onContinue}
-        className={`w-full py-3.5 rounded-xl font-bold text-sm text-white shadow-lg transition flex items-center justify-center gap-2 ${
+        className={`w-full py-3.5 rounded-xl font-bold text-sm text-text-primary shadow-soft transition flex items-center justify-center gap-2 ${
           isCorrect
             ? 'bg-emerald-600 hover:bg-emerald-500 shadow-emerald-950/60'
             : 'bg-red-600 hover:bg-red-500 shadow-red-950/60'

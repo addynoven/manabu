@@ -25,13 +25,13 @@ export function VocabMasterTable({
   onSelectWord,
 }: VocabMasterTableProps) {
   return (
-    <section className="lg:col-span-7 flex flex-col bg-surface-base border border-border-hairline rounded-xl overflow-hidden shadow-xl">
+    <section className="lg:col-span-7 flex flex-col bg-surface-base border border-border-hairline rounded-xl overflow-hidden shadow-lift">
       <div className="grid grid-cols-12 gap-2 px-4 py-3 bg-background-deep border-b border-border-hairline text-[11px] font-bold uppercase tracking-wider text-text-muted">
-        <div className="col-span-3">WORD / KANJI</div>
-        <div className="col-span-3">PITCH &amp; ACCENT</div>
-        <div className="col-span-3">MEANING &amp; POS</div>
-        <div className="col-span-2 text-center">SRS TIER</div>
-        <div className="col-span-1 text-right">AUDIO</div>
+        <div className="col-span-3 max-md:col-span-5">WORD / KANJI</div>
+        <div className="col-span-3 max-md:hidden">PITCH &amp; ACCENT</div>
+        <div className="col-span-3 max-md:col-span-5">MEANING &amp; POS</div>
+        <div className="col-span-2 max-md:hidden text-center">SRS TIER</div>
+        <div className="col-span-1 max-md:col-span-2 text-right">AUDIO</div>
       </div>
 
       <div className="divide-y divide-border-subtle max-h-[calc(100vh-14rem)] overflow-y-auto custom-scrollbar">
@@ -55,7 +55,7 @@ export function VocabMasterTable({
                   : 'bg-surface-base hover:bg-surface-muted/60 border-l-4 border-transparent'
               }`}
             >
-              <div className="col-span-3 flex items-center gap-2">
+              <div className="col-span-3 max-md:col-span-5 flex items-center gap-2">
                 {isSelected ? (
                   <Icon name="arrow_right" className="text-[16px] text-primary-container" />
                 ) : (
@@ -69,7 +69,7 @@ export function VocabMasterTable({
                 </div>
               </div>
 
-              <div className="col-span-3 flex flex-col gap-1">
+              <div className="col-span-3 max-md:hidden flex flex-col gap-1">
                 <span className="px-1.5 py-0.5 rounded text-[10px] font-mono font-semibold bg-surface-muted text-text-secondary border border-border-hairline w-fit">
                   {pitchType}
                 </span>
@@ -91,7 +91,7 @@ export function VocabMasterTable({
                 )}
               </div>
 
-              <div className="col-span-3 pr-2">
+              <div className="col-span-3 max-md:col-span-5 pr-2">
                 <div className="font-medium text-text-primary text-xs truncate">
                   {item.waller_definition.replace(/\([^)]*\)/g, '').trim()}
                 </div>
@@ -102,7 +102,7 @@ export function VocabMasterTable({
                 </div>
               </div>
 
-              <div className="col-span-2 flex flex-col items-center justify-center gap-1">
+              <div className="col-span-2 max-md:hidden flex flex-col items-center justify-center gap-1">
                 <div className="flex items-center gap-1">
                   {[1, 2, 3, 4, 5, 6].map((st) => (
                     <span
@@ -116,7 +116,7 @@ export function VocabMasterTable({
                 <span className="text-[10px] font-mono text-primary font-medium">Stage {srsTier}/6</span>
               </div>
 
-              <div className="col-span-1 flex justify-end">
+              <div className="col-span-1 max-md:col-span-2 flex justify-end">
                 <button
                   onClick={(e) => {
                     e.stopPropagation();
@@ -145,7 +145,7 @@ export function VocabMasterTable({
           <button className="px-2.5 py-1 rounded bg-surface-muted border border-border-hairline text-text-secondary hover:text-white text-xs">
             Previous
           </button>
-          <button className="w-7 h-7 rounded bg-primary-container text-white font-mono text-xs font-bold flex items-center justify-center shadow-[0_0_6px_#c74a4a]">
+          <button className="w-7 h-7 rounded bg-primary-container text-text-primary font-mono text-xs font-bold flex items-center justify-center shadow-[0_0_6px_#c74a4a]">
             1
           </button>
           <button className="w-7 h-7 rounded bg-surface-base border border-border-hairline text-text-secondary hover:text-white font-mono text-xs flex items-center justify-center">

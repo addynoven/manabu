@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { Gem } from 'lucide-react';
 import { Users, Flame } from 'lucide-react';
 
 export interface FriendUser {
@@ -29,24 +30,24 @@ export function SapphireLeagueBoard({
 }: SapphireLeagueBoardProps) {
   return (
     <div className="space-y-4">
-      <div className="relative overflow-hidden bg-gradient-to-r from-blue-950/60 via-indigo-950/40 to-neutral-900 border border-blue-500/30 rounded-2xl p-5 shadow-xl">
+      <div className="relative overflow-hidden bg-gradient-to-r from-blue-950/60 via-indigo-950/40 to-neutral-900 border border-blue-500/30 rounded-2xl p-5 shadow-lift">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-500/20 text-white font-black text-xl">
-              💎
+            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-soft shadow-blue-500/20 text-text-primary font-semibold text-xl">
+              <Gem size={22} aria-hidden="true" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <span className="text-xs font-mono text-text-secondary">Tier V • Sapphire League (Cohort #42)</span>
               </div>
-              <h3 className="text-lg font-black text-white mt-1">Study Circle Weekly Standings</h3>
+              <h3 className="text-lg font-semibold text-text-primary mt-1">Study Circle Weekly Standings</h3>
             </div>
           </div>
 
           <div className="flex items-center gap-3 text-xs">
             <div className="bg-surface-base/80 px-3 py-1.5 rounded-xl border border-border-hairline text-text-soft flex items-center gap-1.5">
               <span className="text-emerald-400 font-bold">Top 3:</span>
-              <span>Promote to Diamond 👑</span>
+              <span>Promote to Diamond </span>
             </div>
             <div className="bg-surface-base/80 px-3 py-1.5 rounded-xl border border-border-hairline text-text-secondary flex items-center gap-1.5">
               <span className="text-rose-400 font-bold">Bottom 3:</span>
@@ -81,7 +82,7 @@ export function SapphireLeagueBoard({
                 key={item.uid}
                 className={`flex items-center justify-between p-4 rounded-2xl border transition ${
                   isMe
-                    ? 'bg-gradient-to-r from-blue-950/40 to-neutral-900 border-blue-500/50 shadow-md shadow-blue-950/30 ring-1 ring-blue-500/30'
+                    ? 'bg-gradient-to-r from-blue-950/40 to-neutral-900 border-blue-500/50 shadow-soft shadow-blue-950/30 ring-1 ring-blue-500/30'
                     : isPromotion
                     ? 'bg-emerald-950/15 border-emerald-500/30 hover:border-emerald-500/50'
                     : isRelegation
@@ -91,7 +92,7 @@ export function SapphireLeagueBoard({
               >
                 <div className="flex items-center gap-4">
                   <span
-                    className={`w-7 text-center font-black text-sm font-mono ${
+                    className={`w-7 text-center font-semibold text-sm font-mono ${
                       idx === 0
                         ? 'text-amber-400'
                         : idx === 1
@@ -110,19 +111,19 @@ export function SapphireLeagueBoard({
 
                   <div>
                     <div className="flex items-center gap-2">
-                      <span className="text-xs font-bold text-white">{item.displayName}</span>
+                      <span className="text-xs font-bold text-text-primary">{item.displayName}</span>
                       {isMe && (
                         <span className="px-2 py-0.5 rounded-full bg-blue-500/20 text-blue-400 text-[10px] font-bold">
                           YOU
                         </span>
                       )}
                       {isPromotion && (
-                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[9px] font-extrabold uppercase border border-emerald-500/20">
+                        <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-400 text-[9px] font-semibold uppercase border border-emerald-500/20">
                           Promotion Zone
                         </span>
                       )}
                       {isRelegation && (
-                        <span className="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 text-[9px] font-extrabold uppercase border border-rose-500/20">
+                        <span className="px-1.5 py-0.5 rounded bg-rose-500/10 text-rose-400 text-[9px] font-semibold uppercase border border-rose-500/20">
                           Relegation Zone
                         </span>
                       )}
@@ -138,7 +139,7 @@ export function SapphireLeagueBoard({
                 </div>
 
                 <div className="text-right">
-                  <div className="text-base font-black text-amber-400 font-mono">
+                  <div className="text-base font-semibold text-amber-400 font-mono">
                     {item.weeklyXp.toLocaleString()} XP
                   </div>
                   <div className="text-[10px] text-text-muted uppercase tracking-widest font-semibold">

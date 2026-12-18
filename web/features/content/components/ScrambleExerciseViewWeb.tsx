@@ -56,12 +56,12 @@ export function ScrambleExerciseViewWeb({
   };
 
   return (
-    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-2xl">
+    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 max-w-xl mx-auto shadow-lift">
       <div className="space-y-1 text-center">
         <span className="text-[10px] font-mono text-info uppercase tracking-wider block font-bold">
           Sentence Construction Drill
         </span>
-        <h3 className="text-lg font-bold text-white">{prompt}</h3>
+        <h3 className="text-lg font-bold text-text-primary">{prompt}</h3>
       </div>
 
       {/* Answer Construction Area */}
@@ -74,7 +74,7 @@ export function ScrambleExerciseViewWeb({
               key={`${tile}_${idx}`}
               disabled={isChecked}
               onClick={() => handleRemoveTile(idx)}
-              className="px-3.5 py-2 rounded-xl bg-primary-container hover:bg-primary-hover text-white font-serif font-bold text-base shadow-md transition animate-in zoom-in-95"
+              className="px-3.5 py-2 rounded-xl bg-primary-container hover:bg-primary-hover text-text-primary font-serif font-bold text-base shadow-soft transition animate-in zoom-in-95"
             >
               {tile}
             </button>
@@ -101,7 +101,7 @@ export function ScrambleExerciseViewWeb({
               key={`pool_${tile}_${idx}`}
               disabled={isChecked}
               onClick={() => handleTileClick(tile, idx)}
-              className="px-4 py-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-muted border border-border-hairline text-white font-serif font-bold text-base transition shadow-sm"
+              className="px-4 py-2.5 rounded-xl bg-surface-container-lowest hover:bg-surface-muted border border-border-hairline text-text-primary font-serif font-bold text-base transition shadow-sm"
             >
               {tile}
             </button>
@@ -129,14 +129,14 @@ export function ScrambleExerciseViewWeb({
               {!isCorrect && (
                 <button
                   onClick={handleReset}
-                  className="px-4 py-2.5 rounded-xl bg-surface-muted hover:bg-surface-elevated border border-border-hairline text-xs font-bold text-white transition flex items-center gap-1.5"
+                  className="px-4 py-2.5 rounded-xl bg-surface-muted hover:bg-surface-elevated border border-border-hairline text-xs font-bold text-text-primary transition flex items-center gap-1.5"
                 >
                   <RotateCcw size={14} /> Try Again
                 </button>
               )}
               <button
                 onClick={onSuccess}
-                className="px-6 py-2.5 bg-primary-container hover:bg-primary-hover text-white rounded-xl text-xs font-bold shadow-md transition flex items-center gap-1.5 shadow-red-950/40 ml-auto"
+                className="px-6 py-2.5 bg-primary-container hover:bg-primary-hover text-text-primary rounded-xl text-xs font-bold shadow-soft transition flex items-center gap-1.5 shadow-red-950/40 ml-auto"
               >
                 <span>Continue</span>
                 <ArrowRight size={15} />
@@ -148,7 +148,7 @@ export function ScrambleExerciseViewWeb({
             <button
               disabled={selectedTiles.length === 0}
               onClick={handleCheck}
-              className="px-6 py-2.5 bg-primary-container hover:bg-primary-hover disabled:opacity-40 text-white rounded-xl text-xs font-bold shadow-md transition"
+              className="px-6 py-2.5 bg-primary-container hover:bg-primary-hover disabled:opacity-40 text-text-primary rounded-xl text-xs font-bold shadow-soft transition"
             >
               Check Sentence
             </button>

@@ -45,7 +45,7 @@ export function AcademyGrammarDetail({
               <span>{guide.readTime} read</span>
             </div>
             <div className="flex items-baseline space-x-3">
-              <h1 className="text-3xl lg:text-4xl font-bold tracking-tight text-white font-serif">
+              <h1 className="font-display text-3xl lg:text-4xl font-semibold tracking-tight text-text-primary font-serif">
                 {guide.title}
               </h1>
             </div>
@@ -79,7 +79,7 @@ export function AcademyGrammarDetail({
               key={idx}
               className="p-5 rounded-xl bg-surface-container border border-border-hairline space-y-3"
             >
-              <h3 className="text-lg font-bold text-white font-serif border-b border-border-hairline pb-2">
+              <h3 className="text-lg font-bold text-text-primary font-serif border-b border-border-hairline pb-2">
                 {sec.title}
               </h3>
               <div className="space-y-2 text-xs text-text-primary leading-relaxed">
@@ -100,7 +100,7 @@ export function AcademyGrammarDetail({
                         className="p-2 rounded bg-surface-base border border-border-hairline flex items-center justify-between"
                       >
                         <div>
-                          <span className="text-sm font-bold text-white font-serif block">
+                          <span className="text-sm font-bold text-text-primary font-serif block">
                             {item.japanese}
                           </span>
                           {item.romaji && (
@@ -148,7 +148,7 @@ export function AcademyGrammarDetail({
             <span>{grammar.category}</span>
           </div>
           <div className="flex items-baseline space-x-4">
-            <h1 className="text-4xl lg:text-5xl font-bold tracking-tight text-white font-serif">
+            <h1 className="font-display text-4xl lg:text-5xl font-semibold tracking-tight text-text-primary font-serif">
               {grammar.title}
             </h1>
             <span className="text-text-muted font-mono text-sm tracking-wide">
@@ -201,7 +201,7 @@ export function AcademyGrammarDetail({
         </div>
 
         <div className="bg-background-deep border border-border-hairline rounded-lg p-3.5 mb-4 flex items-center justify-center flex-wrap gap-2 text-center">
-          <div className="px-3 py-1.5 rounded-lg bg-surface-muted border border-border-hairline text-white text-sm font-semibold">
+          <div className="px-3 py-1.5 rounded-lg bg-surface-muted border border-border-hairline text-text-primary text-sm font-semibold">
             {grammar.formula.part1}{' '}
             {grammar.formula.part1Sub && (
               <span className="text-xs text-info font-mono">
@@ -286,7 +286,7 @@ export function AcademyGrammarDetail({
                 </span>
               </div>
               <p
-                className="text-xl font-bold text-white font-serif tracking-wide leading-relaxed"
+                className="text-xl font-bold text-text-primary font-serif tracking-wide leading-relaxed"
                 dangerouslySetInnerHTML={{ __html: DOMPurify.sanitize(ex.japaneseHtml) }}
               />
               <p className="text-xs text-text-primary font-medium">

@@ -128,7 +128,7 @@ export function KanjiDetailInspector({ activeKanji }: KanjiDetailInspectorProps)
   const currentDisplayStep = Math.min(animStep, totalStrokes);
 
   return (
-    <aside className="w-full lg:w-[480px] flex-shrink-0 bg-surface-base border border-border-hairline rounded-xl flex flex-col lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] overflow-y-auto custom-scrollbar shadow-2xl">
+    <aside className="w-full lg:w-[480px] flex-shrink-0 bg-surface-base border border-border-hairline rounded-xl flex flex-col lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] overflow-y-auto custom-scrollbar shadow-lift">
       <div className="p-4 sm:p-5 flex flex-col gap-5">
         {/* Overview Header */}
         <div className="relative overflow-hidden bg-tatami-canvas border border-border-hairline rounded-xl p-5 flex flex-col gap-3">
@@ -277,7 +277,7 @@ export function KanjiDetailInspector({ activeKanji }: KanjiDetailInspectorProps)
           <div className="grid grid-cols-2 gap-2 mt-1">
             <button
               onClick={handleStartAnimation}
-              className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-primary-container hover:bg-primary-hover text-white text-xs font-semibold transition-colors shadow"
+              className="flex items-center justify-center gap-1.5 py-2 rounded-lg bg-primary-container hover:bg-primary-hover text-text-primary text-xs font-semibold transition-colors shadow"
             >
               <Icon name="play_arrow" className="text-[16px]" />
               <span>{isAnimating ? 'Replay Order' : 'Animate Stroke Order'}</span>

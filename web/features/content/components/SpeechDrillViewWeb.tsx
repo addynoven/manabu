@@ -172,13 +172,13 @@ export function SpeechDrillViewWeb({
   const recognizedChars = recognizedText.replace(/Listening.*/, '').split('');
 
   return (
-    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 text-center max-w-xl mx-auto shadow-2xl">
+    <div className="bg-background-deep border border-border-hairline rounded-2xl p-6 md:p-8 space-y-6 text-center max-w-xl mx-auto shadow-lift">
       <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-info-subtle text-info border border-info/30 text-xs font-bold uppercase tracking-wider">
         <Mic size={14} /> Speech Recognition &amp; Pronunciation Verification
       </div>
 
       <div className="space-y-1">
-        <h3 className="text-xl font-bold text-white">{prompt}</h3>
+        <h3 className="text-xl font-bold text-text-primary">{prompt}</h3>
         {englishMeaning && <p className="text-xs text-text-secondary">{englishMeaning}</p>}
       </div>
 
@@ -187,7 +187,7 @@ export function SpeechDrillViewWeb({
         <span className="text-[10px] font-mono text-text-secondary uppercase tracking-wider block font-bold">
           Target Japanese Phrase To Speak
         </span>
-        <div className="text-3xl md:text-4xl font-black font-serif text-white tracking-wider leading-relaxed">
+        <div className="text-3xl md:text-4xl font-semibold font-serif text-text-primary tracking-wider leading-relaxed">
           {cleanTarget}
         </div>
         {romaji && <div className="text-sm font-mono text-info">{romaji}</div>}
@@ -214,20 +214,20 @@ export function SpeechDrillViewWeb({
               {passed ? <CheckCircle2 size={16} /> : <XCircle size={16} />}
               <span>Verification Result: {passed ? 'PASSED (≥70%)' : 'TRY AGAIN (<70%)'}</span>
             </span>
-            <span className="font-mono text-base font-black">{matchScore}% Match</span>
+            <span className="font-mono text-base font-semibold">{matchScore}% Match</span>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
             {/* Expected Target */}
             <div className="bg-background-deep/80 p-3 rounded-xl border border-current/30 space-y-1 overflow-hidden">
               <span className="text-[10px] uppercase opacity-75 block font-bold">Expected Target</span>
-              <p className="text-base font-bold text-white font-serif tracking-wider truncate">{cleanTarget}</p>
+              <p className="text-base font-bold text-text-primary font-serif tracking-wider truncate">{cleanTarget}</p>
             </div>
 
             {/* What Was Heard */}
             <div className="bg-background-deep/80 p-3 rounded-xl border border-current/30 space-y-1 overflow-hidden">
               <span className="text-[10px] uppercase opacity-75 block font-bold">What Was Heard</span>
-              <p className="text-base font-bold text-white font-serif tracking-wider truncate">{recognizedText}</p>
+              <p className="text-base font-bold text-text-primary font-serif tracking-wider truncate">{recognizedText}</p>
             </div>
           </div>
 
@@ -271,9 +271,9 @@ export function SpeechDrillViewWeb({
           <div>
             <button
               onClick={handleStartSpeechToText}
-              className={`w-20 h-20 rounded-full mx-auto flex items-center justify-center transition-all shadow-xl ${
+              className={`w-20 h-20 rounded-full mx-auto flex items-center justify-center transition-all shadow-lift ${
                 isListening
-                  ? 'bg-red-500 text-white animate-pulse shadow-red-950/80 scale-110'
+                  ? 'bg-red-500 text-text-primary animate-pulse shadow-red-950/80 scale-110'
                   : 'bg-info hover:bg-info text-background-deep shadow-sky-950/60'
               }`}
             >
@@ -286,7 +286,7 @@ export function SpeechDrillViewWeb({
         ) : (
           <button
             onClick={handleContinueNext}
-            className="w-full py-3.5 bg-primary-container hover:bg-primary-hover text-white rounded-xl text-sm font-bold shadow-lg transition flex items-center justify-center gap-2 shadow-red-950/50 animate-bounce"
+            className="w-full py-3.5 bg-primary-container hover:bg-primary-hover text-text-primary rounded-xl text-sm font-bold shadow-soft transition flex items-center justify-center gap-2 shadow-red-950/50 animate-bounce"
           >
             <span>Continue to Next Question</span>
             <ArrowRight size={18} />

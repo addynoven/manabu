@@ -136,7 +136,7 @@ export function KarutaBattleWeb({ onExit }: KarutaBattleWebProps) {
             🎴
           </div>
           <div>
-            <h1 className="text-sm font-bold text-white">競技かるた • Competitive Karuta</h1>
+            <h1 className="font-display text-sm font-semibold text-white">競技かるた • Competitive Karuta</h1>
             <p className="text-[11px] text-text-secondary">
               {mode === 'poem' ? '百人一首 (100 Poems Mode)' : '日本語単語 (Vocabulary Mode)'} • vs {botProfile.name}
             </p>

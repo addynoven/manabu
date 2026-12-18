@@ -80,7 +80,7 @@ export function InflectionMatrixGrid({
           return (
             <div key={catId} className="space-y-3">
               <div className="flex items-center space-x-2 border-l-2 border-l-primary-container pl-2.5">
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider">
+                <h3 className="text-sm font-bold text-text-primary uppercase tracking-wider">
                   {catMeta.en}
                 </h3>
                 <span className="text-xs text-text-muted font-serif">
@@ -99,7 +99,7 @@ export function InflectionMatrixGrid({
                       key={form.id}
                       className={`bg-surface-base hover:bg-surface-muted border rounded-xl p-4 space-y-2.5 transition-all relative group shadow-sm ${
                         isMatchingFilter
-                          ? 'border-primary-container/80 shadow-md ring-1 ring-primary-container/20'
+                          ? 'border-primary-container/80 shadow-soft ring-1 ring-primary-container/20'
                           : 'border-border-hairline opacity-90'
                       }`}
                     >
@@ -124,7 +124,7 @@ export function InflectionMatrixGrid({
                       </div>
 
                       <div>
-                        <div className="text-2xl font-bold tracking-tight text-white font-serif">
+                        <div className="text-2xl font-bold tracking-tight text-text-primary font-serif">
                           {form.kanji}
                         </div>
                         {showFurigana && form.hiragana !== form.kanji && (
