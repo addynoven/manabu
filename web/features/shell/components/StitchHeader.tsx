@@ -4,8 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ChevronDown, LogIn, LogOut, Menu, Search, Settings, X } from 'lucide-react';
-import { useAuth } from '@/features/auth/hooks/useAuth';
-import { AuthModal } from '@/features/auth/components/AuthModal';
+import { useAuth, AuthModal } from '@/features/auth';
 
 interface StitchHeaderProps {
   onSearchClick?: () => void;

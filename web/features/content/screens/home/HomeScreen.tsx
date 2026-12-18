@@ -154,13 +154,14 @@ export function HomeScreen() {
   };
 
   // The first lesson not yet completed drives the "Continue" action and the highlighted unit.
-  const nextLesson = useMemo<NextLessonTarget | null>(() => {
+  const findNextLesson = (): NextLessonTarget | null => {
     for (const unit of curriculum) {
       const lessonIndex = unit.lessons.findIndex((lesson) => !completedLessonIds.includes(lesson.id));
       if (lessonIndex >= 0) return { unit, lesson: unit.lessons[lessonIndex], lessonPosition: lessonIndex + 1 };
     }
     return null;
-  }, [curriculum, completedLessonIds]);
+  };
+  const nextLesson = findNextLesson();
 
   const addLessonItemsToSrsDeck = (lesson: UnitLesson) => {
     completeLessonCards(lesson, firebaseAuth.currentUser?.uid ?? null).catch((err: unknown) => {
