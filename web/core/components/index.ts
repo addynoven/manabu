@@ -8,3 +8,4 @@ export * from './FeatureGate';
 export * from './Providers';
 export * from './AppShell';
 export * from './StitchHeader';
+export * from './StatusBanner';
