@@ -15,7 +15,6 @@ interface NavLink {
   href: string;
   label: string;
   kana: string;
-  badge?: string;
 }
 
 const NAV_LINKS: NavLink[] = [
@@ -24,7 +23,7 @@ const NAV_LINKS: NavLink[] = [
   { href: '/kanji', label: 'Kanji', kana: '漢字' },
   { href: '/vocab', label: 'Vocab', kana: '語彙' },
   { href: '/academy', label: 'Academy', kana: '文法' },
-  { href: '/review', label: 'Review', kana: '復習', badge: '38' },
+  { href: '/review', label: 'Review', kana: '復習' },
   { href: '/conjugator', label: 'Conjugator', kana: '活用' },
   { href: '/arcade', label: 'Arcade', kana: '遊び' },
   { href: '/friends', label: 'Community', kana: '仲間' },
@@ -89,11 +88,6 @@ export function StitchHeader({ onSearchClick }: StitchHeaderProps) {
                     }`}
                   >
                     <span>{item.label}</span>
-                    {item.badge && (
-                      <span className="rounded-full bg-primary-container px-1.5 text-[10px] font-semibold leading-4 text-on-primary-container">
-                        {item.badge}
-                      </span>
-                    )}
                     {isActive && (
                       <span className="absolute inset-x-3 -bottom-[13px] h-0.5 rounded-full bg-primary-container" />
                     )}
