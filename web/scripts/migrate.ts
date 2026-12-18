@@ -1,20 +1,7 @@
-import pg from 'pg';
-import fs from 'fs';
-import path from 'path';
+import { getDbPool } from '../core/db/postgres';
 
 async function migrate() {
-  const ca = fs.existsSync(path.resolve(__dirname, '../ca.pem'))
-    ? fs.readFileSync(path.resolve(__dirname, '../ca.pem'), 'utf8')
-    : undefined;
-
-  const pool = new pg.Pool({
-    host: process.env.PGHOST,
-    port: Number(process.env.PGPORT),
-    user: process.env.PGUSER,
-    password: process.env.PGPASSWORD,
-    database: process.env.PGDATABASE,
-    ssl: ca ? { rejectUnauthorized: true, ca } : { rejectUnauthorized: false },
-  });
+  const pool = getDbPool();
 
   const client = await pool.connect();
   console.log('Connected to PostgreSQL for migrations in schema [manabu]...');

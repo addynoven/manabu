@@ -3,6 +3,15 @@ import { NextResponse, NextRequest } from 'next/server';
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
+  // Live duels keep match state in the cache; without a shared Valkey it would be
+  // lost between serverless instances, so refuse honestly instead of misbehaving.
+  if (pathname.startsWith('/api/v1/duels') && !(process.env.VALKEY_URL || process.env.REDIS_URL)) {
+    return NextResponse.json(
+      { error: { code: 'duels_unavailable', message: 'Live duels need a Valkey/Redis cache, which is not configured' } },
+      { status: 503 }
+    );
+  }
+
   // 1. Strict Admin Route Interception
   if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
     const adminSession = request.cookies.get('manabu_admin_session')?.value;
@@ -47,5 +56,6 @@ export const config = {
     '/cram/:path*',
     '/admin/:path*',
     '/api/admin/:path*',
+    '/api/v1/duels/:path*',
   ],
 };
