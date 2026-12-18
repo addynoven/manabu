@@ -12,6 +12,8 @@ import { Palette, Volume2, X } from 'lucide-react-native';
 import { useAppTheme } from '../../../core/theme/useThemeStore';
 import { config } from '../../../core/config';
 import { useSettingsStore } from '../store/useSettingsStore';
+import { RemindersSection } from '../components/RemindersSection';
+import { AccountSection } from '../components/AccountSection';
 import { ToolsReferenceSection } from '../components/ToolsReferenceSection';
 import { styles } from '../components/settingsStyles';
 import { BackupRestoreCard } from '../components/BackupRestoreCard';
@@ -421,11 +423,15 @@ export function SettingsScreen({ onClose }: SettingsScreenProps = {}) {
         <ToolsReferenceSection />
 
 
+        <RemindersSection />
+
         {/* Data Management */}
         <Text style={[styles.sectionHeader, { color: colors.textSecondary }]}>
           Data Management
         </Text>
         <BackupRestoreCard />
+
+        <AccountSection />
 
         {/* About Manabu */}
         <Text style={[styles.sectionHeader, { color: colors.textSecondary }]}>
