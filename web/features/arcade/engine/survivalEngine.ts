@@ -5,6 +5,8 @@ import kanjiN3 from '@/data/kanji_n3.json';
 import kanjiN2 from '@/data/kanji_n2.json';
 import kanjiN1 from '@/data/kanji_n1.json';
 import vocabN5 from '@/data/vocab_n5.json';
+import { sampleDeck, wordsOfKind, type GameWord } from './learnerDeck';
+import { meaningQuestionFor } from './meaningQuestion';
 
 const ALL_SURVIVAL_KANJI = [
   ...(kanjiN5 as any[]),
@@ -34,6 +36,8 @@ export interface SurvivalQuestion {
   correctAnswer: string;
   options: string[];
   ttsTarget?: string;
+  /** Set when the question is about one of the learner's review cards. */
+  cardId?: string;
 }
 
 export interface AnswerEvaluation {
@@ -157,15 +161,41 @@ export function generateVocabSurvivalQuestion(): SurvivalQuestion {
   };
 }
 
-export function generateSurvivalQuestion(mode: SurvivalMode): SurvivalQuestion {
+/** Share of kanji and vocab questions drawn from the learner's own due and weak cards when they have any. */
+const LEARNER_QUESTION_SHARE = 0.7;
+
+function learnerQuestion(
+  category: 'kanji' | 'vocab',
+  deck: readonly GameWord[],
+): SurvivalQuestion | null {
+  const pool = wordsOfKind(deck, category);
+  const ownedWords = pool.filter(word => word.fromLearner);
+  if (ownedWords.length === 0 || Math.random() > LEARNER_QUESTION_SHARE) return null;
+  const [word] = sampleDeck(ownedWords, 1, Math.random);
+  const question = meaningQuestionFor(word, pool, Math.random);
+  return {
+    id: `${category}-${word.cardId}-${Date.now()}-${Math.random()}`,
+    category,
+    prompt: question.prompt,
+    promptSub: category === 'kanji' ? 'Kanji Meaning' : question.promptSub,
+    correctAnswer: question.correct,
+    options: question.options,
+    ttsTarget: question.speakText,
+    cardId: word.cardId,
+  };
+}
+
+export function generateSurvivalQuestion(mode: SurvivalMode, deck: readonly GameWord[] = []): SurvivalQuestion {
+  const kanji = () => learnerQuestion('kanji', deck) ?? generateKanjiSurvivalQuestion();
+  const vocab = () => learnerQuestion('vocab', deck) ?? generateVocabSurvivalQuestion();
   if (mode === 'kana') return generateKanaSurvivalQuestion();
-  if (mode === 'kanji') return generateKanjiSurvivalQuestion();
-  if (mode === 'vocab') return generateVocabSurvivalQuestion();
+  if (mode === 'kanji') return kanji();
+  if (mode === 'vocab') return vocab();
 
   const r = Math.random();
   if (r < 0.35) return generateKanaSurvivalQuestion();
-  if (r < 0.70) return generateKanjiSurvivalQuestion();
-  return generateVocabSurvivalQuestion();
+  if (r < 0.70) return kanji();
+  return vocab();
 }
 
 export function calculateMultiplier(streak: number, mode: SurvivalMode): number {

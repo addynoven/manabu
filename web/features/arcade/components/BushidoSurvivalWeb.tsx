@@ -7,6 +7,7 @@ import {
   generateSurvivalQuestion,
 } from '../engine/survivalEngine';
 import { speakJapanese } from '@/data/kana';
+import { useGameLearning } from '../hooks/useGameLearning';
 import { Flame, Heart, RotateCcw, Trophy, Zap, AlertTriangle } from 'lucide-react';
 
 interface BushidoSurvivalWebProps {
@@ -25,6 +26,9 @@ export function BushidoSurvivalWeb({ onExit }: BushidoSurvivalWebProps) {
   const [gameOver, setGameOver] = useState(false);
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
 
+  const { deck, reportAnswer, finishRun } = useGameLearning('survival');
+  const tallyRef = useRef({ correct: 0, total: 0 });
+  const cardIdRef = useRef<string | undefined>(undefined);
   const timerRef = useRef<NodeJS.Timeout | null>(null);
   const startTimeRef = useRef<number>(Date.now());
 
@@ -41,13 +45,15 @@ export function BushidoSurvivalWeb({ onExit }: BushidoSurvivalWebProps) {
     setLives(3);
     setGameOver(false);
     setIsPlaying(true);
+    tallyRef.current = { correct: 0, total: 0 };
     nextQuestion(0);
   };
 
   const nextQuestion = (currentStreakVal: number) => {
     if (timerRef.current) clearInterval(timerRef.current);
-    const q = generateSurvivalQuestion(mode);
+    const q = generateSurvivalQuestion(mode, deck);
     setQuestion(q);
+    cardIdRef.current = q.cardId;
     setSelectedOption(null);
 
     const initialTime = Math.max(1.5, Number((3.5 - currentStreakVal * 0.1).toFixed(1)));
@@ -68,6 +74,8 @@ export function BushidoSurvivalWeb({ onExit }: BushidoSurvivalWebProps) {
 
   const handleTimeout = () => {
     if (timerRef.current) clearInterval(timerRef.current);
+    tallyRef.current.total += 1;
+    void reportAnswer(cardIdRef.current, false);
     handleMistake();
   };
 
@@ -77,6 +85,9 @@ export function BushidoSurvivalWeb({ onExit }: BushidoSurvivalWebProps) {
 
     setSelectedOption(opt);
     const isCorrect = opt === question.correctAnswer;
+    tallyRef.current.total += 1;
+    if (isCorrect) tallyRef.current.correct += 1;
+    void reportAnswer(question.cardId, isCorrect);
 
     if (isCorrect) {
       const newStreak = streak + 1;
@@ -100,6 +111,13 @@ export function BushidoSurvivalWeb({ onExit }: BushidoSurvivalWebProps) {
       handleMistake();
     }
   };
+
+  useEffect(() => {
+    if (!gameOver) return;
+    void finishRun({ ...tallyRef.current, score });
+    // Fires once per finished run; score is final when gameOver flips.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameOver]);
 
   const handleMistake = () => {
     setStreak(0);

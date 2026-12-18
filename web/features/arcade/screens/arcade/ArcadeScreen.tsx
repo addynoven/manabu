@@ -14,7 +14,7 @@ import { KanaCatchWeb } from '../../components/KanaCatchWeb';
 import { BushidoSurvivalWeb } from '../../components/BushidoSurvivalWeb';
 import { DailyGauntletWeb } from '../../components/DailyGauntletWeb';
 import { DuelGameType } from '@/features/duels';
-import { ArcadeHeaderRibbon, ArcadeGameCatalog } from './components';
+import { ArcadeHeaderRibbon, ArcadeGameCatalog, ArcadeGamePicker } from './components';
 
 type ActiveGame =
   | null
@@ -127,6 +127,13 @@ function ArcadeContent() {
                 snakeHigh={snakeHigh}
                 catchHigh={catchHigh}
                 survivalHigh={survivalHigh}
+              />
+
+              <ArcadeGamePicker
+                onPick={game => {
+                  setLiveMatchId(null);
+                  setActiveGame(game as ActiveGame);
+                }}
               />
 
               <ArcadeGameCatalog

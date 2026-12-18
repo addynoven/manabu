@@ -6,9 +6,11 @@ import {
   WordleWord,
   WORDLE_WORD_BANK,
   getRandomWordleWord,
+  pickWordleWord,
   evaluateWordleGuess,
 } from '../engine/wordleEngine';
 import { speakJapanese } from '@/data/kana';
+import { useGameLearning } from '../hooks/useGameLearning';
 import { RotateCcw, Sparkles, Trophy, Volume2, Delete, Check } from 'lucide-react';
 
 interface JapaneseWordleWebProps {
@@ -28,6 +30,7 @@ const KANA_KEYBOARD_ROWS = [
 ];
 
 export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
+  const { deck, loading, reportAnswer, finishRun } = useGameLearning('wordle');
   const [targetWord, setTargetWord] = useState<WordleWord>(() => getRandomWordleWord());
   const wordLength = Array.from(targetWord.word).length;
 
@@ -39,8 +42,15 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
 
   const MAX_GUESSES = 6;
 
+  useEffect(() => {
+    if (loading || guesses.length > 0) return;
+    setTargetWord(pickWordleWord(deck));
+    // Runs once when the learner's cards finish loading, before the first guess.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [loading]);
+
   const startNewGame = () => {
-    const nextWord = getRandomWordleWord();
+    const nextWord = pickWordleWord(deck);
     setTargetWord(nextWord);
     setGuesses([]);
     setCurrentGuess('');
@@ -80,11 +90,14 @@ export function JapaneseWordleWeb({ onExit }: JapaneseWordleWebProps) {
     if (currentGuess === targetWord.word) {
       setGameOver(true);
       setHasWon(true);
+      void reportAnswer(targetWord.cardId, true);
+      void finishRun({ correct: 1, total: 1, score: (MAX_GUESSES - nextGuesses.length + 1) * 100 });
       confetti({ particleCount: 80, spread: 70, origin: { y: 0.6 } });
       speakJapanese(targetWord.word);
     } else if (nextGuesses.length >= MAX_GUESSES) {
       setGameOver(true);
       setHasWon(false);
+      void reportAnswer(targetWord.cardId, false);
       speakJapanese(targetWord.word);
     }
   };

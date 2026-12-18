@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import * as wanakana from 'wanakana';
 import {
   BOT_PROFILES,
@@ -8,6 +8,7 @@ import {
   ShiritoriDifficulty,
   ShiritoriTurn,
   validateShiritoriMove,
+  shiritoriDictionaryWith,
   getShiritoriLastKana,
   getBotShiritoriMove,
   getPlayerSuggestions,
@@ -15,6 +16,7 @@ import {
 import { speakJapanese } from '@/features/content';
 import { duelClient, DuelState } from '@/features/duels';
 import { useAuth } from '@/features/auth';
+import { useGameLearning } from '../hooks/useGameLearning';
 import {
   Timer,
   Volume2,
@@ -43,6 +45,8 @@ export function ShiritoriArenaWeb({
   onRematch,
 }: ShiritoriArenaWebProps) {
   const { user, profile } = useAuth();
+  const { deck, reportAnswer, finishRun } = useGameLearning('shiritori');
+  const dictionary = useMemo(() => shiritoriDictionaryWith(deck), [deck]);
 
   const [botDifficulty, setBotDifficulty] = useState<ShiritoriDifficulty>('medium');
   const botProfile = BOT_PROFILES[botDifficulty];
@@ -60,6 +64,14 @@ export function ShiritoriArenaWeb({
   const isMyTurnPvP = duelState ? (duelState.turn ? duelState.turn === 'me' : duelState.turnUid === user?.uid) : false;
 
   const timerRef = useRef<NodeJS.Timeout | null>(null);
+
+  useEffect(() => {
+    if (!gameOver || isMultiplayer) return;
+    const playerTurns = turns.filter(turn => turn.player === 'player').length;
+    void finishRun({ correct: playerTurns, total: playerTurns, score: playerTurns });
+    // Fires once per finished solo game.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameOver]);
   const turnsEndRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
@@ -210,7 +222,8 @@ export function ShiritoriArenaWeb({
     const lastTurn = turns[turns.length - 1];
     const requiredKana = lastTurn ? getShiritoriLastKana(lastTurn.kana) : '';
     const usedWords = new Set(turns.map(t => t.kana));
-    const validation = validateShiritoriMove(word, requiredKana, usedWords);
+    const validation = validateShiritoriMove(word, requiredKana, usedWords, dictionary);
+    if (validation.isValid && !isMultiplayer) void reportAnswer(validation.matchedWord?.cardId, true);
 
     if (!validation.isValid) {
       setErrorMessage(validation.message || 'Invalid word according to Shiritori rules.');
@@ -539,7 +552,7 @@ export function ShiritoriArenaWeb({
                 <span className="text-[10px] text-[#627780]">Tap word to play instantly</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                {getPlayerSuggestions(requiredChar, new Set(turns.map(t => t.kana)), 3).map(w => (
+                {getPlayerSuggestions(requiredChar, new Set(turns.map(t => t.kana)), 3, true, dictionary).map(w => (
                   <button
                     key={w.word}
                     type="button"

@@ -1,3 +1,5 @@
+import { sampleDeck, wordsOfKind, type GameWord } from './learnerDeck';
+
 export type KarutaGameMode = 'vocab' | 'poem';
 
 export interface KarutaCard {
@@ -86,11 +88,27 @@ export const HYAKUNIN_ISSHU_POEMS_BANK: KarutaCard[] = [
   },
 ];
 
-export function generateKarutaMatch(cardCount = 8, mode: KarutaGameMode = 'vocab'): {
+/** Vocabulary cards for the mat: the learner's due and weak words first, then the built-in bank to fill up. */
+export function karutaCardsFromDeck(deck: readonly GameWord[], count: number): KarutaCard[] {
+  const owned = wordsOfKind(deck, 'vocab').filter(word => word.fromLearner);
+  const learnerCards = sampleDeck(owned, count, Math.random).map((word): KarutaCard => ({
+    id: word.cardId,
+    mode: 'vocab',
+    japanese: word.front,
+    reading: word.reading,
+    romaji: '',
+    english: word.meaning.split(';')[0].trim(),
+    audioText: word.reading || word.front,
+  }));
+  const filler = [...KARUTA_CARDS_BANK].sort(() => Math.random() - 0.5).slice(0, Math.max(0, count - learnerCards.length));
+  return [...learnerCards, ...filler];
+}
+
+export function generateKarutaMatch(cardCount = 8, mode: KarutaGameMode = 'vocab', deck: readonly GameWord[] = []): {
   matCards: KarutaCard[];
   readingQueue: KarutaCard[];
 } {
-  const bank = mode === 'poem' ? HYAKUNIN_ISSHU_POEMS_BANK : KARUTA_CARDS_BANK;
+  const bank = mode === 'poem' ? HYAKUNIN_ISSHU_POEMS_BANK : karutaCardsFromDeck(deck, cardCount);
   const count = Math.min(cardCount, bank.length);
   const shuffled = [...bank].sort(() => Math.random() - 0.5);
   const matCards = shuffled.slice(0, count);

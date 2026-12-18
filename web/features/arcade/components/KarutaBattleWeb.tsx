@@ -8,6 +8,7 @@ import {
   generateKarutaMatch,
 } from '../engine/karutaEngine';
 import { speakJapanese } from '@/data/kana';
+import { useGameLearning } from '../hooks/useGameLearning';
 import { Volume2, RotateCcw, AlertCircle, Sparkles, Trophy, Bot, Flame } from 'lucide-react';
 
 interface KarutaBattleWebProps {
@@ -15,7 +16,7 @@ interface KarutaBattleWebProps {
 }
 
 export function KarutaBattleWeb({ onExit }: KarutaBattleWebProps) {
-  const [mode, setMode] = useState<KarutaGameMode>('poem');
+  const [mode, setMode] = useState<KarutaGameMode>('vocab');
   const [difficulty, setDifficulty] = useState<'easy' | 'medium' | 'hard'>('medium');
   const botProfile = KARUTA_BOT_PROFILES[difficulty];
 
@@ -28,17 +29,32 @@ export function KarutaBattleWeb({ onExit }: KarutaBattleWebProps) {
   const [gameOver, setGameOver] = useState(false);
 
   const botTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const { deck, loading, reportAnswer, finishRun } = useGameLearning('karuta');
+  const tallyRef = useRef({ correct: 0, total: 0 });
+  const scoreRef = useRef(0);
+  scoreRef.current = playerScore;
 
   useEffect(() => {
+    if (loading) return;
     startNewGame();
     return () => {
       if (botTimerRef.current) clearTimeout(botTimerRef.current);
     };
-  }, [mode, difficulty]);
+    // The deck is read once per match; later deck refreshes must not restart a match in progress.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [mode, difficulty, loading]);
+
+  useEffect(() => {
+    if (!gameOver) return;
+    void finishRun({ ...tallyRef.current, score: scoreRef.current });
+    // Fires once per finished match.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [gameOver]);
 
   const startNewGame = () => {
     if (botTimerRef.current) clearTimeout(botTimerRef.current);
-    const match = generateKarutaMatch(12, mode);
+    const match = generateKarutaMatch(12, mode, deck);
+    tallyRef.current = { correct: 0, total: 0 };
     setCards(match.matCards);
     setPlayerScore(0);
     setBotScore(0);
@@ -75,6 +91,8 @@ export function KarutaBattleWeb({ onExit }: KarutaBattleWebProps) {
       return;
     }
 
+    tallyRef.current.total += 1;
+    void reportAnswer(target.id, false);
     setBotScore(s => s + 1);
     setLastEvent(`⚡ ${botProfile.name} snatched 「${target.japanese}」!`);
 
@@ -88,6 +106,9 @@ export function KarutaBattleWeb({ onExit }: KarutaBattleWebProps) {
 
     if (card.id === currentTarget.id) {
       if (botTimerRef.current) clearTimeout(botTimerRef.current);
+      tallyRef.current.total += 1;
+      tallyRef.current.correct += 1;
+      void reportAnswer(card.id, true);
       setPlayerScore(s => s + 1);
       setLastEvent(`🎯 YOU slapped 「${card.japanese}」! +1 Pt`);
 
@@ -95,6 +116,8 @@ export function KarutaBattleWeb({ onExit }: KarutaBattleWebProps) {
       setCards(remaining);
       nextRound(remaining);
     } else {
+      tallyRef.current.total += 1;
+      void reportAnswer(currentTarget.id, false);
       setOtetsukiFrozen(true);
       setPlayerScore(s => Math.max(0, s - 1));
       setLastEvent('❌ OTETSUKI! You touched the wrong card! Frozen for 1.5s.');
