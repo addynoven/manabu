@@ -1,35 +1,18 @@
 'use client';
 
-import React from 'react';
+import React, { useCallback, useEffect } from 'react';
 import confetti from 'canvas-confetti';
 import { speakJapanese } from '@/features/content';
 import { Volume2 } from 'lucide-react';
 import { GRADE_LABELS, type SrsGrade } from '@manabu/core';
+import type { SrsItem } from '../../../hooks/useSrsQueue';
 
-export interface SrsItem {
-  id: string;
-  kanji: string;
-  kana: string;
-  meaning: string;
-  stage: number;
-  dueAt: number;
-  stability?: number;
-  difficulty?: number;
-  reps?: number;
-}
-
-const STAGE_NAMES = [
-  'Locked',
-  'Apprentice I',
-  'Apprentice II',
-  'Apprentice III',
-  'Apprentice IV',
-  'Guru I',
-  'Guru II',
-  'Master',
-  'Enlightened',
-  'Burned 🏆',
-];
+const PHASE_LABELS: Record<SrsItem['phase'], string> = {
+  new: 'New',
+  learning: 'Learning',
+  review: 'Review',
+  relearning: 'Relearning',
+};
 
 interface ReviewSessionModalProps {
   isReviewing: boolean;
@@ -62,19 +45,32 @@ export function ReviewSessionModal({
   onRate,
   intervalLabels = null,
 }: ReviewSessionModalProps) {
-  if (!isReviewing) return null;
-
   const currentItem = dueItems[currentIndex];
+  const hasCard = isReviewing && currentIndex < dueItems.length && Boolean(currentItem);
 
-  const handleRatingSubmit = (grade: SrsGrade) => {
-    if (grade >= 3) {
+  const handleRatingSubmit = useCallback((grade: SrsGrade) => {
+    if (grade >= 3 && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       confetti({ particleCount: 40, spread: 50, origin: { y: 0.7 } });
     }
     onRate(grade);
-  };
+  }, [onRate]);
+
+  useEffect(() => {
+    if (!isReviewing) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') return onClose();
+      if (!hasCard || !showAnswer) return;
+      const grade = Number(event.key);
+      if (grade >= 1 && grade <= 4) handleRatingSubmit(grade as SrsGrade);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isReviewing, hasCard, showAnswer, onClose, handleRatingSubmit]);
+
+  if (!isReviewing) return null;
 
   return (
-    <div className="fixed inset-0 z-50 bg-background-deep/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-label="Review session" className="fixed inset-0 z-50 bg-background-deep/95 backdrop-blur-md flex items-center justify-center p-4">
       <div className="bg-surface-base border border-border-hairline rounded-xl p-6 md:p-8 max-w-lg w-full shadow-2xl space-y-6">
         {currentIndex < dueItems.length && currentItem ? (
           <>
@@ -84,11 +80,12 @@ export function ReviewSessionModal({
                   Review {currentIndex + 1} of {dueItems.length}
                 </span>
                 <div className="text-xs font-bold text-primary mt-0.5">
-                  Current: {STAGE_NAMES[currentItem.stage]}
+                  {PHASE_LABELS[currentItem.phase]} card
                 </div>
               </div>
               <button
                 onClick={onClose}
+                aria-label="Close review session"
                 className="p-2 text-text-secondary hover:text-white rounded-xl hover:bg-surface-muted"
               >
                 ✕
@@ -112,7 +109,7 @@ export function ReviewSessionModal({
                   onClick={() => speakJapanese(currentItem.kanji || currentItem.kana)}
                   className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-surface-muted hover:bg-surface-elevated text-xs text-text-soft transition border border-border-hairline"
                 >
-                  <Volume2 size={14} /> Listen Pronunciation
+                  <Volume2 size={14} aria-hidden="true" /> Listen
                 </button>
 
                 {showAnswer && (
@@ -127,9 +124,10 @@ export function ReviewSessionModal({
             {!showAnswer ? (
               <button
                 onClick={onShowAnswer}
+                autoFocus
                 className="w-full py-3.5 rounded-xl bg-primary-container hover:bg-primary-hover text-white font-bold text-sm transition shadow-lg shadow-red-950/50"
               >
-                Show Answer (Spacebar / Tap)
+                Show answer
               </button>
             ) : (
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -139,7 +137,7 @@ export function ReviewSessionModal({
                     onClick={() => handleRatingSubmit(grade)}
                     className={`py-3 rounded-xl border font-bold text-xs transition flex flex-col items-center gap-0.5 ${GRADE_STYLES[grade]}`}
                   >
-                    <span>{GRADE_LABELS[grade]}</span>
+                    <span>{GRADE_LABELS[grade]} <kbd className="font-mono opacity-70">{grade}</kbd></span>
                     <span className="font-mono text-[10px] opacity-80">{intervalLabels?.[grade] ?? ''}</span>
                   </button>
                 ))}

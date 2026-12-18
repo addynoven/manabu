@@ -25,7 +25,7 @@ export function LessonRow({ lesson, position, isCompleted, isUnlocked, isNext, o
           isNext ? 'bg-primary-subtle' : 'hover:bg-surface-muted'
         }`}
       >
-        <span className="font-mono w-6 shrink-0 text-right text-xs text-text-faint">{String(position).padStart(2, '0')}</span>
+        <span className="font-mono w-6 shrink-0 text-right text-xs text-text-muted">{String(position).padStart(2, '0')}</span>
         <span className="min-w-0 flex-1">
           <span className="block line-clamp-2 text-sm font-medium text-text-primary">{lesson.title}</span>
           <span className="block line-clamp-1 text-sm text-text-muted">{lesson.subtitle}</span>
@@ -41,7 +41,7 @@ export function LessonRow({ lesson, position, isCompleted, isUnlocked, isNext, o
               Start <ChevronRight size={15} aria-hidden="true" />
             </span>
           ) : (
-            <ChevronRight size={16} aria-hidden="true" className="text-text-faint transition-colors group-hover:text-text-secondary" />
+            <ChevronRight size={16} aria-hidden="true" className="text-text-muted transition-colors group-hover:text-text-secondary" />
           )}
         </span>
       </button>

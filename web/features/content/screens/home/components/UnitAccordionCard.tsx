@@ -40,6 +40,8 @@ export function UnitAccordionCard({
   const isUnitDone = unitLessons.length > 0 && doneCount === unitLessons.length;
   const isGatePassed = passedGates.includes(unit.id);
   const progressPercent = unitLessons.length ? (doneCount / unitLessons.length) * 100 : 0;
+  const isStarted = doneCount > 0;
+  const isCompact = !isExpanded && !isStarted && !isCurrent;
   const panelId = `unit-panel-${unit.id}`;
 
   return (
@@ -53,7 +55,7 @@ export function UnitAccordionCard({
           isCurrent ? 'bg-primary-container ring-4 ring-primary-container/20' : isUnitDone ? 'bg-success' : 'bg-border-strong'
         }`}
       />
-      <div className="flex items-start gap-3 py-4">
+      <div className={`flex items-start gap-3 ${isCompact ? 'py-2.5' : 'py-4'}`}>
         <button
           type="button"
           aria-expanded={isExpanded}
@@ -61,29 +63,33 @@ export function UnitAccordionCard({
           onClick={() => onToggleExpand(unit.id, isExpanded)}
           className="press group flex min-w-0 flex-1 items-start gap-4 text-left"
         >
-          <span className="font-display w-9 shrink-0 pt-0.5 text-2xl font-semibold leading-none text-text-faint">
+          <span className="font-display w-9 shrink-0 pt-0.5 text-2xl font-semibold leading-none text-text-muted">
             {String(unit.number).padStart(2, '0')}
           </span>
           <span className="min-w-0 flex-1">
-            <span className="font-display block text-lg font-semibold leading-snug text-text-primary group-hover:text-white">
+            <span className={`font-display block text-lg font-semibold leading-snug ${isCompact ? "text-text-secondary" : "text-text-primary"} group-hover:text-white`}>
               {unit.title}
               {isCurrent && (
                 <span className="ml-3 align-middle font-sans text-[11px] font-medium uppercase tracking-[0.14em] text-primary">Current</span>
               )}
             </span>
-            <span className="font-display block text-sm text-text-muted">{unit.japaneseTitle}</span>
-            {!isExpanded && <span className="mt-1 line-clamp-1 block text-sm text-text-secondary">{unit.description}</span>}
-            <span className="mt-3 flex items-center gap-3">
-              <span className="h-1 w-28 overflow-hidden rounded-full bg-surface-elevated">
-                <span
-                  className="block h-full rounded-full bg-primary-container transition-[width] duration-[240ms] ease-out"
-                  style={{ width: `${progressPercent}%` }}
-                />
+            {!isCompact && <span className="font-display block text-sm text-text-muted">{unit.japaneseTitle}</span>}
+            {isExpanded && <span className="mt-1 block text-sm text-text-secondary">{unit.description}</span>}
+            {isCompact ? (
+              <span className="mt-0.5 block text-xs text-text-muted">{unitLessons.length} lessons · not started</span>
+            ) : (
+              <span className="mt-3 flex items-center gap-3">
+                <span className="h-1 w-28 overflow-hidden rounded-full bg-surface-elevated">
+                  <span
+                    className="block h-full rounded-full bg-primary-container transition-[width] duration-[240ms] ease-out"
+                    style={{ width: `${progressPercent}%` }}
+                  />
+                </span>
+                <span className="font-mono text-xs text-text-muted">
+                  {doneCount}/{unitLessons.length}
+                </span>
               </span>
-              <span className="font-mono text-xs text-text-muted">
-                {doneCount}/{unitLessons.length}
-              </span>
-            </span>
+            )}
           </span>
           <ChevronDown
             size={18}
@@ -92,20 +98,22 @@ export function UnitAccordionCard({
           />
         </button>
 
-        <button
-          type="button"
-          onClick={() => onOpenGateModal(unit)}
-          className={`press hidden shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium sm:flex ${
-            isGatePassed
-              ? 'border-success/40 text-success'
-              : isUnitDone
-              ? 'border-accent-gold/50 text-accent-gold'
-              : 'border-border-hairline text-text-muted hover:border-border-strong hover:text-text-secondary'
-          }`}
-        >
-          <Flag size={12} aria-hidden="true" />
-          {isGatePassed ? 'Gate cleared' : 'Revision gate'}
-        </button>
+        {!isCompact && (
+          <button
+            type="button"
+            onClick={() => onOpenGateModal(unit)}
+            className={`press hidden shrink-0 items-center gap-1.5 rounded-md border px-3 py-1.5 text-xs font-medium sm:flex ${
+              isGatePassed
+                ? 'border-success/40 text-success'
+                : isUnitDone
+                ? 'border-accent-gold/50 text-accent-gold'
+                : 'border-border-hairline text-text-muted hover:border-border-strong hover:text-text-secondary'
+            }`}
+          >
+            <Flag size={12} aria-hidden="true" />
+            {isGatePassed ? 'Gate cleared' : 'Revision gate'}
+          </button>
+        )}
       </div>
 
       <div

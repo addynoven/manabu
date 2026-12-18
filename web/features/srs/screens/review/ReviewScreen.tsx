@@ -1,47 +1,16 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useState } from 'react';
 import { StitchHeader } from '@/features/shell';
 import { speakJapanese } from '@/features/content';
-import { Zap, RefreshCw } from 'lucide-react';
 import type { SrsGrade } from '@manabu/core';
-import { FsrsRetentionGraph, LeechList, SrsSettingsPanel } from '../../components';
+import { LeechList, SrsSettingsPanel } from '../../components';
 import { useSrsQueue, type SrsItem } from '../../hooks/useSrsQueue';
-import {
-  ReviewHeader,
-  SrsProgressionPyramid,
-  ReviewSessionModal,
-} from './components';
-
-const STAGE_NAMES = [
-  'Locked',
-  'Apprentice I',
-  'Apprentice II',
-  'Apprentice III',
-  'Apprentice IV',
-  'Guru I',
-  'Guru II',
-  'Master',
-  'Enlightened',
-  'Burned 🏆',
-];
-
-const STAGE_COLORS = [
-  'text-text-muted bg-surface-base border-border-hairline',
-  'text-pink-400 bg-pink-500/10 border-pink-500/30',
-  'text-pink-400 bg-pink-500/10 border-pink-500/30',
-  'text-pink-400 bg-pink-500/10 border-pink-500/30',
-  'text-pink-400 bg-pink-500/10 border-pink-500/30',
-  'text-purple-400 bg-purple-500/10 border-purple-500/30',
-  'text-purple-400 bg-purple-500/10 border-purple-500/30',
-  'text-blue-400 bg-blue-500/10 border-blue-500/30',
-  'text-cyan-400 bg-cyan-500/10 border-cyan-500/30',
-  'text-amber-400 bg-amber-500/10 border-amber-500/30',
-];
+import { ReviewCardList, ReviewHeader, ReviewSessionModal, ReviewStatsPanel } from './components';
 
 export function ReviewScreen() {
   const {
-    dueQueue, allCards, stageSummary, streak, goal, leeches, settings, updateSettings, fixLeech,
+    dueQueue, allCards, stats, streak, goal, leeches, settings, updateSettings, fixLeech,
     loading: queueLoading, submitReview, refetch, intervalLabels,
   } = useSrsQueue();
 
@@ -91,112 +60,19 @@ export function ReviewScreen() {
     }
   };
 
-  // Only cards that carry a stored FSRS stability count; never invent a value for the rest.
-  const averageStability = useMemo(() => {
-    const measured = allCards.filter((card) => typeof card.stability === 'number' && card.stability > 0);
-    if (measured.length === 0) return undefined;
-    return Number((measured.reduce((sum, card) => sum + (card.stability ?? 0), 0) / measured.length).toFixed(1));
-  }, [allCards]);
-
   return (
     <>
       <div className="bg-background-canvas text-text-primary min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-white">
         <StitchHeader />
 
         <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
-          <ReviewHeader
-            dueCount={dueQueue.length}
-            loading={queueLoading}
-            onAddMoreVocab={() => {}}
-            onStartSession={startSession}
-          />
+          <ReviewHeader dueCount={dueQueue.length} loading={queueLoading} onStartSession={startSession} />
 
-          <p className="text-xs font-mono text-text-secondary" data-testid="srs-daily-stats">
-            {streak.current}-day streak · daily goal {Math.min(goal.done, goal.goal)}/{goal.goal}
-            {goal.reached ? ' ✓' : ''}
-          </p>
+          {!queueLoading && <ReviewStatsPanel stats={stats} streak={streak} goal={goal} />}
 
-          <SrsSettingsPanel settings={settings} onChange={updateSettings} />
           <LeechList leeches={leeches} onFix={fixLeech} />
-
-          <SrsProgressionPyramid
-            apprenticeCount={stageSummary.apprenticeCount}
-            guruCount={stageSummary.guruCount}
-            masterCount={stageSummary.masterCount}
-            enlightenedCount={stageSummary.enlightenedCount}
-            burnedCount={stageSummary.burnedCount}
-          />
-
-          <FsrsRetentionGraph
-            cards={allCards}
-            stability={averageStability}
-          />
-
-          <div className="space-y-4 pt-2">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-surface-base border border-border-hairline p-4 rounded-xl">
-              <div>
-                <h3 className="text-base font-bold text-white tracking-wide">
-                  Active Items in SRS Dojo ({queueLoading ? '...' : allCards.length})
-                </h3>
-                <p className="text-xs text-text-secondary">
-                  {dueQueue.length > 0
-                    ? `You have ${dueQueue.length} items due for review right now.`
-                    : 'All caught up for today!'}
-                </p>
-              </div>
-
-              <button
-                onClick={startSession}
-                disabled={queueLoading || dueQueue.length === 0}
-                className="px-5 py-2.5 rounded-xl bg-primary-container hover:bg-primary-hover disabled:opacity-40 text-white font-bold text-xs transition shadow-md shadow-red-950/50 flex items-center justify-center gap-2 shrink-0"
-              >
-                <Zap size={14} fill="white" />
-                <span>{queueLoading ? 'Syncing...' : `Launch Review Session (${dueQueue.length} Due)`}</span>
-              </button>
-            </div>
-
-            {queueLoading ? (
-              <div className="p-8 text-center text-xs text-text-muted bg-surface-base/40 border border-border-hairline rounded-2xl flex items-center justify-center gap-2 font-mono">
-                <RefreshCw size={14} className="animate-spin text-success" />
-                <span>Loading SRS Dojo items...</span>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
-                {allCards.slice(0, 30).map((item) => {
-                  const isDue = item.dueAt <= renderedAtMs && item.stage < 9;
-                  return (
-                    <div
-                      key={item.id}
-                      className="bg-surface-base/60 border border-border-hairline p-4 rounded-2xl flex items-center justify-between"
-                    >
-                      <div>
-                        <div className="flex items-center gap-2 mb-1">
-                          <span className="text-xs font-mono text-text-secondary">{item.kana}</span>
-                          <span className={`text-[10px] px-2 py-0.5 rounded-full font-bold border ${STAGE_COLORS[item.stage]}`}>
-                            {STAGE_NAMES[item.stage]}
-                          </span>
-                        </div>
-                        <h4 className="text-lg font-bold text-white font-serif">{item.kanji || item.kana}</h4>
-                        <p className="text-xs text-text-secondary truncate max-w-[180px]">{item.meaning}</p>
-                      </div>
-
-                      <div className="text-right">
-                        {isDue ? (
-                          <span className="text-[10px] font-bold text-primary bg-red-500/10 border border-red-500/30 px-2 py-1 rounded-lg">
-                            Ready
-                          </span>
-                        ) : (
-                          <span className="text-[10px] text-text-muted">
-                            {item.stage === 9 ? 'Mastered' : 'Scheduled'}
-                          </span>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
-          </div>
+          <ReviewCardList cards={allCards} loading={queueLoading} nowMs={renderedAtMs} />
+          <SrsSettingsPanel settings={settings} onChange={updateSettings} />
 
           <ReviewSessionModal
             isReviewing={isReviewing}
