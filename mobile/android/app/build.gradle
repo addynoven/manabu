@@ -105,14 +105,31 @@ android {
             keyPassword 'android'
         }
     }
+    // Release signing: upload key supplied via gradle properties or env vars; never committed.
+    def releaseStoreFile = findProperty('MANABU_UPLOAD_STORE_FILE') ?: System.getenv('MANABU_UPLOAD_STORE_FILE')
+    def hasReleaseKey = releaseStoreFile != null
+    if (hasReleaseKey) {
+        signingConfigs {
+            release {
+                storeFile file(releaseStoreFile)
+                storePassword findProperty('MANABU_UPLOAD_STORE_PASSWORD') ?: System.getenv('MANABU_UPLOAD_STORE_PASSWORD')
+                keyAlias findProperty('MANABU_UPLOAD_KEY_ALIAS') ?: System.getenv('MANABU_UPLOAD_KEY_ALIAS')
+                keyPassword findProperty('MANABU_UPLOAD_KEY_PASSWORD') ?: System.getenv('MANABU_UPLOAD_KEY_PASSWORD')
+            }
+        }
+    }
     buildTypes {
         debug {
             signingConfig signingConfigs.debug
         }
         release {
-            // Caution! In production, you need to generate your own keystore file.
-            // see https://reactnative.dev/docs/signed-apk-android.
-            signingConfig signingConfigs.debug
+            // Release builds must be signed with the upload key; fail loudly instead of shipping a debug-signed APK.
+            if (!hasReleaseKey && gradle.startParameter.taskNames.any { it.toLowerCase().contains('release') }) {
+                throw new GradleException('Release signing key missing: set MANABU_UPLOAD_STORE_FILE (see mobile/docs/RELEASE.md)')
+            }
+            if (hasReleaseKey) {
+                signingConfig signingConfigs.release
+            }
             def enableShrinkResources = findProperty('android.enableShrinkResourcesInReleaseBuilds') ?: 'false'
             shrinkResources enableShrinkResources.toBoolean()
             minifyEnabled enableMinifyInReleaseBuilds
