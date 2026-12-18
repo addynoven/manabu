@@ -22,6 +22,7 @@ export function StitchHeader({ onSearchClick }: StitchHeaderProps) {
     { href: '/kanji', label: 'Kanji Index' },
     { href: '/vocab', label: 'Vocab Decks' },
     { href: '/academy', label: 'Academy' },
+    { href: '/reader', label: 'Reader' },
     { href: '/review', label: 'Reviews' },
     { href: '/conjugator', label: 'Conjugator' },
     { href: '/arcade', label: 'Arcade' },

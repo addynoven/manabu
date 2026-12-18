@@ -29,3 +29,20 @@ export const ReviewSubmissionPayloadSchema = z.object({
 });
 
 export type ReviewSubmissionPayload = z.infer<typeof ReviewSubmissionPayloadSchema>;
+
+/**
+ * Zod Schema for adding cards to the learner's deck (e.g. from the Reader)
+ */
+export const AddCardsPayloadSchema = z.object({
+  cards: z
+    .array(
+      z.object({
+        cardId: z.string().min(1).max(64),
+        cardType: z.enum(['kanji', 'vocab', 'grammar']).default('vocab'),
+      })
+    )
+    .min(1)
+    .max(50),
+});
+
+export type AddCardsPayload = z.infer<typeof AddCardsPayloadSchema>;
