@@ -122,6 +122,9 @@ def build_all() -> dict[str, Any]:
     jmdict = read_json(_unpacked("jmdict-examples", "*.json"))
     accents = parse_accents(_unpacked("kanjium-accents", "accents.txt"))
     words = build_vocab_entries(jmdict, load_jlpt_levels(), accents)
+    word_reader = SentenceReader()
+    for word in words:
+        word["romaji"] = word_reader.read(word["reading"])["romaji"].replace(" ", "")
     kanji_levels = kanji_in_words(words)
     components = read_json(_unpacked("kradfile", "*.json"))["kanji"]
     kanjidic = read_json(_unpacked("kanjidic2", "*.json"))

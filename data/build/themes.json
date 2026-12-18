@@ -1,0 +1,609 @@
+{
+ "$comment": "Per-unit JLPT level and gloss keywords used to pick thematically fitting words. wordPattern (regex on the written form) is optional.",
+ "units": {
+  "1": {
+   "level": 5,
+   "keywords": [
+    "hello",
+    "good morning",
+    "good evening",
+    "good night",
+    "thank",
+    "please",
+    "sorry",
+    "excuse",
+    "goodbye",
+    "meet",
+    "name",
+    "welcome",
+    "yes",
+    "no",
+    "polite"
+   ],
+   "pinned": [
+    "こんにちは",
+    "おはよう",
+    "こんばんは",
+    "ありがとう",
+    "すみません",
+    "さようなら",
+    "はい",
+    "いいえ",
+    "どうも",
+    "どうぞ",
+    "いただきます",
+    "ごちそうさま",
+    "どうぞよろしく",
+    "名前",
+    "友達",
+    "先生",
+    "学生",
+    "元気",
+    "会う",
+    "紹介"
+   ]
+  },
+  "2": {
+   "level": 5,
+   "keywords": [
+    "like",
+    "love",
+    "dislike",
+    "favorite",
+    "delicious",
+    "tasty",
+    "food",
+    "eat",
+    "hobby",
+    "sweet",
+    "fruit",
+    "meat",
+    "fish",
+    "vegetable"
+   ]
+  },
+  "3": {
+   "level": 5,
+   "keywords": [
+    "wake",
+    "sleep",
+    "go",
+    "come",
+    "return",
+    "buy",
+    "read",
+    "write",
+    "walk",
+    "study",
+    "work",
+    "today",
+    "every",
+    "morning",
+    "wash",
+    "meet"
+   ]
+  },
+  "4": {
+   "level": 5,
+   "keywords": [
+    "coffee",
+    "tea",
+    "cake",
+    "order",
+    "milk",
+    "sugar",
+    "menu",
+    "restaurant",
+    "drink",
+    "bread",
+    "cup",
+    "hot",
+    "cold",
+    "water",
+    "meal"
+   ]
+  },
+  "5": {
+   "level": 5,
+   "keywords": [
+    "station",
+    "left",
+    "right",
+    "straight",
+    "turn",
+    "near",
+    "far",
+    "corner",
+    "bridge",
+    "road",
+    "map",
+    "north",
+    "south",
+    "east",
+    "west",
+    "front",
+    "behind",
+    "next to",
+    "cross",
+    "street"
+   ]
+  },
+  "6": {
+   "level": 5,
+   "keywords": [
+    "buy",
+    "price",
+    "yen",
+    "cheap",
+    "expensive",
+    "shop",
+    "store",
+    "money",
+    "sell",
+    "big",
+    "small",
+    "color",
+    "thing",
+    "electric",
+    "camera",
+    "clothes"
+   ]
+  },
+  "7": {
+   "level": 5,
+   "keywords": [
+    "beer",
+    "sake",
+    "alcohol",
+    "drink",
+    "meat",
+    "fish",
+    "vegetable",
+    "chicken",
+    "pork",
+    "rice",
+    "salt",
+    "cook",
+    "taste",
+    "meal",
+    "bottle"
+   ]
+  },
+  "8": {
+   "level": 5,
+   "keywords": [
+    "bath",
+    "room",
+    "hotel",
+    "key",
+    "stay",
+    "travel",
+    "sleep",
+    "breakfast",
+    "reservation",
+    "window",
+    "door",
+    "floor",
+    "bed",
+    "trip",
+    "luggage"
+   ]
+  },
+  "9": {
+   "level": 4,
+   "keywords": [
+    "hospital",
+    "doctor",
+    "medicine",
+    "sick",
+    "ill",
+    "pain",
+    "fever",
+    "cold",
+    "health",
+    "body",
+    "head",
+    "throat",
+    "stomach",
+    "injury",
+    "nurse",
+    "cough",
+    "tooth",
+    "eye"
+   ]
+  },
+  "10": {
+   "level": 4,
+   "keywords": [
+    "weather",
+    "rain",
+    "snow",
+    "sunny",
+    "cloud",
+    "wind",
+    "temperature",
+    "typhoon",
+    "season",
+    "trip",
+    "train",
+    "plane",
+    "ticket",
+    "travel",
+    "forecast"
+   ]
+  },
+  "11": {
+   "level": 4,
+   "keywords": [
+    "hobby",
+    "music",
+    "sing",
+    "play",
+    "sport",
+    "game",
+    "guitar",
+    "photo",
+    "swim",
+    "movie",
+    "paint",
+    "dance",
+    "book",
+    "piano",
+    "skill"
+   ]
+  },
+  "12": {
+   "level": 4,
+   "keywords": [
+    "give",
+    "receive",
+    "borrow",
+    "lend",
+    "help",
+    "teach",
+    "ask",
+    "request",
+    "send",
+    "bring",
+    "favor",
+    "show",
+    "tell",
+    "tell"
+   ]
+  },
+  "13": {
+   "level": 4,
+   "keywords": [
+    "rent",
+    "room",
+    "house",
+    "apartment",
+    "move",
+    "floor",
+    "key",
+    "contract",
+    "landlord",
+    "neighbor",
+    "kitchen",
+    "window",
+    "door",
+    "furniture",
+    "garden"
+   ]
+  },
+  "14": {
+   "level": 4,
+   "keywords": [
+    "company",
+    "work",
+    "office",
+    "meeting",
+    "boss",
+    "colleague",
+    "business",
+    "report",
+    "schedule",
+    "document",
+    "manager",
+    "salary",
+    "customer",
+    "humble",
+    "honorific"
+   ]
+  },
+  "15": {
+   "level": 3,
+   "keywords": [
+    "reason",
+    "cause",
+    "result",
+    "explain",
+    "situation",
+    "therefore",
+    "circumstance",
+    "matter",
+    "fact",
+    "because",
+    "purpose",
+    "effect"
+   ]
+  },
+  "16": {
+   "level": 3,
+   "keywords": [
+    "if",
+    "suppose",
+    "assume",
+    "condition",
+    "even if",
+    "case",
+    "hypothesis",
+    "provided",
+    "otherwise",
+    "possible",
+    "necessary"
+   ]
+  },
+  "17": {
+   "level": 3,
+   "keywords": [
+    "festival",
+    "shrine",
+    "temple",
+    "tradition",
+    "ceremony",
+    "kimono",
+    "tea",
+    "god",
+    "custom",
+    "flower",
+    "pray",
+    "culture",
+    "history",
+    "event"
+   ]
+  },
+  "18": {
+   "level": 3,
+   "keywords": [
+    "trouble",
+    "problem",
+    "lost",
+    "accident",
+    "police",
+    "emergency",
+    "advice",
+    "consult",
+    "mistake",
+    "damage",
+    "solve",
+    "insurance",
+    "danger",
+    "safe"
+   ]
+  },
+  "19": {
+   "level": 3,
+   "keywords": [
+    "job",
+    "interview",
+    "resume",
+    "career",
+    "employ",
+    "hire",
+    "skill",
+    "experience",
+    "qualification",
+    "applicant",
+    "salary",
+    "graduate",
+    "profession",
+    "personnel"
+   ]
+  },
+  "20": {
+   "level": 3,
+   "keywords": [
+    "news",
+    "economy",
+    "government",
+    "politics",
+    "price",
+    "stock",
+    "tax",
+    "bank",
+    "society",
+    "media",
+    "election",
+    "international",
+    "public",
+    "law"
+   ]
+  },
+  "21": {
+   "level": 2,
+   "keywords": [
+    "negotiat",
+    "proposal",
+    "contract",
+    "agree",
+    "deal",
+    "plan",
+    "client",
+    "profit",
+    "cost",
+    "conclude",
+    "estimate",
+    "offer",
+    "trade",
+    "sales"
+   ]
+  },
+  "22": {
+   "level": 2,
+   "keywords": [
+    "feel",
+    "emotion",
+    "heart",
+    "sad",
+    "joy",
+    "anger",
+    "lonely",
+    "worry",
+    "anxious",
+    "impression",
+    "regret",
+    "mood",
+    "attitude",
+    "sympathy"
+   ]
+  },
+  "23": {
+   "level": 2,
+   "keywords": [
+    "technology",
+    "computer",
+    "internet",
+    "machine",
+    "develop",
+    "research",
+    "science",
+    "system",
+    "data",
+    "spread",
+    "industry",
+    "population",
+    "electric",
+    "information"
+   ]
+  },
+  "24": {
+   "level": 2,
+   "keywords": [
+    "although",
+    "however",
+    "contrary",
+    "despite",
+    "opposite",
+    "argue",
+    "claim",
+    "criticism",
+    "logic",
+    "compare",
+    "whereas",
+    "assertion",
+    "theory"
+   ]
+  },
+  "25": {
+   "level": 2,
+   "wordPattern": "^[\\u4e00-\\u9fff]{4}$",
+   "keywords": [
+    "mind",
+    "heart",
+    "person",
+    "one",
+    "all",
+    "every",
+    "life",
+    "world",
+    "sincere",
+    "unity"
+   ]
+  },
+  "26": {
+   "level": 1,
+   "keywords": [
+    "honor",
+    "ceremony",
+    "gratitude",
+    "greeting",
+    "respect",
+    "celebrate",
+    "congratulat",
+    "humble",
+    "hope",
+    "grateful",
+    "formal",
+    "speech",
+    "guest"
+   ]
+  },
+  "27": {
+   "level": 1,
+   "keywords": [
+    "harmony",
+    "intention",
+    "truth",
+    "honest",
+    "relationship",
+    "group",
+    "society",
+    "custom",
+    "consideration",
+    "reserve",
+    "face",
+    "feeling",
+    "people"
+   ]
+  },
+  "28": {
+   "level": 1,
+   "keywords": [
+    "novel",
+    "literature",
+    "poem",
+    "essay",
+    "author",
+    "expression",
+    "style",
+    "metaphor",
+    "story",
+    "scene",
+    "impression",
+    "writer",
+    "poetry",
+    "classic"
+   ]
+  },
+  "29": {
+   "level": 1,
+   "keywords": [
+    "law",
+    "legal",
+    "contract",
+    "court",
+    "rights",
+    "obligation",
+    "regulation",
+    "article",
+    "clause",
+    "liability",
+    "thesis",
+    "research",
+    "academic",
+    "rule",
+    "court"
+   ]
+  },
+  "30": {
+   "level": 1,
+   "keywords": [
+    "master",
+    "expert",
+    "skill",
+    "training",
+    "discipline",
+    "spirit",
+    "effort",
+    "teach",
+    "learn",
+    "ultimate",
+    "supreme",
+    "technique",
+    "mind",
+    "body"
+   ]
+  }
+ }
+}

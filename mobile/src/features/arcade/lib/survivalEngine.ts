@@ -101,9 +101,10 @@ export function generateKanaSurvivalQuestion(): SurvivalQuestion {
     };
   }
 
-  const distractors = shuffleArray(
-    FLAT_KANA_LIST.filter(k => k.romaji !== item.romaji)
-  ).slice(0, 3).map(k => k.romaji);
+  const distractors = pickUniqueLabels(
+    shuffleArray(FLAT_KANA_LIST.filter(k => k.romaji !== item.romaji)).map(k => k.romaji),
+    3,
+  );
 
   const options = shuffleArray([item.romaji, ...distractors]);
   return {
@@ -117,6 +118,11 @@ export function generateKanaSurvivalQuestion(): SurvivalQuestion {
   };
 }
 
+// Several kana share a romaji and several kanji share a first meaning; options must stay distinct.
+function pickUniqueLabels(shuffledLabels: string[], count: number): string[] {
+  return Array.from(new Set(shuffledLabels)).slice(0, count);
+}
+
 export function generateKanjiSurvivalQuestion(): SurvivalQuestion {
   const item = ALL_SURVIVAL_KANJI[Math.floor(Math.random() * ALL_SURVIVAL_KANJI.length)];
   const correctMeaning = item.meanings[0];
@@ -124,9 +130,7 @@ export function generateKanjiSurvivalQuestion(): SurvivalQuestion {
   const otherKanji = ALL_SURVIVAL_KANJI.filter(
     k => k.id !== item.id && k.kanjiChar !== item.kanjiChar && k.meanings[0] !== correctMeaning,
   );
-  const distractors = shuffleArray(otherKanji)
-    .slice(0, 3)
-    .map(k => k.meanings[0]);
+  const distractors = pickUniqueLabels(shuffleArray(otherKanji).map(k => k.meanings[0]), 3);
 
   const options = shuffleArray([correctMeaning, ...distractors]);
 
