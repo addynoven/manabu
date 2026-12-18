@@ -8,7 +8,8 @@
     "scheme": "manabu",
     "userInterfaceStyle": "automatic",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "icon": "./assets/expo.icon",
+      "bundleIdentifier": "com.manabu.app"
     },
     "android": {
       "package": "com.manabu.app",
@@ -53,7 +54,8 @@
       ],
       "expo-secure-store",
       "expo-notifications",
-      "@react-native-google-signin/google-signin"
+      "@react-native-google-signin/google-signin",
+      "./plugins/withIosSceneLifecycle"
     ],
     "experiments": {
       "typedRoutes": true,

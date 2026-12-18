@@ -24,6 +24,23 @@
 
 ---
 
+## Download
+
+| Platform | File |
+|---|---|
+| Android 7.0+ | [`manabu-1.0.0.apk`](https://github.com/addynoven/manabu/releases/download/v1.0.0/manabu-1.0.0.apk) (signed, universal) |
+| iOS 16.4+ | [`manabu-unsigned.ipa`](https://github.com/addynoven/manabu/releases/download/v1.0.0/manabu-unsigned.ipa) (unsigned, sign it with your own Apple ID) |
+
+All builds and checksums: [Releases](https://github.com/addynoven/manabu/releases/latest).
+
+**Android:** download the APK, allow "Install unknown apps" for your browser or file manager, open it.
+
+**iOS (no paid account needed).** The IPA is not signed; you sign it on your own device with your Apple ID. A free Apple ID signs apps for 7 days (then re-sign or let AltStore refresh); a paid Developer account lasts one year.
+- **AltStore:** install AltServer on your Mac/PC, install AltStore on the iPhone, then in AltStore open Sources, add `https://raw.githubusercontent.com/addynoven/manabu/master/altstore/apps.json` and install Manabu. Keep AltServer running so it can refresh the 7-day signature.
+- **Sideloadly:** download `manabu-unsigned.ipa`, drag it into Sideloadly, enter your Apple ID and press Start. Trust the profile in Settings > General > VPN & Device Management.
+
+---
+
 ## Screenshots (mobile app)
 
 <p align="center">
