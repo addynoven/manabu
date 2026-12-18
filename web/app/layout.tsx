@@ -15,6 +15,7 @@ const geistMono = Geist_Mono({
 import { Providers } from "@/features/shell";
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://manabu-admin.vercel.app"),
   title: "Manabu - Japanese Dojo & Curriculum",
   description: "Master Japanese Kana, Kanji, Vocabulary, and Martial Dojo Drills",
 };
