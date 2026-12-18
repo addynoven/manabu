@@ -19,7 +19,9 @@ import { radii, shadows, useAppTheme } from '../../../core/theme';
 import { speakJapanese } from '../../../core/audio/tts';
 import type { CharacterMastery } from '../../progress/models/progress.model';
 import { getStageColor, SRS_CONFIG } from '../services/srsEngine';
-import { calculateRetrievability } from '../services/fsrsEngine';
+import { createScheduler } from '@manabu/core';
+import { useSrsStore } from '../../srs/store/useSrsStore';
+import { cardIdForMastery } from '../../srs/services/cardMapping';
 import { resolveReviewItem } from '../services/reviewResolver.service';
 
 interface ItemMasteryModalProps {
@@ -52,8 +54,13 @@ function ItemMasteryContent({
 
   const [mountTime] = useState(() => Date.now());
 
-  // FSRS-5 Retrievability Calculation
-  const stabilityDays = srsConfig.intervalDays || 1.0;
+  // Retrievability from the shared FSRS scheduler's stability for this card.
+  const cardStability = useSrsStore(state =>
+    state.snapshot.cards.find(
+      record => record.cardId === cardIdForMastery(masteryItem.character, masteryItem.category),
+    )?.card.stability,
+  );
+  const stabilityDays = cardStability || srsConfig.intervalDays || 1.0;
   const elapsedDays = useMemo(() => {
     if (!masteryItem.lastPracticedAt) return 0.5;
     const diffMs = mountTime - new Date(masteryItem.lastPracticedAt).getTime();
@@ -61,7 +68,7 @@ function ItemMasteryContent({
   }, [masteryItem.lastPracticedAt, mountTime]);
 
   const retrievabilityPercent = useMemo(() => {
-    const r = calculateRetrievability(elapsedDays, stabilityDays);
+    const r = createScheduler().forgetting_curve(elapsedDays, stabilityDays);
     return Math.round(r * 100);
   }, [elapsedDays, stabilityDays]);
 

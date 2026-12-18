@@ -23,6 +23,11 @@ export interface ContentSyncResult {
 
 const STORAGE_KEY_VERSION = 'content_version';
 const STORAGE_KEY_BUNDLE_PREFIX = 'content_bundle_';
+const KNOWN_BUNDLE_IDS = [
+  'curriculum',
+  'kana',
+  ...['n5', 'n4', 'n3', 'n2', 'n1'].flatMap(level => [`kanji-${level}`, `vocab-${level}`]),
+];
 
 export class ContentSyncService {
   /**
@@ -69,6 +74,7 @@ export class ContentSyncService {
       }
 
       // Download each bundle defined in the manifest
+      let failedDownloads = 0;
       const bundleEntries = Object.entries(manifest.bundles || {}) as [string, ContentManifestBundle][];
       for (const [key, meta] of bundleEntries) {
         const bundleRes = await apiClient.get<{ bundle: string; version: number; data: unknown }>(
@@ -80,10 +86,20 @@ export class ContentSyncService {
             `${STORAGE_KEY_BUNDLE_PREFIX}${key}`,
             JSON.stringify(bundleRes.data.data)
           );
+        } else {
+          failedDownloads += 1;
         }
       }
 
-      // Update local version counter
+      // A partial download keeps the old version so the next launch retries the whole set.
+      if (failedDownloads > 0) {
+        return {
+          updated: false,
+          version: localVersion,
+          error: `${failedDownloads} content bundle(s) failed to download`,
+        };
+      }
+
       appStorage.setItem(STORAGE_KEY_VERSION, String(remoteVersion));
 
       return { updated: true, version: remoteVersion };
@@ -98,10 +114,8 @@ export class ContentSyncService {
    */
   clearLocalContent(): void {
     appStorage.removeItem(STORAGE_KEY_VERSION);
-    // Common bundles to drop
-    const bundles = ['curriculum', 'kana', 'kanji-n5', 'kanji-n4', 'kanji-n3', 'kanji-n2', 'kanji-n1', 'vocab-n5'];
-    for (const b of bundles) {
-      appStorage.removeItem(`${STORAGE_KEY_BUNDLE_PREFIX}${b}`);
+    for (const bundleId of KNOWN_BUNDLE_IDS) {
+      appStorage.removeItem(`${STORAGE_KEY_BUNDLE_PREFIX}${bundleId}`);
     }
   }
 }
