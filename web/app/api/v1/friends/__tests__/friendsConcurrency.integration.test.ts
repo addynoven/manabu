@@ -19,9 +19,12 @@ try {
   }
 } catch {}
 
+// Integration test: needs a real Postgres (DATABASE_URL); skipped cleanly otherwise.
+const describeWithDb = process.env.DATABASE_URL ? describe : describe.skip;
+
 import { query, withTransaction } from '@/core/db/postgres';
 
-describe('Friends Concurrency & Invariant Safety Tests', () => {
+describeWithDb('Friends Concurrency & Invariant Safety Tests', () => {
   const userA = 'e2e_friend_race_user_a';
   const userB = 'e2e_friend_race_user_b';
   const userC = 'e2e_friend_race_user_c';

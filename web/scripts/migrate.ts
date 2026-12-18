@@ -118,6 +118,42 @@ async function migrate() {
       );
     `);
 
+    // 8. Columns the app writes that the original profiles DDL lacked
+    await client.query(`
+      ALTER TABLE manabu.profiles ADD COLUMN IF NOT EXISTS email text;
+      ALTER TABLE manabu.profiles ADD COLUMN IF NOT EXISTS desired_retention numeric DEFAULT 0.90;
+    `);
+
+    // 9. FSRS card states and review history
+    await client.query(`
+      CREATE TABLE IF NOT EXISTS manabu.card_states (
+        uid          text NOT NULL REFERENCES manabu.profiles(uid) ON DELETE CASCADE,
+        card_id      text NOT NULL,
+        card_type    text NOT NULL DEFAULT 'vocab',
+        state        text NOT NULL DEFAULT 'new',
+        stability    numeric NOT NULL DEFAULT 0.4,
+        difficulty   numeric NOT NULL DEFAULT 5.0,
+        reps         integer NOT NULL DEFAULT 0,
+        lapses       integer NOT NULL DEFAULT 0,
+        last_review  timestamptz,
+        due_at       timestamptz NOT NULL DEFAULT now(),
+        PRIMARY KEY (uid, card_id)
+      );
+      CREATE INDEX IF NOT EXISTS card_states_due_idx ON manabu.card_states (uid, due_at);
+
+      CREATE TABLE IF NOT EXISTS manabu.review_logs (
+        id              bigserial PRIMARY KEY,
+        uid             text NOT NULL REFERENCES manabu.profiles(uid) ON DELETE CASCADE,
+        card_id         text NOT NULL,
+        rating          integer NOT NULL,
+        state           text NOT NULL,
+        elapsed_days    numeric NOT NULL,
+        scheduled_days  numeric NOT NULL,
+        reviewed_at     timestamptz NOT NULL DEFAULT now()
+      );
+      CREATE INDEX IF NOT EXISTS review_logs_uid_idx ON manabu.review_logs (uid, reviewed_at);
+    `);
+
     await client.query('COMMIT');
     console.log('✓ All migrations applied successfully to schema [manabu]!');
   } catch (error) {

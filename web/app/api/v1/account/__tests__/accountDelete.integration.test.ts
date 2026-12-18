@@ -19,9 +19,12 @@ try {
   }
 } catch {}
 
+// Integration test: needs a real Postgres (DATABASE_URL); skipped cleanly otherwise.
+const describeWithDb = process.env.DATABASE_URL ? describe : describe.skip;
+
 import { query, withTransaction } from '@/core/db/postgres';
 
-describe('Atomic Account Deletion Integration Test', () => {
+describeWithDb('Atomic Account Deletion Integration Test', () => {
   const testUid = 'e2e_account_delete_test_uid';
   const partnerUid = 'e2e_account_delete_partner_uid';
 

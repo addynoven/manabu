@@ -1,0 +1,65 @@
+name: CI
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bunx tsc --noEmit
+      - name: Lint
+        run: bunx eslint
+        continue-on-error: true # made blocking once the lint backlog is cleared
+      - name: Unit tests
+        run: bun run test
+
+  web-integration:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: manabu
+          POSTGRES_PASSWORD: manabu
+          POSTGRES_DB: manabu
+        ports: ['5432:5432']
+        options: >-
+          --health-cmd "pg_isready -U manabu" --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      DATABASE_URL: postgresql://manabu:manabu@localhost:5432/manabu
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run migrate
+      - run: bun run test:integration
+
+  mobile:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: oven-sh/setup-bun@v2
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Typecheck
+        run: bunx tsc --noEmit
+        continue-on-error: true # made blocking once the type errors are fixed
+      - run: bunx vitest run

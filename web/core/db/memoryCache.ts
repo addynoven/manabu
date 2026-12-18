@@ -162,9 +162,12 @@ export class MemoryCache {
     if (!script.includes("'waiting'") || !script.includes("'startedAt'")) {
       throw new Error('MemoryCache.eval only supports the match CAS script');
     }
-    const hash = await this.hgetall(key);
-    if (hash.status !== 'waiting') return 0;
-    await this.hset(key, { status: 'live', startedAt });
+    // No awaits between read and write: this must stay atomic like a Redis Lua script.
+    const entry = this.read(key);
+    const hash = entry?.value as Record<string, string> | undefined;
+    if (!hash || hash.status !== 'waiting') return 0;
+    hash.status = 'live';
+    hash.startedAt = startedAt;
     return 1;
   }
 }

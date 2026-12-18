@@ -8,11 +8,13 @@
     "sync:curriculum": "bun run ./scripts/export_curriculum_to_web.ts",
     "gen:feature": "bun scripts/gen-feature.ts",
     "typecheck": "tsc --noEmit",
-    "test": "bun test",
+    "test": "bun test --path-ignore-patterns \"**/*.integration.test.ts\"",
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "prepare": "cd .. && husky web/.husky"
+    "prepare": "cd .. && husky web/.husky",
+    "test:integration": "bun test --timeout 60000 --path-ignore-patterns \"\" integration",
+    "migrate": "bun run scripts/migrate.ts"
   },
   "lint-staged": {
     "*.{ts,tsx}": [

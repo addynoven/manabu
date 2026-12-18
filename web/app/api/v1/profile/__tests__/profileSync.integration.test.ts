@@ -19,10 +19,13 @@ try {
   }
 } catch {}
 
+// Integration test: needs a real Postgres (DATABASE_URL); skipped cleanly otherwise.
+const describeWithDb = process.env.DATABASE_URL ? describe : describe.skip;
+
 import { query } from '@/core/db/postgres';
 import { calculateLevelAndBelt } from '../route';
 
-describe('Profile Progression Reconciliation & Server Authority', () => {
+describeWithDb('Profile Progression Reconciliation & Server Authority', () => {
   const testUid = 'e2e_profile_sync_test_uid';
 
   beforeAll(async () => {
