@@ -4,3 +4,6 @@ export * from './ScrambleExerciseViewWeb';
 export * from './MatchingPairsViewWeb';
 export * from './DictationExerciseViewWeb';
 export * from './EvaluationCardSheetWeb';
+export * from './DraftBadge';
+export * from './GrammarPointCard';
+export * from './KanjiInsightPanel';

@@ -3,6 +3,7 @@
 import React, { useRef, useState, useEffect, useLayoutEffect } from 'react';
 import { KanjiEntry } from './KanjiGridList';
 import { speakJapanese } from '../../../models/kana';
+import { KanjiInsightPanel } from '../../../components/KanjiInsightPanel';
 import { getCharacterStrokeData, fetchKanjiVgStrokeData, CharacterStrokeData } from '../../../models/strokeData';
 
 interface AnimatedSVGPathProps {
@@ -162,6 +163,8 @@ export function KanjiDetailInspector({ activeKanji }: KanjiDetailInspectorProps)
             </p>
           </div>
         </div>
+
+        <KanjiInsightPanel character={activeKanji.kanjiChar} />
 
         {/* Vector Stroke Order Animation Box */}
         <div className="flex flex-col gap-2">

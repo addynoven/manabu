@@ -13,6 +13,7 @@ import {
 } from './components/AcademyHeader';
 import { AcademyTreeOutline } from './components/AcademyTreeOutline';
 import { AcademyGrammarDetail } from './components/AcademyGrammarDetail';
+import { AcademyGrammarPoints } from './components/AcademyGrammarPoints';
 
 export function AcademyScreen() {
   const [selectedTrack, setSelectedTrack] = useState<'jlpt' | 'genki' | 'minna' | 'tobira'>('jlpt');
@@ -181,6 +182,8 @@ export function AcademyScreen() {
             }
           }}
         />
+
+        <AcademyGrammarPoints />
       </main>
     </div>
   );
