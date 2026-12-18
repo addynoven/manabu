@@ -1,0 +1,14 @@
+# Throwaway Postgres + Valkey for local dev and integration tests:
+#   docker compose up -d
+#   DATABASE_URL=postgresql://manabu:manabu@localhost:5432/manabu VALKEY_URL=redis://localhost:6379 bun run scripts/migrate.ts
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: manabu
+      POSTGRES_PASSWORD: manabu
+      POSTGRES_DB: manabu
+    ports: ['5432:5432']
+  cache:
+    image: valkey/valkey:8
+    ports: ['6379:6379']

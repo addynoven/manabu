@@ -19,11 +19,14 @@ try {
   }
 } catch {}
 
+// Integration test: needs a real Postgres (DATABASE_URL); skipped cleanly otherwise.
+const describeWithDb = process.env.DATABASE_URL ? describe : describe.skip;
+
 import { SrsRepository } from '../repositories/srsRepository';
 import { invalidateSrsCache } from '../repositories/srsCache';
 import { query } from '../../../core/db/postgres';
 
-describe('FSRS-6 End-to-End Core Backend Integration Test', () => {
+describeWithDb('FSRS-6 End-to-End Core Backend Integration Test', () => {
   const testUid = 'e2e_learner_test_uid';
   const testCardId = 'kanji_木';
 
