@@ -1,6 +1,9 @@
 import { NextResponse, NextRequest } from 'next/server';
+import { ADMIN_COOKIE_NAME, readAdminJwt } from '@/features/admin/repositories/adminSession';
 
-export function proxy(request: NextRequest) {
+const ADMIN_LOGIN_PATH = '/api/admin/auth';
+
+export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   // Live duels keep match state in the cache; without a shared Valkey it would be
@@ -12,33 +15,23 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  // 1. Strict Admin Route Interception
-  if (pathname.startsWith('/admin') || pathname.startsWith('/api/admin')) {
-    const adminSession = request.cookies.get('manabu_admin_session')?.value;
-    const adminSecretHeader = request.headers.get('x-admin-secret');
-
-    if (!adminSession && !adminSecretHeader) {
-      if (pathname.startsWith('/api/admin')) {
-        return NextResponse.json(
-          { error: 'Unauthorized admin access' },
-          { status: 401 }
-        );
-      }
-      // Redirect unauthorized page access to home
-      return NextResponse.redirect(new URL('/?auth=admin_required', request.url));
+  // The /admin page renders its own login form and the login endpoint must be
+  // reachable without a session; every other admin API call needs a valid signed
+  // session cookie (revocation is re-checked inside each route).
+  const isAdminApi = pathname.startsWith('/api/admin') && pathname !== ADMIN_LOGIN_PATH;
+  if (isAdminApi) {
+    const token = request.cookies.get(ADMIN_COOKIE_NAME)?.value;
+    const claims = token ? await readAdminJwt(token) : null;
+    if (!claims) {
+      return NextResponse.json({ error: 'Unauthorized admin access' }, { status: 401 });
     }
   }
 
-  // 2. Protected User Page Routes Interception
+  // Protected user pages: expose whether a session cookie exists.
   const protectedPaths = ['/review', '/arcade', '/friends', '/settings', '/cram'];
-  const isProtected = protectedPaths.some((path) => pathname.startsWith(path));
-
-  if (isProtected) {
+  if (protectedPaths.some((path) => pathname.startsWith(path))) {
     const response = NextResponse.next();
-    const sessionCookie = request.cookies.get('manabu_session')?.value;
-    const userCookie = request.cookies.get('manabu_user')?.value;
-
-    if (sessionCookie || userCookie) {
+    if (request.cookies.get('manabu_session')?.value || request.cookies.get('manabu_user')?.value) {
       response.headers.set('x-manabu-session', 'active');
     }
     return response;
@@ -54,7 +47,6 @@ export const config = {
     '/friends/:path*',
     '/settings/:path*',
     '/cram/:path*',
-    '/admin/:path*',
     '/api/admin/:path*',
     '/api/v1/duels/:path*',
   ],
