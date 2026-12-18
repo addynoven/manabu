@@ -4,11 +4,14 @@ import {
   addCards,
   applyReview,
   dayKeyOf,
+  DEFAULT_SRS_SETTINGS,
   emptySnapshot,
   mergeActivityDays,
   mergeCards,
+  sanitizeSrsSettings,
   type SrsCardRecord,
   type SrsGrade,
+  type SrsSettings,
   type SrsSnapshot,
   type SyncResponse,
 } from '@manabu/core';
@@ -43,7 +46,10 @@ interface SrsState {
   pushedThrough: string | null;
   stageMigrationDone: boolean;
   serverStreak: { current: number; longest: number } | null;
+  /** Same field names as web's `manabu_srs_settings`: newCardsPerDay, reviewsPerDay, dailyGoal. */
+  settings: SrsSettings;
 
+  updateSettings: (patch: Partial<SrsSettings>) => void;
   recordReview: (input: ReviewInput) => SrsCardRecord;
   migrateStageState: (mastery: Record<string, CharacterMastery>, now?: Date) => boolean;
   applySyncResponse: (response: SyncResponse, pushedThrough: string | null) => void;
@@ -60,6 +66,9 @@ export const useSrsStore = create<SrsState>()(
       pushedThrough: null,
       stageMigrationDone: false,
       serverStreak: null,
+      settings: DEFAULT_SRS_SETTINGS,
+
+      updateSettings: patch => set(state => ({ settings: sanitizeSrsSettings({ ...state.settings, ...patch }) })),
 
       recordReview: ({ characterKey, category, grade, now = new Date() }) => {
         const { snapshot, deviceId, logCounter } = get();

@@ -23,6 +23,7 @@ import {
 import { router } from 'expo-router';
 import * as Haptics from 'expo-haptics';
 import { radii, shadows, useAppTheme } from '../../../core/theme';
+import { SrsDailyCard } from '../../srs/components/SrsDailyCard';
 import { useProgressStore } from '../../progress/store/useProgressStore';
 import { useDojoStore } from '../../dojo/store/useDojoStore';
 import { speakJapanese } from '../../../core/audio/tts';
@@ -515,6 +516,8 @@ export function ReviewScreen() {
           </View>
         </View>
       </View>
+
+      <SrsDailyCard />
 
       {/* Main Content: Decks / Bundles or Search Results */}
       {isSearchActive ? (

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Modal,
   StyleSheet,
@@ -32,7 +32,10 @@ import {
   SRS_CONFIG,
 } from '../services/srsEngine';
 
-import { formatInterval } from '@manabu/core';
+import { formatInterval, GRADE_LABELS, type SrsGrade } from '@manabu/core';
+import { useSrsStore } from '../../srs/store/useSrsStore';
+import { limitDueRecords } from '../../srs/services/dailyLimits';
+import { gradeIntervalLabels } from '../../srs/services/intervalLabels';
 
 /** Reads the interval the shared scheduler just assigned, from the mastery read model. */
 function nextReviewLabel(characterKey: string): string {
@@ -40,6 +43,8 @@ function nextReviewLabel(characterKey: string): string {
   if (!dueAt) return 'soon';
   return formatInterval(Math.max(0, Date.parse(dueAt) - Date.now()));
 }
+
+const GRADE_COLORS: Record<SrsGrade, string> = { 1: '#EF4444', 2: '#F59E0B', 3: '#10B981', 4: '#3B82F6' };
 
 export type ReviewMode = 'daily' | 'weakness' | 'speed';
 
@@ -70,7 +75,11 @@ function ReviewSessionContent({
   const [items] = useState<ResolvedReviewItem[]>(() => {
     let sourceRecords = [];
     if (mode === 'daily') {
-      sourceRecords = getDueReviewItems(category);
+      sourceRecords = limitDueRecords(getDueReviewItems(category), {
+        settings: useSrsStore.getState().settings,
+        snapshot: useSrsStore.getState().snapshot,
+        now: new Date(),
+      });
       if (sourceRecords.length === 0) {
         sourceRecords = getWeakestCharacters(category, 10);
       }
@@ -179,22 +188,27 @@ function ReviewSessionContent({
     }
   };
 
-  const handleFlashcardGrade = (isCorrect: boolean) => {
+  const handleFlashcardGrade = (grade: SrsGrade) => {
     if (!currentItem) return;
+    const isCorrect = grade >= 2;
 
     if (isCorrect) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       setCorrectCount(c => c + 1);
       setPromotionsCount(p => p + 1);
-      recordSrsReview(currentItem.characterKey, true, currentItem.category);
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
       setDemotionsCount(d => d + 1);
-      recordSrsReview(currentItem.characterKey, false, currentItem.category);
     }
+    recordSrsReview(currentItem.characterKey, isCorrect, currentItem.category, grade);
 
     advanceNext();
   };
+
+  const gradeLabels = useMemo(
+    () => (currentItem ? gradeIntervalLabels(currentItem.characterKey, currentItem.category) : null),
+    [currentItem],
+  );
 
   const progressPercent = items.length > 0 ? ((currentIndex + 1) / items.length) * 100 : 0;
   const currentSrsConfig = currentItem ? SRS_CONFIG[currentItem.srsStage] : null;
@@ -514,23 +528,17 @@ function ReviewSessionContent({
                 </Pressable>
               ) : (
                 <View style={styles.gradeGrid}>
-                  <Pressable
-                    style={[styles.gradeBtn, { backgroundColor: '#EF4444' }]}
-                    onPress={() => handleFlashcardGrade(false)}
-                    accessibilityLabel="Grade Again"
-                  >
-                    <Text style={styles.gradeBtnText}>Again</Text>
-                    <Text style={styles.gradeSubText}>Reset 4h</Text>
-                  </Pressable>
-
-                  <Pressable
-                    style={[styles.gradeBtn, { backgroundColor: '#10B981' }]}
-                    onPress={() => handleFlashcardGrade(true)}
-                    accessibilityLabel="Grade Good"
-                  >
-                    <Text style={styles.gradeBtnText}>Good</Text>
-                    <Text style={styles.gradeSubText}>Advance SRS</Text>
-                  </Pressable>
+                  {([1, 2, 3, 4] as const).map(grade => (
+                    <Pressable
+                      key={grade}
+                      style={[styles.gradeBtn, { backgroundColor: GRADE_COLORS[grade] }]}
+                      onPress={() => handleFlashcardGrade(grade)}
+                      accessibilityLabel={`Grade ${GRADE_LABELS[grade]}`}
+                    >
+                      <Text style={styles.gradeBtnText}>{GRADE_LABELS[grade]}</Text>
+                      <Text style={styles.gradeSubText}>{gradeLabels?.[grade]}</Text>
+                    </Pressable>
+                  ))}
                 </View>
               )}
             </View>
