@@ -29,6 +29,13 @@ export interface DuelRoundHistory {
   playerBReactionMs: number | null;
 }
 
+export interface LiveRoundHistory {
+  round: number;
+  mine: { correct: boolean; reactionMs: number | null };
+  theirs: { correct: boolean; reactionMs: number | null };
+  winner: 'me' | 'them' | 'none';
+}
+
 export interface DuelState {
   id: string;
   game: DuelGameType;
@@ -64,6 +71,13 @@ export interface DuelState {
     byUid: string;
     timestamp: number;
   }[];
+  /** Live question-duel fields, as returned by GET /api/v1/duels/[id]. */
+  round?: number;
+  mySubmitted?: boolean;
+  opponentSubmitted?: boolean;
+  winsMe?: number;
+  winsThem?: number;
+  history?: LiveRoundHistory[];
   winnerUid?: string | null;
   winnerReason?: string | null;
   deck?: any;
@@ -135,17 +149,19 @@ export class DuelClient {
     });
   }
 
+  /** `needsDeck` is asked before every poll so the (large) deck is only fetched until it has arrived. */
   pollDuel(
     id: string,
     onUpdate: (state: DuelState) => void,
-    intervalMs = 700
+    intervalMs = 700,
+    needsDeck: () => boolean = () => false
   ): () => void {
     let cancelled = false;
     let timer: NodeJS.Timeout | null = null;
 
     const poll = async () => {
       if (cancelled) return;
-      const res = await this.getDuel(id);
+      const res = await this.getDuel(id, needsDeck());
       if (cancelled) return;
 
       if (res.ok && res.data?.state) {
