@@ -170,22 +170,6 @@ export function ArcadeGameCatalog({
               </button>
             </div>
 
-            <div className="p-6 rounded-xl bg-surface-base/60 border border-border-hairline flex flex-col justify-between space-y-4 hover:border-border-hairline transition">
-              <div className="space-y-2">
-                <h3 className="text-base font-bold text-text-primary">仮面雨 • Kana Rain Strike</h3>
-                <p className="text-xs text-text-secondary">
-                  Falling kana matrix! Type the romaji translation before hiragana and katakana glyphs land on the bottom threshold.
-                </p>
-              </div>
-
-              <button
-                onClick={() => onOpenSolo('kanaRain')}
-                className="w-full py-2.5 rounded-xl bg-surface-muted hover:bg-border-hairline text-text-primary font-bold text-xs transition border border-border-hairline flex items-center justify-center gap-2"
-              >
-                <Zap size={14} className="text-cyan-400" />
-                <span>Launch Kana Rain</span>
-              </button>
-            </div>
           </div>
         </div>
       )}

@@ -69,6 +69,8 @@ export function useGameLearning(game: GameId) {
       const now = new Date();
       const day = dayKeyOf(now, -now.getTimezoneOffset());
       const newHighScore = submitHighScore(game, summary.score);
+      // Guests have no profile to credit, so they must not consume the daily XP cap or the Gauntlet claim.
+      if (!profile) return { xpGranted: 0, newHighScore };
       const isGauntlet = game === 'daily';
       const ledger = loadLedger(uid, day);
       if (isGauntlet && ledger.gauntletClaimed) return { xpGranted: 0, newHighScore };
@@ -78,7 +80,7 @@ export function useGameLearning(game: GameId) {
         : xpForRun({ game, correct: summary.correct, total: summary.total });
       const grant = grantXp(ledger, requested);
       saveLedger(uid, { ...grant.ledger, gauntletClaimed: ledger.gauntletClaimed || isGauntlet });
-      if (grant.granted > 0 && profile) {
+      if (grant.granted > 0) {
         const accuracy = summary.total > 0 ? Math.round((summary.correct / summary.total) * 100) : 0;
         const posted = await postGameXp({
           profile,
