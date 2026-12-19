@@ -236,7 +236,7 @@ export function ShiritoriArenaWeb({
       speakJapanese(word);
       if (isMultiplayer && matchId) {
         setInputText('');
-        await duelClient.submitShiritoriMove(matchId, word);
+        await duelClient.submitShiritoriMove(matchId, word, kana);
         return;
       }
       setGameOver(true);
@@ -247,7 +247,7 @@ export function ShiritoriArenaWeb({
 
     if (isMultiplayer && matchId) {
       setInputText('');
-      const res = await duelClient.submitShiritoriMove(matchId, word);
+      const res = await duelClient.submitShiritoriMove(matchId, word, kana);
       if (!res.ok) {
         setErrorMessage(res.error?.message || 'Move failed');
       }

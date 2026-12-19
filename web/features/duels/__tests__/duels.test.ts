@@ -100,7 +100,7 @@ describe('duels: shiritori rules', () => {
 
   it('ends the match when a word ends with ん (the mover loses)', async () => {
     const { id, a } = await live();
-    const state = await duels.submitShiritoriMove(id, a, 'みかん');
+    const state = await duels.submitShiritoriMove(id, a, 'ごはん');
     expect(state.status).toBe('finished');
     expect(state.result?.winner).toBe('them');
     expect(state.result?.reason).toBe('ended_with_n');
@@ -209,5 +209,86 @@ describe('duel client: challenge request body', () => {
       game: 'karuta',
       deck,
     });
+  });
+});
+
+describe('duels: server-side trust', () => {
+  const kanjiDeck = [
+    { correctIndex: 2, options: ['a', 'b', 'c', 'd'] },
+    { correctIndex: 0, options: ['a', 'b', 'c', 'd'] },
+  ];
+
+  const liveKanji = async () => {
+    const [a, b] = [uid('a'), uid('b')];
+    const { id } = await duels.createMatch('kanjiDuel', a, b, kanjiDeck);
+    await duels.acceptMatch(id, b);
+    return { id, a, b };
+  };
+
+  const storedSubmission = async (id: string, uidValue: string, round = 0) => {
+    const subs = await getValkey().hgetall(`manabu:match:${id}:sub:${round}`);
+    return JSON.parse(subs[uidValue]);
+  };
+
+  it('scores a chosen option against the stored deck and ignores the claimed correct flag', async () => {
+    const { id, a, b } = await liveKanji();
+    await duels.submitAnswer(id, a, 0, true, 0, 1); // claims correct, picked wrong option
+    await duels.submitAnswer(id, b, 0, false, 0, 2); // claims wrong, picked right option
+    expect((await storedSubmission(id, a)).correct).toBe(false);
+    expect((await storedSubmission(id, b)).correct).toBe(true);
+  });
+
+  it('ignores a forged reactionMs and measures from the round start instead', async () => {
+    const { id, a } = await liveKanji();
+    await duels.submitAnswer(id, a, 0, true, 0, 2);
+    const submission = await storedSubmission(id, a);
+    expect(submission.correct).toBe(true);
+    expect(submission.reactionMs).toBeGreaterThanOrEqual(0);
+    expect(submission.reactionMs).toBeLessThan(2000);
+    const forged = await liveKanji();
+    await duels.submitAnswer(forged.id, forged.a, 0, true, 5, 2);
+    expect((await storedSubmission(forged.id, forged.a)).reactionMs).not.toBe(5);
+  });
+
+  it('scores karuta slaps by card id from the reading queue', async () => {
+    const [a, b] = [uid('a'), uid('b')];
+    const { id } = await duels.createMatch('karuta', a, b, {
+      matCards: [{ id: 'x' }, { id: 'y' }],
+      readingQueue: [{ id: 'y' }, { id: 'x' }],
+    });
+    await duels.acceptMatch(id, b);
+    await duels.submitAnswer(id, a, 0, true, 0, 'x');
+    await duels.submitAnswer(id, b, 0, false, 0, 'y');
+    expect((await storedSubmission(id, a)).correct).toBe(false);
+    expect((await storedSubmission(id, b)).correct).toBe(true);
+  });
+});
+
+describe('duels: shiritori chain validation', () => {
+  const live = async () => {
+    const [a, b] = [uid('a'), uid('b')];
+    const { id } = await duels.createMatch('shiritori', a, b, undefined);
+    await duels.acceptMatch(id, b);
+    return { id, a, b };
+  };
+
+  it('rejects a word that does not continue the chain', async () => {
+    const { id, a } = await live(); // seed word りんご, so the first word must start with ご
+    await expect(duels.submitShiritoriMove(id, a, 'バナナ')).rejects.toThrow('must start with');
+  });
+
+  it('accepts a continuing word, katakana included, and enforces the next link', async () => {
+    const { id, a, b } = await live();
+    await duels.submitShiritoriMove(id, a, 'ゴリラ');
+    await expect(duels.submitShiritoriMove(id, b, 'ごま')).rejects.toThrow('must start with');
+    const state = await duels.submitShiritoriMove(id, b, 'らくだ');
+    expect(state.turn).toBe('them');
+  });
+
+  it('uses the kana hint for kanji words but only when it is pure hiragana', async () => {
+    const { id, a } = await live();
+    await expect(duels.submitShiritoriMove(id, a, '五目', 'abc')).rejects.toThrow('reading');
+    const state = await duels.submitShiritoriMove(id, a, '五目', 'ごもく');
+    expect(state.status).toBe('live');
   });
 });

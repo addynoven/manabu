@@ -408,7 +408,7 @@ export function ShiritoriArenaView({
 
     if (isMultiplayer && duelMatchId) {
       setInputWord('');
-      duelService.submitMove(duelMatchId, wordData.word).then(res => {
+      duelService.submitMove(duelMatchId, wordData.word, result.kana).then(res => {
         if (!res.ok) {
           setErrorMessage(res.error.message);
         } else {

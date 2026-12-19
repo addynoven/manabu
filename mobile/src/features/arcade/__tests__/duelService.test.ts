@@ -174,6 +174,15 @@ describe('V3.3 Live Kanji Duel Service', () => {
     stop();
   });
 
+  it('submitMove sends the reading so the server can check kanji words', async () => {
+    vi.mocked(apiClient.post).mockResolvedValueOnce(ok({ state: mockState }));
+    await duelService.submitMove('match-123', '氷', 'こおり');
+    expect(apiClient.post).toHaveBeenCalledWith('/api/v1/duels/match-123/move', {
+      word: '氷',
+      kana: 'こおり',
+    });
+  });
+
   it('submitMove posts shiritori word move and receives updated state', async () => {
     const updatedState: DuelState = {
       ...mockState,
