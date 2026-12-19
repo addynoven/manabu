@@ -6,25 +6,18 @@ import { isDuelOver } from '../engine/liveDuelView';
 
 /**
  * Polls a live match and exposes its state, deck and an answer submitter.
- * `roundStartedAt` is reset whenever the server moves to a new round, so callers
- * can measure reaction time from when the question became visible.
+ * Answers are sent as a choice; the server scores them and measures reaction time itself.
  */
 export function useLiveDuel<TDeck>(matchId: string) {
   const [state, setState] = useState<DuelState | null>(null);
   const [deck, setDeck] = useState<TDeck | null>(null);
   const deckRef = useRef<TDeck | null>(null);
-  const roundStartedAtRef = useRef(Date.now());
-  const lastRoundRef = useRef<number | null>(null);
   const stateRef = useRef<DuelState | null>(null);
 
   useEffect(() => {
     return duelClient.pollDuel(
       matchId,
       (next) => {
-        if (next.round !== lastRoundRef.current) {
-          lastRoundRef.current = next.round ?? 0;
-          roundStartedAtRef.current = Date.now();
-        }
         if (next.deck && !deckRef.current) {
           deckRef.current = next.deck as TDeck;
           setDeck(next.deck as TDeck);
@@ -48,8 +41,8 @@ export function useLiveDuel<TDeck>(matchId: string) {
   }, [matchId]);
 
   const submitAnswer = useCallback(
-    async (round: number, correct: boolean, reactionMs: number | null): Promise<void> => {
-      const res = await duelClient.submitAnswer(matchId, round, correct, reactionMs);
+    async (round: number, choice: number | string | null): Promise<void> => {
+      const res = await duelClient.submitAnswer(matchId, round, choice, null);
       if (res.ok && res.data?.state) setState({ ...res.data.state, deck: undefined });
     },
     [matchId]
@@ -61,7 +54,5 @@ export function useLiveDuel<TDeck>(matchId: string) {
     }
   }, [matchId]);
 
-  const reactionMsSinceRoundStart = useCallback(() => Date.now() - roundStartedAtRef.current, []);
-
-  return { state, deck, submitAnswer, leaveMatch, reactionMsSinceRoundStart };
+  return { state, deck, submitAnswer, leaveMatch };
 }

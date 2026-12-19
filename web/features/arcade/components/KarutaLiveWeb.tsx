@@ -20,7 +20,7 @@ interface KarutaLiveWebProps {
 
 /** Live 1-on-1 Karuta: both players hear the same reading, the server scores who slapped the right card first. */
 export function KarutaLiveWeb({ matchId, onExit, onRematch }: KarutaLiveWebProps) {
-  const { state, deck, submitAnswer, leaveMatch, reactionMsSinceRoundStart } = useLiveDuel<KarutaDeck>(matchId);
+  const { state, deck, submitAnswer, leaveMatch } = useLiveDuel<KarutaDeck>(matchId);
   const [attempt, setAttempt] = useState<{ round: number; cardId: string; correct: boolean } | null>(null);
 
   const round = state?.round ?? 0;
@@ -38,7 +38,7 @@ export function KarutaLiveWeb({ matchId, onExit, onRematch }: KarutaLiveWebProps
     if (!target || hasSlapped || !isLive) return;
     const correct = card.id === target.id;
     setAttempt({ round, cardId: card.id, correct });
-    void submitAnswer(round, correct, correct ? reactionMsSinceRoundStart() : null);
+    void submitAnswer(round, card.id);
   };
 
   const handleExit = async (): Promise<void> => {

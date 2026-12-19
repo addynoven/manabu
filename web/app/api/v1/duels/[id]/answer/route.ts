@@ -7,7 +7,10 @@ export const dynamic = 'force-dynamic';
 
 const AnswerSchema = z.object({
   round: z.number().int().min(0),
-  correct: z.boolean(),
+  /** Legacy claim, only used when no `choice` is sent. */
+  correct: z.boolean().default(false),
+  /** Chosen option index (kanji duel) or slapped card id (karuta); the server scores it against the stored deck. */
+  choice: z.union([z.number().int().min(0), z.string().min(1).max(64)]).nullable().optional(),
   reactionMs: z.number().min(0).max(60000).nullable().optional(),
 });
 
@@ -49,10 +52,10 @@ export async function POST(
     );
   }
 
-  const { round, correct, reactionMs } = parsed.data;
+  const { round, correct, reactionMs, choice } = parsed.data;
 
   try {
-    const state = await submitAnswer(id, user.uid, round, correct, reactionMs ?? null);
+    const state = await submitAnswer(id, user.uid, round, correct, reactionMs ?? null, choice);
     return NextResponse.json({ state });
   } catch (error: any) {
     const msg = error?.message || '';

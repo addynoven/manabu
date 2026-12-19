@@ -2,11 +2,14 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { verifyAuthToken } from '@/features/auth/repositories/auth';
 import { submitShiritoriMove } from '@/features/duels/repositories/duels';
+import { ShiritoriChainError } from '@/features/duels/repositories/shiritoriChain';
 
 export const dynamic = 'force-dynamic';
 
 const MoveSchema = z.object({
   word: z.string().min(1).max(50),
+  /** Reading for words written with kanji, which the server cannot read itself. */
+  kana: z.string().max(50).optional(),
 });
 
 export async function POST(
@@ -47,10 +50,10 @@ export async function POST(
     );
   }
 
-  const { word } = parsed.data;
+  const { word, kana } = parsed.data;
 
   try {
-    const state = await submitShiritoriMove(id, user.uid, word);
+    const state = await submitShiritoriMove(id, user.uid, word, kana);
     return NextResponse.json({ state });
   } catch (error: any) {
     const msg = error?.message || '';
@@ -76,6 +79,13 @@ export async function POST(
       return NextResponse.json(
         { error: { code: 'duplicate_word', message: msg } },
         { status: 409 }
+      );
+    }
+
+    if (error instanceof ShiritoriChainError) {
+      return NextResponse.json(
+        { error: { code: 'invalid_word', message: error.message } },
+        { status: 422 }
       );
     }
 

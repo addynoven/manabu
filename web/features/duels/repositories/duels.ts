@@ -1,6 +1,7 @@
 import { getValkey } from '@/core/db/valkey';
 import { query } from '@/core/db/postgres';
 import crypto from 'crypto';
+import { assertContinuesChain, readingOf } from './shiritoriChain';
 
 export type DuelGameType = 'kanjiDuel' | 'karuta' | 'shiritori';
 export type DuelStatus = 'waiting' | 'live' | 'finished' | 'declined' | 'expired' | 'forfeit';
@@ -271,8 +272,9 @@ export async function submitAnswer(
   id: string,
   uid: string,
   round: number,
-  correct: boolean,
-  reactionMs: number | null
+  claimedCorrect: boolean,
+  _claimedReactionMs: number | null,
+  choice?: number | string | null
 ): Promise<DuelState> {
   const valkey = getValkey();
   const matchKey = `manabu:match:${id}`;
@@ -293,10 +295,12 @@ export async function submitAnswer(
   const currentRound = Number(raw.round);
   if (round === currentRound) {
     const subKey = `manabu:match:${id}:sub:${round}`;
+    const now = Date.now();
+    const correct = isChoiceCorrect(raw.deck, round, choice, claimedCorrect);
     const payload: DuelSubmission = {
       correct,
-      reactionMs: reactionMs !== null ? Math.min(60000, Math.max(0, reactionMs)) : null,
-      time: Date.now(),
+      reactionMs: correct ? serverReactionMs(raw.roundDeadlineMs, now) : null,
+      time: now,
     };
     await valkey.hsetnx(subKey, uid, JSON.stringify(payload));
     await valkey.expire(subKey, 600);
@@ -307,10 +311,42 @@ export async function submitAnswer(
   return getDuelState(id, uid, false);
 }
 
+/**
+ * The server judges the chosen option against the stored deck. Without a choice (legacy
+ * clients) it falls back to the claimed flag, which is the part still open to forgery:
+ * the deck, including answers, is sent to both players.
+ */
+function isChoiceCorrect(
+  deckJson: string | undefined,
+  round: number,
+  choice: number | string | null | undefined,
+  claimedCorrect: boolean
+): boolean {
+  if (choice === undefined) return claimedCorrect;
+  if (choice === null || !deckJson) return false;
+  try {
+    const deck = JSON.parse(deckJson);
+    if (Array.isArray(deck)) return deck[round]?.correctIndex === choice;
+    if (hasReadingQueue(deck)) {
+      return (deck.readingQueue[round] as { id?: string } | undefined)?.id === choice;
+    }
+  } catch (err) {
+    console.error('[Duels] Stored deck could not be parsed:', err);
+  }
+  return false;
+}
+
+/** Elapsed time since the round opened, measured on the server so clients cannot claim a faster reaction. */
+function serverReactionMs(roundDeadlineMs: string | undefined, now: number): number {
+  const roundStartedAt = Number(roundDeadlineMs || 0) - ROUND_TIME_MS;
+  return Math.min(60000, Math.max(0, now - roundStartedAt));
+}
+
 export async function submitShiritoriMove(
   id: string,
   uid: string,
-  word: string
+  word: string,
+  kanaHint?: string
 ): Promise<DuelState> {
   const valkey = getValkey();
   const matchKey = `manabu:match:${id}`;
@@ -338,7 +374,7 @@ export async function submitShiritoriMove(
   }
 
   const opponentUid = uid === raw.a ? raw.b : raw.a;
-  const words: Array<{ word: string; by: string; timestamp: number }> = raw.words
+  const words: Array<{ word: string; kana?: string; by: string; timestamp: number }> = raw.words
     ? JSON.parse(raw.words)
     : [];
 
@@ -346,8 +382,15 @@ export async function submitShiritoriMove(
     throw new Error(`Word "${cleanWord}" has already been used in this match`);
   }
 
+  const reading = readingOf(cleanWord, kanaHint);
+  const previous = words[words.length - 1];
+  assertContinuesChain(
+    previous && (previous.kana ?? readingOf(previous.word, undefined)),
+    reading
+  );
+
   const now = Date.now();
-  words.push({ word: cleanWord, by: uid, timestamp: now });
+  words.push({ word: cleanWord, kana: reading, by: uid, timestamp: now });
 
   if (cleanWord.endsWith('ん') || cleanWord.endsWith('ン')) {
     await valkey.hset(matchKey, {

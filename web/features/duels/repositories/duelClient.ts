@@ -129,17 +129,18 @@ export class DuelClient {
     });
   }
 
-  async submitAnswer(id: string, round: number, correct: boolean, reactionMs: number | null) {
+  /** `choice` is the picked option index or slapped card id; the server decides whether it was correct. */
+  async submitAnswer(id: string, round: number, choice: number | string | null, reactionMs: number | null) {
     return fetchWithAuth<{ state: DuelState }>(`/api/v1/duels/${id}/answer`, {
       method: 'POST',
-      body: JSON.stringify({ round, correct, reactionMs }),
+      body: JSON.stringify({ round, choice, reactionMs }),
     });
   }
 
-  async submitShiritoriMove(id: string, word: string) {
+  async submitShiritoriMove(id: string, word: string, kana?: string) {
     return fetchWithAuth<{ state: DuelState }>(`/api/v1/duels/${id}/move`, {
       method: 'POST',
-      body: JSON.stringify({ word }),
+      body: JSON.stringify({ word, kana }),
     });
   }
 

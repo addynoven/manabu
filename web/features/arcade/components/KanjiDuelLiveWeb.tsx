@@ -15,7 +15,7 @@ interface KanjiDuelLiveWebProps {
 
 /** Live 1-on-1 Kanji Duel: the server scores each round; this component only shows and submits answers. */
 export function KanjiDuelLiveWeb({ matchId, onExit, onRematch }: KanjiDuelLiveWebProps) {
-  const { state, deck, submitAnswer, leaveMatch, reactionMsSinceRoundStart } =
+  const { state, deck, submitAnswer, leaveMatch } =
     useLiveDuel<KanjiDuelQuestion[]>(matchId);
   const [chosen, setChosen] = useState<{ round: number; index: number } | null>(null);
 
@@ -33,7 +33,7 @@ export function KanjiDuelLiveWeb({ matchId, onExit, onRematch }: KanjiDuelLiveWe
   const handleChoose = (index: number): void => {
     if (!question || hasAnswered || !isLive) return;
     setChosen({ round, index });
-    void submitAnswer(round, index === question.correctIndex, reactionMsSinceRoundStart());
+    void submitAnswer(round, index);
   };
 
   const handleExit = async (): Promise<void> => {

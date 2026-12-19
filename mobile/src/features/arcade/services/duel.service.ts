@@ -132,9 +132,10 @@ export class DuelService {
   /**
    * Plays a word in a live Shiritori duel.
    */
-  async submitMove(id: string, word: string): Promise<Result<DuelState, AppError>> {
+  async submitMove(id: string, word: string, kana?: string): Promise<Result<DuelState, AppError>> {
     const res = await apiClient.post<{ state: DuelState }>(`/api/v1/duels/${id}/move`, {
       word,
+      kana,
     });
     if (!res.ok) return res;
 
