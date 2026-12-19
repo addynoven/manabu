@@ -41,14 +41,12 @@ function ArcadeContent() {
   const [liveMatchId, setLiveMatchId] = useState<string | null>(null);
   const [isBotFallback, setIsBotFallback] = useState(false);
 
-  const [rainHigh, setRainHigh] = useState(0);
   const [snakeHigh, setSnakeHigh] = useState(0);
   const [catchHigh, setCatchHigh] = useState(0);
   const [survivalHigh, setSurvivalHigh] = useState(0);
 
   useEffect(() => {
     try {
-      setRainHigh(Number(localStorage.getItem('manabu_arcade_rain_high') || 0));
       setSnakeHigh(Number(localStorage.getItem('manabu_arcade_snake_high') || 0));
       setCatchHigh(Number(localStorage.getItem('manabu_arcade_catch_high') || 0));
       setSurvivalHigh(Number(localStorage.getItem('manabu_arcade_survival_high') || 0));
@@ -175,7 +173,6 @@ function ArcadeContent() {
           {activeGame === null && (
             <div className="space-y-6">
               <ArcadeHeaderRibbon
-                rainHigh={rainHigh}
                 snakeHigh={snakeHigh}
                 catchHigh={catchHigh}
                 survivalHigh={survivalHigh}

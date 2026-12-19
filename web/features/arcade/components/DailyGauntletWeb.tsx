@@ -6,6 +6,8 @@ import { dayKeyOf } from '@manabu/core';
 import { HIRAGANA_DATA, speakJapanese } from '@/features/content';
 import { buildGauntletQuestions, type GauntletQuestion } from '../engine/gauntletEngine';
 import { useGameLearning } from '../hooks/useGameLearning';
+import { useAuth } from '@/features/auth';
+import { gauntletResultMessage } from '../engine/gauntletMessage';
 import { Trophy, Timer, CheckCircle, XCircle, RotateCcw, Sparkles, Flame, ArrowRight } from 'lucide-react';
 
 interface DailyGauntletWebProps {
@@ -15,6 +17,7 @@ interface DailyGauntletWebProps {
 type Question = GauntletQuestion;
 
 export function DailyGauntletWeb({ onExit }: DailyGauntletWebProps) {
+  const { profile } = useAuth();
   const { deck, loading, reportAnswer, finishRun } = useGameLearning('daily');
 
   const [questions, setQuestions] = useState<Question[]>([]);
@@ -151,11 +154,7 @@ export function DailyGauntletWeb({ onExit }: DailyGauntletWebProps) {
             </div>
 
             <p className="text-xs text-text-secondary">
-              {isSubmitting
-                ? 'Saving your result...'
-                : xpEarned > 0
-                  ? `+${xpEarned} XP earned. Misses are back in your review queue.`
-                  : 'No XP this time: today\'s Gauntlet XP is already claimed or you are not signed in.'}
+              {gauntletResultMessage({ isSubmitting, xpEarned, isSignedIn: Boolean(profile) })}
             </p>
 
             <button

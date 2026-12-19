@@ -4,14 +4,12 @@ import React from 'react';
 import { Icon } from '@/core/components/Icon';
 
 interface ArcadeHeaderRibbonProps {
-  rainHigh: number;
   snakeHigh: number;
   catchHigh: number;
   survivalHigh: number;
 }
 
 export function ArcadeHeaderRibbon({
-  rainHigh,
   snakeHigh,
   catchHigh,
   survivalHigh,
@@ -46,16 +44,7 @@ export function ArcadeHeaderRibbon({
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 mt-2 border-t border-border-subtle">
-          <div className="bg-background-deep border border-border-subtle rounded-lg px-3.5 py-2.5 flex items-center gap-3">
-            <div className="p-2 rounded bg-surface-muted text-info">
-              <Icon name="check_circle" className="text-[20px]" />
-            </div>
-            <div>
-              <div className="text-[11px] text-text-muted uppercase font-semibold">Rain High</div>
-              <div className="text-sm font-bold text-text-primary font-mono">{rainHigh} pts</div>
-            </div>
-          </div>
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-2 mt-2 border-t border-border-subtle">
           <div className="bg-background-deep border border-border-subtle rounded-lg px-3.5 py-2.5 flex items-center gap-3">
             <div className="p-2 rounded bg-accent-gold-subtle text-accent-gold border border-accent-gold/20">
               <Icon name="local_fire_department" className="text-[20px]" />
