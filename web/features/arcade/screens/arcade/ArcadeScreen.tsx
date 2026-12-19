@@ -8,6 +8,8 @@ import { BattleLobbyModalWeb } from '../../components/BattleLobbyModalWeb';
 import { ShiritoriArenaWeb } from '../../components/ShiritoriArenaWeb';
 import { KarutaBattleWeb } from '../../components/KarutaBattleWeb';
 import { KanjiDuelWeb } from '../../components/KanjiDuelWeb';
+import { KanjiDuelLiveWeb } from '../../components/KanjiDuelLiveWeb';
+import { KarutaLiveWeb } from '../../components/KarutaLiveWeb';
 import { JapaneseWordleWeb } from '../../components/JapaneseWordleWeb';
 import { KanaSnakeWeb } from '../../components/KanaSnakeWeb';
 import { KanaCatchWeb } from '../../components/KanaCatchWeb';
@@ -59,6 +61,12 @@ function ArcadeContent() {
       setActiveGame(gameParam);
     }
   }, [searchParams]);
+
+  const leaveGame = () => {
+    setActiveGame(null);
+    setLiveMatchId(null);
+    setIsBotFallback(false);
+  };
 
   const handleOpenLobby = (game: DuelGameType) => {
     setLobbyModalGame(game);
@@ -116,7 +124,29 @@ function ArcadeContent() {
             />
           )}
 
-          {activeGame === 'karuta' && (
+          {activeGame === 'karuta' && liveMatchId && (
+            <KarutaLiveWeb
+              matchId={liveMatchId}
+              onExit={leaveGame}
+              onRematch={() => {
+                leaveGame();
+                handleOpenLobby('karuta');
+              }}
+            />
+          )}
+
+          {activeGame === 'kanjiDuel' && liveMatchId && (
+            <KanjiDuelLiveWeb
+              matchId={liveMatchId}
+              onExit={leaveGame}
+              onRematch={() => {
+                leaveGame();
+                handleOpenLobby('kanjiDuel');
+              }}
+            />
+          )}
+
+          {activeGame === 'karuta' && !liveMatchId && (
             <KarutaBattleWeb
               onExit={() => {
                 setActiveGame(null);
@@ -126,7 +156,7 @@ function ArcadeContent() {
             />
           )}
 
-          {activeGame === 'kanjiDuel' && (
+          {activeGame === 'kanjiDuel' && !liveMatchId && (
             <KanjiDuelWeb
               onExit={() => {
                 setActiveGame(null);
