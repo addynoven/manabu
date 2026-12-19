@@ -4,7 +4,7 @@ import { MemoryCache } from './memoryCache';
 export type CacheClient = Pick<
   Redis,
   | 'get' | 'set' | 'setex' | 'del' | 'exists' | 'expire' | 'incr' | 'keys'
-  | 'hset' | 'hsetnx' | 'hgetall' | 'rpush' | 'lpop' | 'lrange' | 'lrem'
+  | 'hset' | 'hsetnx' | 'hgetall' | 'rpush' | 'lpush' | 'lpop' | 'lrange' | 'lrem'
   | 'sadd' | 'srem' | 'smembers' | 'eval'
 >;
 

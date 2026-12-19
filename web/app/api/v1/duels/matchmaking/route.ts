@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { verifyAuthToken } from '@/features/auth/repositories/auth';
-import { matchOrQueue, cancelMatchmaking, type DuelGameType } from '@/features/duels/repositories/duels';
+import { matchOrQueue, cancelMatchmaking, DuelDeckError, type DuelGameType } from '@/features/duels/repositories/duels';
 import { checkRateLimit } from '@/core/network/rateLimit';
 
 export const dynamic = 'force-dynamic';
@@ -52,6 +52,12 @@ export async function POST(req: NextRequest) {
     const result = await matchOrQueue(game, user.uid, deck);
     return NextResponse.json(result);
   } catch (error: any) {
+    if (error instanceof DuelDeckError) {
+      return NextResponse.json(
+        { error: { code: 'invalid_deck', message: error.message } },
+        { status: 422 }
+      );
+    }
     console.error('[API Duels Matchmaking POST] Error:', error);
     return NextResponse.json(
       { error: { code: 'server_error', message: error.message || 'Matchmaking error' } },

@@ -140,3 +140,74 @@ describe('duels: matchmaking', () => {
     expect([rx.matched, ry.matched].filter(Boolean).length).toBe(1);
   });
 });
+
+describe('duels: deck validation', () => {
+  it('rejects question games without a deck instead of failing silently', async () => {
+    const [a, b] = [uid('a'), uid('b')];
+    await expect(duels.createMatch('kanjiDuel', a, b, undefined)).rejects.toThrow(duels.DuelDeckError);
+    await expect(duels.createMatch('karuta', a, b, [])).rejects.toThrow(duels.DuelDeckError);
+    await expect(duels.matchOrQueue('kanjiDuel', a, undefined)).rejects.toThrow(duels.DuelDeckError);
+  });
+
+  it('defaults shiritori to a seed word and accepts a karuta reading queue', async () => {
+    const [a, b] = [uid('a'), uid('b')];
+    const shiritori = await duels.createMatch('shiritori', a, b, undefined);
+    const raw = await getValkey().hgetall(`manabu:match:${shiritori.id}`);
+    expect(JSON.parse(raw.words)[0].word).toBe('りんご');
+
+    const karuta = await duels.createMatch('karuta', a, b, {
+      matCards: [{ id: 'c' }],
+      readingQueue: [{ id: 'c' }, { id: 'd' }, { id: 'e' }],
+    });
+    const karutaRaw = await getValkey().hgetall(`manabu:match:${karuta.id}`);
+    expect(karutaRaw.total).toBe('3');
+  });
+});
+
+describe('duels: matchmaking robustness', () => {
+  beforeEach(async () => {
+    await getValkey().del('manabu:matchmaking:kanjiDuel');
+  });
+
+  it('pairs two players who both send a deck, and never loses the queued one', async () => {
+    const [p1, p2] = [uid('p1'), uid('p2')];
+    expect((await duels.matchOrQueue('kanjiDuel', p1, deck)).matched).toBe(false);
+    const paired = await duels.matchOrQueue('kanjiDuel', p2, deck);
+    expect(paired.matched).toBe(true);
+    expect((await duels.matchOrQueue('kanjiDuel', p1, deck)).id).toBe(paired.id);
+  });
+
+  it('skips ghost queue entries older than 20 seconds', async () => {
+    const ghost = uid('ghost');
+    await getValkey().rpush(
+      'manabu:matchmaking:kanjiDuel',
+      JSON.stringify({ uid: ghost, deck, time: Date.now() - duels.QUEUE_ENTRY_MAX_AGE_MS - 1000 })
+    );
+    const live = uid('live');
+    const result = await duels.matchOrQueue('kanjiDuel', live, deck);
+    expect(result.matched).toBe(false);
+    const queue = await getValkey().lrange('manabu:matchmaking:kanjiDuel', 0, -1);
+    expect(queue.map((item) => JSON.parse(item).uid)).toEqual([live]);
+  });
+
+  it('uses the joiner deck when the waiting entry carries a broken deck', async () => {
+    const [waiter, joiner] = [uid('w'), uid('j')];
+    await getValkey().rpush(
+      'manabu:matchmaking:kanjiDuel',
+      JSON.stringify({ uid: waiter, deck: null, time: Date.now() })
+    );
+    const result = await duels.matchOrQueue('kanjiDuel', joiner, deck);
+    expect(result.matched).toBe(true);
+  });
+});
+
+describe('duel client: challenge request body', () => {
+  it('sends the friend code as toUid, which the API schema requires', async () => {
+    const { buildCreateDuelBody } = await import('../repositories/duelClient');
+    expect(buildCreateDuelBody(' K7MQ2XRD ', 'karuta', deck)).toEqual({
+      toUid: 'K7MQ2XRD',
+      game: 'karuta',
+      deck,
+    });
+  });
+});

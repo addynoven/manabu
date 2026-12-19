@@ -116,6 +116,12 @@ export class MemoryCache {
     return list.length;
   }
 
+  async lpush(key: string, ...values: string[]): Promise<number> {
+    const list = this.ensure<string[]>(key, () => []);
+    list.unshift(...values.map(String));
+    return list.length;
+  }
+
   async lpop(key: string): Promise<string | null> {
     const list = this.read(key)?.value;
     return Array.isArray(list) ? (list.shift() ?? null) : null;

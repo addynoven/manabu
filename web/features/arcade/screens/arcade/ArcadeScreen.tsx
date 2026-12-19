@@ -37,6 +37,7 @@ function ArcadeContent() {
 
   const [lobbyModalGame, setLobbyModalGame] = useState<DuelGameType | null>(null);
   const [liveMatchId, setLiveMatchId] = useState<string | null>(null);
+  const [isBotFallback, setIsBotFallback] = useState(false);
 
   const [rainHigh, setRainHigh] = useState(0);
   const [snakeHigh, setSnakeHigh] = useState(0);
@@ -63,14 +64,23 @@ function ArcadeContent() {
     setLobbyModalGame(game);
   };
 
+  const handleStartBotFallback = (game: DuelGameType) => {
+    setLobbyModalGame(null);
+    setLiveMatchId(null);
+    setIsBotFallback(true);
+    setActiveGame(game);
+  };
+
   const handleStartSoloFromLobby = (game: DuelGameType) => {
     setLobbyModalGame(null);
     setLiveMatchId(null);
+    setIsBotFallback(false);
     setActiveGame(game);
   };
 
   const handleStartLiveDuelFromLobby = (game: DuelGameType, matchId: string) => {
     setLobbyModalGame(null);
+    setIsBotFallback(false);
     setLiveMatchId(matchId);
     setActiveGame(game);
   };
@@ -80,6 +90,15 @@ function ArcadeContent() {
       <div className="bg-background-canvas text-text-primary min-h-screen flex flex-col font-body-md antialiased selection:bg-primary-container selection:text-white">
         <StitchHeader />
         <main className="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 py-6 flex flex-col gap-6">
+          {isBotFallback && activeGame && (
+            <div
+              role="status"
+              className="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-bold text-center"
+            >
+              No opponent was online, so you are playing against a bot. Nothing here counts as a live match.
+            </div>
+          )}
+
           {activeGame === 'shiritori' && (
             <ShiritoriArenaWeb
               isMultiplayer={!!liveMatchId}
@@ -87,6 +106,7 @@ function ArcadeContent() {
               onExit={() => {
                 setActiveGame(null);
                 setLiveMatchId(null);
+                setIsBotFallback(false);
               }}
               onRematch={() => {
                 setActiveGame(null);
@@ -101,6 +121,7 @@ function ArcadeContent() {
               onExit={() => {
                 setActiveGame(null);
                 setLiveMatchId(null);
+                setIsBotFallback(false);
               }}
             />
           )}
@@ -110,6 +131,7 @@ function ArcadeContent() {
               onExit={() => {
                 setActiveGame(null);
                 setLiveMatchId(null);
+                setIsBotFallback(false);
               }}
             />
           )}
@@ -158,6 +180,7 @@ function ArcadeContent() {
             onClose={() => setLobbyModalGame(null)}
             onStartSolo={handleStartSoloFromLobby}
             onStartLiveDuel={handleStartLiveDuelFromLobby}
+            onStartBotFallback={handleStartBotFallback}
           />
         </main>
       </div>

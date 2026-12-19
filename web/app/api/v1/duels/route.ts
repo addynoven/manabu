@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { z } from 'zod';
 import { verifyAuthToken } from '@/features/auth/repositories/auth';
 import { query } from '@/core/db/postgres';
-import { createMatch, getInboxMatches } from '@/features/duels/repositories/duels';
+import { createMatch, getInboxMatches, DuelDeckError } from '@/features/duels/repositories/duels';
 import { checkRateLimit } from '@/core/network/rateLimit';
 
 export const dynamic = 'force-dynamic';
@@ -129,6 +129,12 @@ export async function POST(req: NextRequest) {
     const { id } = await createMatch(game, user.uid, targetUid, deck);
     return NextResponse.json({ id }, { status: 201 });
   } catch (error: any) {
+    if (error instanceof DuelDeckError) {
+      return NextResponse.json(
+        { error: { code: 'invalid_deck', message: error.message } },
+        { status: 422 }
+      );
+    }
     console.error('[API Duels POST] Error:', error);
     return NextResponse.json(
       { error: { code: 'server_error', message: error.message || 'Failed to create match' } },

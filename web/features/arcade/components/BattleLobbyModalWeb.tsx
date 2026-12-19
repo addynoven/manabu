@@ -1,9 +1,11 @@
 'use client';
 
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+import React, { useEffect, useState } from 'react';
 import { duelClient, DuelGameType } from '@/features/duels';
 import { Zap, Layers, MessageSquare, Swords, Bot, UserPlus, RefreshCw, X, Shield } from 'lucide-react';
 import type { ApiResponse } from '@/core/api/httpClient';
+import { useQuickMatch } from '../hooks/useQuickMatch';
+import { buildDuelDeck, BOT_FALLBACK_SECONDS } from '../engine/duelDeck';
 
 interface BattleLobbyModalProps {
   isOpen: boolean;
@@ -11,6 +13,7 @@ interface BattleLobbyModalProps {
   onClose: () => void;
   onStartSolo: (game: DuelGameType) => void;
   onStartLiveDuel: (game: DuelGameType, matchId: string) => void;
+  onStartBotFallback: (game: DuelGameType) => void;
 }
 
 export function BattleLobbyModalWeb({
@@ -19,73 +22,30 @@ export function BattleLobbyModalWeb({
   onClose,
   onStartSolo,
   onStartLiveDuel,
+  onStartBotFallback,
 }: BattleLobbyModalProps) {
   const [tab, setTab] = useState<'pvp' | 'solo'>('pvp');
-  const [isSearching, setIsSearching] = useState(false);
-  const [searchElapsed, setSearchElapsed] = useState(0);
   const [directCode, setDirectCode] = useState('');
   const [isSubmittingCode, setIsSubmittingCode] = useState(false);
-  const [errorMsg, setErrorMsg] = useState('');
+  const [challengeError, setChallengeError] = useState('');
 
-  const isSearchingRef = useRef(false);
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
-  const pollRef = useRef<NodeJS.Timeout | null>(null);
-
+  const {
+    isSearching,
+    searchElapsed,
+    errorMessage: matchmakingError,
+    start: handleStartQuickMatch,
+    stop: stopMatchmaking,
+  } = useQuickMatch({
+    game,
+    onMatched: onStartLiveDuel,
+    onBotFallback: onStartBotFallback,
+  });
   useEffect(() => {
-    return () => {
-      isSearchingRef.current = false;
-      if (timerRef.current) clearInterval(timerRef.current);
-      if (pollRef.current) clearTimeout(pollRef.current);
-      if (game) {
-        void duelClient.cancelQuickMatch(game);
-      }
-    };
-  }, [game, isOpen]);
+    if (!isOpen) stopMatchmaking();
+  }, [isOpen, stopMatchmaking]);
 
-  const stopMatchmaking = useCallback(() => {
-    isSearchingRef.current = false;
-    setIsSearching(false);
-    if (timerRef.current) clearInterval(timerRef.current);
-    if (pollRef.current) clearTimeout(pollRef.current);
-    if (game) {
-      void duelClient.cancelQuickMatch(game);
-    }
-    setSearchElapsed(0);
-  }, [game]);
-
-  const handleStartQuickMatch = async (): Promise<void> => {
-    if (!game || isSearchingRef.current) return;
-    setErrorMsg('');
-    isSearchingRef.current = true;
-    setIsSearching(true);
-    setSearchElapsed(0);
-
-    const res = (await duelClient.quickMatch(game)) as ApiResponse<{ matched?: boolean; id?: string }>;
-    if (res.ok && res.data?.matched && res.data.id) {
-      stopMatchmaking();
-      onStartLiveDuel(game, res.data.id);
-      return;
-    }
-
-    timerRef.current = setInterval(() => {
-      setSearchElapsed(prev => prev + 1);
-    }, 1000);
-
-    const poll = async (): Promise<void> => {
-      if (!isSearchingRef.current) return;
-      const pollRes = (await duelClient.quickMatch(game)) as ApiResponse<{ matched?: boolean; id?: string }>;
-      if (pollRes.ok && pollRes.data?.matched && pollRes.data.id) {
-        stopMatchmaking();
-        onStartLiveDuel(game, pollRes.data.id);
-        return;
-      }
-      if (isSearchingRef.current) {
-        pollRef.current = setTimeout(poll, 1500);
-      }
-    };
-
-    pollRef.current = setTimeout(poll, 1500);
-  };
+  const errorMsg = challengeError || matchmakingError;
+  const setErrorMsg = setChallengeError;
 
   const handleChallengeByCode = async (e: React.FormEvent): Promise<void> => {
     e.preventDefault();
@@ -100,7 +60,7 @@ export function BattleLobbyModalWeb({
     setIsSubmittingCode(true);
     setErrorMsg('');
 
-    const res = (await duelClient.createDuel(clean, game)) as ApiResponse<{ id?: string }>;
+    const res = (await duelClient.createDuel(clean, game, buildDuelDeck(game))) as ApiResponse<{ id?: string }>;
     setIsSubmittingCode(false);
 
     if (res.ok && res.data?.id) {
@@ -200,7 +160,7 @@ export function BattleLobbyModalWeb({
                 )}
               </div>
               <p className="text-xs text-text-secondary">
-                Puts you in the global Valkey queue to immediately battle an online learner in a live lockstep match.
+                Looks for another online learner. If nobody joins within {BOT_FALLBACK_SECONDS} seconds, you will play against a bot instead.
               </p>
 
               {isSearching ? (
@@ -274,7 +234,7 @@ export function BattleLobbyModalWeb({
         )}
 
         <div className="text-[11px] text-text-muted text-center flex items-center justify-center gap-1.5">
-          <Shield size={12} /> Live lockstep state synchronized with Redis & PostgreSQL
+          <Shield size={12} /> Live matches sync over HTTP polling
         </div>
       </div>
     </div>
