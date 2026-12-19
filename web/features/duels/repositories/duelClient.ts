@@ -72,6 +72,10 @@ export interface DuelState {
   serverTime?: number;
 }
 
+export function buildCreateDuelBody(target: string, game: DuelGameType, deck?: unknown) {
+  return { toUid: target.trim(), game, deck };
+}
+
 export class DuelClient {
   async quickMatch(game: DuelGameType, deck?: any) {
     return fetchWithAuth<{ id: string; matched: boolean }>('/api/v1/duels/matchmaking', {
@@ -86,10 +90,11 @@ export class DuelClient {
     });
   }
 
-  async createDuel(target: string, game: DuelGameType, deck?: any) {
-    return fetchWithAuth<{ id: string; state: DuelState }>('/api/v1/duels', {
+  /** `target` is a uid or an 8-character friend code; the API resolves codes server-side. */
+  async createDuel(target: string, game: DuelGameType, deck?: unknown) {
+    return fetchWithAuth<{ id: string }>('/api/v1/duels', {
       method: 'POST',
-      body: JSON.stringify({ target, game, deck }),
+      body: JSON.stringify(buildCreateDuelBody(target, game, deck)),
     });
   }
 

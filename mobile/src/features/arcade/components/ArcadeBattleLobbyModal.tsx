@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { BOT_FALLBACK_SECONDS, shouldFallBackToBot } from '../lib/botFallback';
 import {
   Modal,
   StyleSheet,
@@ -173,6 +174,7 @@ export function ArcadeBattleLobbyModal({
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => {});
 
     const deck = getDeckForGame(game);
+    const searchStartedAt = Date.now();
 
     // Initial check/queue
     try {
@@ -213,6 +215,14 @@ export function ArcadeBattleLobbyModal({
         }
       } catch (pollErr) {
         console.error('[QuickMatch] Polling exception:', pollErr);
+      }
+
+      if (isSearchingRef.current && shouldFallBackToBot(searchStartedAt, Date.now())) {
+        stopQuickMatch();
+        onClose();
+        Alert.alert('No opponent found', 'Nobody else was online, so you are playing against a bot.');
+        onStartSolo(game);
+        return;
       }
 
       if (isSearchingRef.current) {
@@ -389,7 +399,7 @@ export function ArcadeBattleLobbyModal({
                   Random Online Quick Match
                 </Text>
                 <Text style={[styles.cardDesc, { color: theme.textSecondary }]}>
-                  Automatically finds an online learner in the global queue for an immediate live lockstep duel.
+                  Looks for another online learner. If nobody joins within {BOT_FALLBACK_SECONDS} seconds, you play against a bot instead.
                 </Text>
 
                 {isSearchingQuickMatch ? (

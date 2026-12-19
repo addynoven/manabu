@@ -51,6 +51,59 @@ export interface DuelState {
 
 const ROUND_TIME_MS = 10000;
 const ROUND_GRACE_MS = 2000;
+const MAX_DECK_BYTES = 20480;
+const DEFAULT_ROUND_COUNT = 10;
+
+/** A queued player not seen for this long is a ghost (closed tab, killed app) and must not be paired. */
+export const QUEUE_ENTRY_MAX_AGE_MS = 20000;
+
+export class DuelDeckError extends Error {
+  readonly code = 'invalid_deck';
+  constructor(message: string) {
+    super(message);
+    this.name = 'DuelDeckError';
+  }
+}
+
+function seedShiritoriDeck(now: number): unknown[] {
+  return [{ word: 'りんご', by: 'seed', timestamp: now }];
+}
+
+function hasReadingQueue(deck: unknown): deck is { readingQueue: unknown[] } {
+  return (
+    typeof deck === 'object' &&
+    deck !== null &&
+    Array.isArray((deck as { readingQueue?: unknown }).readingQueue)
+  );
+}
+
+/**
+ * Returns a deck the match can run on, or throws DuelDeckError.
+ * Shiritori falls back to a seed word; question games cannot be played without questions.
+ */
+export function resolveDeck(game: DuelGameType, deck: unknown): unknown {
+  if (game === 'shiritori') {
+    return Array.isArray(deck) && deck.length > 0 ? deck : seedShiritoriDeck(Date.now());
+  }
+  if (Array.isArray(deck) && deck.length > 0) return deck;
+  if (hasReadingQueue(deck) && deck.readingQueue.length > 0) return deck;
+  throw new DuelDeckError(`A non-empty question deck is required for ${game}`);
+}
+
+function countRounds(deck: unknown): number {
+  if (Array.isArray(deck)) return deck.length;
+  if (hasReadingQueue(deck)) return deck.readingQueue.length;
+  return DEFAULT_ROUND_COUNT;
+}
+
+function isUsableDeck(game: DuelGameType, deck: unknown): boolean {
+  try {
+    resolveDeck(game, deck);
+    return true;
+  } catch {
+    return false;
+  }
+}
 
 export async function createMatch(
   game: DuelGameType,
@@ -62,15 +115,15 @@ export async function createMatch(
     throw new Error('Self-play forbidden: Creator and target must be distinct users');
   }
 
-  const valkey = getValkey();
-  const id = crypto.randomUUID();
-
-  const deckJson = JSON.stringify(deck);
-  if (deckJson.length > 20480) {
+  const resolvedDeck = resolveDeck(game, deck);
+  const deckJson = JSON.stringify(resolvedDeck);
+  if (deckJson.length > MAX_DECK_BYTES) {
     throw new Error('Deck size exceeds 20KB limit');
   }
 
-  const totalRounds = Array.isArray(deck) ? deck.length : 10;
+  const valkey = getValkey();
+  const id = crypto.randomUUID();
+  const totalRounds = countRounds(resolvedDeck);
   const now = Date.now();
 
   const matchKey = `manabu:match:${id}`;
@@ -91,10 +144,7 @@ export async function createMatch(
   };
 
   if (game === 'shiritori') {
-    const initialWords = Array.isArray(deck) && deck.length > 0
-      ? deck
-      : [{ word: 'りんご', by: 'seed', timestamp: now }];
-    matchPayload.words = JSON.stringify(initialWords);
+    matchPayload.words = deckJson;
     matchPayload.turn = creatorUid;
     matchPayload.turnDeadlineMs = 0;
   }
@@ -631,6 +681,7 @@ export async function matchOrQueue(
   playerUid: string,
   deck: unknown
 ): Promise<{ id: string; matched: boolean }> {
+  const playerDeck = resolveDeck(game, deck);
   const valkey = getValkey();
   const queueKey = `manabu:matchmaking:${game}`;
 
@@ -647,34 +698,35 @@ export async function matchOrQueue(
     const waiterData = await valkey.lpop(queueKey);
     if (!waiterData) break;
 
+    let waiter: { uid?: string; deck?: unknown; time?: number };
     try {
-      const waiter = JSON.parse(waiterData);
-      if (waiter.uid === playerUid) {
-        continue;
-      }
+      waiter = JSON.parse(waiterData);
+    } catch (err) {
+      console.error('[Duels] Dropping unparseable matchmaking entry:', err);
+      continue;
+    }
+    if (!waiter.uid || waiter.uid === playerUid) continue;
+    if (Date.now() - (waiter.time || 0) >= QUEUE_ENTRY_MAX_AGE_MS) continue;
 
-      if (waiter.uid && Date.now() - (waiter.time || 0) < 60000) {
-        const matchRes = await createMatch(game, waiter.uid, playerUid, waiter.deck || deck);
-        await acceptMatch(matchRes.id, playerUid);
-        await valkey.set(`manabu:matchmaking_result:${waiter.uid}`, matchRes.id, 'EX', 60);
-        return { id: matchRes.id, matched: true };
-      }
-    } catch {}
+    const matchDeck = isUsableDeck(game, waiter.deck) ? waiter.deck : playerDeck;
+    try {
+      const matchRes = await createMatch(game, waiter.uid, playerUid, matchDeck);
+      await acceptMatch(matchRes.id, playerUid);
+      await valkey.set(`manabu:matchmaking_result:${waiter.uid}`, matchRes.id, 'EX', 60);
+      return { id: matchRes.id, matched: true };
+    } catch (err) {
+      // Put the waiter back so a failed pairing never silently drops a queued player.
+      await valkey.lpush(queueKey, waiterData);
+      console.error('[Duels] Failed to pair queued player:', err);
+      throw err;
+    }
   }
 
-  const queueItems = await valkey.lrange(queueKey, 0, -1);
-  for (const item of queueItems) {
-    try {
-      const parsed = JSON.parse(item);
-      if (parsed.uid === playerUid) {
-        await valkey.lrem(queueKey, 0, item);
-      }
-    } catch {}
-  }
+  await removeFromQueue(queueKey, playerUid);
 
   const queuePayload = JSON.stringify({
     uid: playerUid,
-    deck,
+    deck: playerDeck,
     time: Date.now(),
   });
   await valkey.rpush(queueKey, queuePayload);
@@ -683,12 +735,8 @@ export async function matchOrQueue(
   return { id: '', matched: false };
 }
 
-export async function cancelMatchmaking(
-  game: DuelGameType,
-  playerUid: string
-): Promise<void> {
+async function removeFromQueue(queueKey: string, playerUid: string): Promise<void> {
   const valkey = getValkey();
-  const queueKey = `manabu:matchmaking:${game}`;
   const items = await valkey.lrange(queueKey, 0, -1);
   for (const item of items) {
     try {
@@ -696,7 +744,17 @@ export async function cancelMatchmaking(
       if (parsed.uid === playerUid) {
         await valkey.lrem(queueKey, 0, item);
       }
-    } catch {}
+    } catch (err) {
+      console.error('[Duels] Skipping unparseable matchmaking entry:', err);
+    }
   }
+}
+
+export async function cancelMatchmaking(
+  game: DuelGameType,
+  playerUid: string
+): Promise<void> {
+  const valkey = getValkey();
+  await removeFromQueue(`manabu:matchmaking:${game}`, playerUid);
   await valkey.del(`manabu:matchmaking_result:${playerUid}`);
 }
